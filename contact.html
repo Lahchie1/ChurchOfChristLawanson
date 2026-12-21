@@ -4,6 +4,33 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Contact Us | Church of Christ, Lawanson</title>
+    <meta name="description" content="Contact Church of Christ, Lawanson at 9/11 Odubiyi Street, Ikate, Surulere, Lagos. Reach our office, request prayers, or plan a visit." />
+    <meta name="keywords" content="Contact Church of Christ Lawanson, 9/11 Odubiyi Street Ikate Surulere, Church phone Lagos" />
+    <meta name="author" content="Church of Christ, Lawanson" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#1a237e" />
+    <link rel="canonical" href="https://coclawanson.netlify.app/contact.html" />
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/svg+xml" href="assets/svgs/COCL-Logomark.svg" />
+    <link rel="icon" type="image/png" href="assets/Images/COCL-Logomark.png" />
+    <link rel="apple-touch-icon" href="assets/Images/COCL-Logomark.png" />
+
+    <!-- Open Graph / Link Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Church of Christ, Lawanson" />
+    <meta property="og:title" content="Contact Us | Church of Christ, Lawanson" />
+    <meta property="og:description" content="Contact Church of Christ, Lawanson at 9/11 Odubiyi Street, Ikate, Surulere, Lagos. Reach our office, request prayers, or plan a visit." />
+    <meta property="og:url" content="https://coclawanson.netlify.app/contact.html" />
+    <meta property="og:image" content="https://coclawanson.netlify.app/assets/Images/COCL-Logomark.png" />
+    <meta property="og:image:alt" content="Church of Christ, Lawanson Logomark" />
+    <meta property="og:locale" content="en_NG" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Contact Us | Church of Christ, Lawanson" />
+    <meta name="twitter:description" content="Contact Church of Christ, Lawanson at 9/11 Odubiyi Street, Ikate, Surulere, Lagos. Reach our office, request prayers, or plan a visit." />
+    <meta name="twitter:image" content="https://coclawanson.netlify.app/assets/Images/COCL-Logomark.png" />
     <link rel="stylesheet" type="text/css" href="styles.css" />
     <link rel="stylesheet" href="contact.css" />
   </head>
@@ -77,6 +104,9 @@
                 >Evangelism</a
               >
               <a href="ministries-health.html" class="dropdown-item">Health</a>
+              <a href="ministries-guidance.html" class="dropdown-item"
+                >Guidance and Counseling</a
+              >
               <a href="ministries-publicity.html" class="dropdown-item"
                 >Publicity</a
               >
@@ -115,7 +145,7 @@
 
     <!-- Page Hero -->
     <section class="page-hero">
-      <img src="assets/Images/contact.png" class="page-hero-image" />
+      <img src="assets/Images/hero-contact.png" alt="Warm golden light through an open wooden sanctuary door" class="page-hero-image" />
       <div class="page-hero-content">
         <h1>Contact Us</h1>
         <p class="page-tagline">
@@ -305,6 +335,7 @@
                       <option value="visitation">Home Visitation</option>
                       <option value="counseling">Counseling</option>
                       <option value="baptism">Baptism Inquiry</option>
+                      <option value="confidential">Confidential</option>
                       <option value="general">General Enquiry</option>
                     </select>
                   </div>
@@ -412,7 +443,7 @@
                 class="footer-logo"
               />
               <p class="footer-motto">
-                The Ground and Pillar of Truth – 1 Timothy 3:15
+                The Pillar and Ground of the Truth<br />1 Timothy 3:15
               </p>
             </div>
             <div class="footer-contact">
@@ -523,17 +554,42 @@
 
       function handleForm(e, formType) {
         e.preventDefault();
+        const form = e.target;
+        const data = new FormData(form);
+        const lines = [];
+        for (const [key, value] of data.entries()) {
+          if (value && value.toString().trim() !== "") {
+            lines.push(`${key}: ${value}`);
+          }
+        }
+        const subjectMap = {
+          prayer: "Prayer Request - Church of Christ, Lawanson",
+          general: "General Enquiry - Church of Christ, Lawanson",
+          membership: "Membership Inquiry - Church of Christ, Lawanson"
+        };
+        const subject = encodeURIComponent(subjectMap[formType] || "Website Enquiry");
+        const body = encodeURIComponent(lines.join("\n"));
+        window.location.href = `mailto:josiahchikwendu@gmail.com?subject=${subject}&body=${body}`;
+
         const messageDiv = document.getElementById(formType + "Message");
-        messageDiv.className = "form-message success";
-        messageDiv.textContent = "Thank you! We will respond shortly.";
-        messageDiv.style.display = "block";
+        if (messageDiv) {
+          messageDiv.className = "form-message success";
+          messageDiv.textContent = "Opening your email app to send to josiahchikwendu@gmail.com...";
+          messageDiv.style.display = "block";
+        }
       }
 
       setActiveNav();
+      const params = new URLSearchParams(window.location.search);
+      const requestedTab = params.get("tab");
+      if (requestedTab === "general" || requestedTab === "membership" || requestedTab === "prayer") {
+        switchTab(requestedTab);
+      }
       const navToggle = document.getElementById("navToggle");
       navToggle.addEventListener("click", () => {
         navToggle.classList.toggle("active");
       });
     </script>
-  </body>
+      <script src="scroll-animations.js"></script>
+</body>
 </html>

@@ -6,7 +6,60 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Church of Christ, Lawanson | The Ground and Pillar of Truth</title>
+    <title>
+      Church of Christ, Lawanson | The Pillar and Ground of the Truth
+    </title>
+    <meta name="description" content="Welcome to Church of Christ, Lawanson (Ikate, Surulere, Lagos) — The Pillar and Ground of the Truth (1 Timothy 3:15). Join us for New Testament worship, Bible study, and fellowship." />
+    <meta name="keywords" content="Church of Christ Lawanson, Church of Christ Ikate Surulere, New Testament Church Lagos, Christian worship Lawanson, Bible study Surulere" />
+    <meta name="author" content="Church of Christ, Lawanson" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#1a237e" />
+    <link rel="canonical" href="https://coclawanson.netlify.app/" />
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/svg+xml" href="assets/svgs/COCL-Logomark.svg" />
+    <link rel="icon" type="image/png" href="assets/Images/COCL-Logomark.png" />
+    <link rel="apple-touch-icon" href="assets/Images/COCL-Logomark.png" />
+
+    <!-- Open Graph / Link Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Church of Christ, Lawanson" />
+    <meta property="og:title" content="Church of Christ, Lawanson | The Pillar and Ground of the Truth" />
+    <meta property="og:description" content="Welcome to Church of Christ, Lawanson (Ikate, Surulere, Lagos) — The Pillar and Ground of the Truth (1 Timothy 3:15). Join us for New Testament worship, Bible study, and fellowship." />
+    <meta property="og:url" content="https://coclawanson.netlify.app/" />
+    <meta property="og:image" content="https://coclawanson.netlify.app/assets/Images/COCL-Logomark.png" />
+    <meta property="og:image:alt" content="Church of Christ, Lawanson Logomark" />
+    <meta property="og:locale" content="en_NG" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Church of Christ, Lawanson | The Pillar and Ground of the Truth" />
+    <meta name="twitter:description" content="Welcome to Church of Christ, Lawanson (Ikate, Surulere, Lagos) — The Pillar and Ground of the Truth (1 Timothy 3:15). Join us for New Testament worship, Bible study, and fellowship." />
+    <meta name="twitter:image" content="https://coclawanson.netlify.app/assets/Images/COCL-Logomark.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Church",
+        "name": "Church of Christ, Lawanson",
+        "alternateName": "COC Lawanson",
+        "description": "The Pillar and Ground of the Truth (1 Timothy 3:15) — A New Testament Church of Christ congregation in Ikate, Surulere, Lagos, Nigeria.",
+        "url": "https://coclawanson.netlify.app/",
+        "logo": "https://coclawanson.netlify.app/assets/Images/COCL-Logomark.png",
+        "image": "https://coclawanson.netlify.app/assets/Images/COCL-Logomark.png",
+        "email": "coclawanson@yahoo.com",
+        "telephone": ["+2348069553181", "+2348121133361", "+2347049172845"],
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "9/11 Odubiyi Street, Ikate",
+          "addressLocality": "Surulere",
+          "addressRegion": "Lagos",
+          "addressCountry": "NG"
+        },
+        "sameAs": [
+          "https://www.youtube.com/@coclawanson"
+        ]
+      }
+    </script>
     <link rel="stylesheet" type="text/css" href="styles.css" />
     <link rel="stylesheet" href="index.css" />
   </head>
@@ -80,6 +133,9 @@
                 >Evangelism</a
               >
               <a href="ministries-health.html" class="dropdown-item">Health</a>
+              <a href="ministries-guidance.html" class="dropdown-item"
+                >Guidance and Counseling</a
+              >
               <a href="ministries-publicity.html" class="dropdown-item"
                 >Publicity</a
               >
@@ -224,26 +280,12 @@
             <p>Weekly Attendance</p>
             <div class="major-info">
               <span class="major-info-number">300+</span>
-              <span class="count"
-                ><img
-                  src="assets/svgs/icons/arrow-trend-up.svg"
-                  class="count-icon"
-                />
-                2%</span
-              >
             </div>
           </div>
           <div class="quick-info-card-2">
             <p>Total Members</p>
             <div class="major-info">
               <span class="major-info-number">400+</span>
-              <span class="count"
-                ><img
-                  src="assets/svgs/icons/arrow-trend-up.svg"
-                  class="count-icon"
-                />
-                5%</span
-              >
             </div>
           </div>
           <div class="quick-info-card">
@@ -324,7 +366,9 @@
             </div>
             <h3>Get Involved</h3>
             <p>Join a ministry today</p>
-            <a href="ministries-all.html" class="link-arrow">Our Ministries →</a>
+            <a href="ministries-all.html" class="link-arrow"
+              >Our Ministries →</a
+            >
           </div>
         </div>
       </div>
@@ -435,7 +479,9 @@
                   align with our 2026 theme: Divine Alignment. Watch live or
                   catch up on past teachings.
                 </p>
-                <a href="resources.html" class="summary-link">Access Resources →</a>
+                <a href="resources.html" class="summary-link"
+                  >Access Resources →</a
+                >
               </div>
             </div>
             <div class="summary-card">
@@ -653,7 +699,7 @@
                 class="footer-logo"
               />
               <p class="footer-motto">
-                The Ground and Pillar of Truth – 1 Timothy 3:15
+                The Pillar and Ground of the Truth<br />1 Timothy 3:15
               </p>
             </div>
             <div class="footer-contact">
@@ -744,6 +790,28 @@
         navToggle.classList.toggle("active");
       });
 
+      function handleEnquiry(e) {
+        e.preventDefault();
+        const form = e.target;
+        const data = new FormData(form);
+        const lines = [];
+        for (const [key, value] of data.entries()) {
+          if (value && value.toString().trim() !== "") {
+            lines.push(`${key}: ${value}`);
+          }
+        }
+        const subject = encodeURIComponent("Website Enquiry - Church of Christ, Lawanson");
+        const body = encodeURIComponent(lines.join("\n"));
+        window.location.href = `mailto:josiahchikwendu@gmail.com?subject=${subject}&body=${body}`;
+
+        const msg = document.getElementById("formMessage");
+        if (msg) {
+          msg.className = "form-message success";
+          msg.textContent = "Opening your email app to send to josiahchikwendu@gmail.com...";
+          msg.style.display = "block";
+        }
+      }
+
       let currentSlide = 1;
       const totalSlides = 5;
       let slideInterval;
@@ -789,5 +857,6 @@
         showSlide(currentSlide);
       }, 5000);
     </script>
-  </body>
+      <script src="scroll-animations.js"></script>
+</body>
 </html>

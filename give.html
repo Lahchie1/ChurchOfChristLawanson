@@ -4,6 +4,33 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Give | Church of Christ, Lawanson</title>
+    <meta name="description" content="Support the Lord's work at Church of Christ, Lawanson — Church Projects, Preacher's Support, Evangelism, and Benevolence." />
+    <meta name="keywords" content="Give Church of Christ Lawanson, Church offerings, Preacher support, Evangelism benevolence" />
+    <meta name="author" content="Church of Christ, Lawanson" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#1a237e" />
+    <link rel="canonical" href="https://coclawanson.netlify.app/give.html" />
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/svg+xml" href="assets/svgs/COCL-Logomark.svg" />
+    <link rel="icon" type="image/png" href="assets/Images/COCL-Logomark.png" />
+    <link rel="apple-touch-icon" href="assets/Images/COCL-Logomark.png" />
+
+    <!-- Open Graph / Link Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Church of Christ, Lawanson" />
+    <meta property="og:title" content="Give | Church of Christ, Lawanson" />
+    <meta property="og:description" content="Support the Lord's work at Church of Christ, Lawanson — Church Projects, Preacher's Support, Evangelism, and Benevolence." />
+    <meta property="og:url" content="https://coclawanson.netlify.app/give.html" />
+    <meta property="og:image" content="https://coclawanson.netlify.app/assets/Images/COCL-Logomark.png" />
+    <meta property="og:image:alt" content="Church of Christ, Lawanson Logomark" />
+    <meta property="og:locale" content="en_NG" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Give | Church of Christ, Lawanson" />
+    <meta name="twitter:description" content="Support the Lord's work at Church of Christ, Lawanson — Church Projects, Preacher's Support, Evangelism, and Benevolence." />
+    <meta name="twitter:image" content="https://coclawanson.netlify.app/assets/Images/COCL-Logomark.png" />
     <link rel="stylesheet" type="text/css" href="styles.css" />
     <link rel="stylesheet" href="give.css" />
   </head>
@@ -77,6 +104,9 @@
                 >Evangelism</a
               >
               <a href="ministries-health.html" class="dropdown-item">Health</a>
+              <a href="ministries-guidance.html" class="dropdown-item"
+                >Guidance and Counseling</a
+              >
               <a href="ministries-publicity.html" class="dropdown-item"
                 >Publicity</a
               >
@@ -140,7 +170,7 @@
     </section>
 
     <!-- Giving Options Grid -->
-    <section class="section">
+    <section class="section" id="ways-to-support">
       <div class="container">
         <div class="giving-options">
           <div class="section-header-center">
@@ -184,7 +214,7 @@
               <h3>Preacher's Support</h3>
               <p>
                 Monthly support and quarterly contributions to sustain our
-                minister and visiting preachers.
+                minister and his family.
               </p>
               <div class="account-box light">
                 <img src="assets/Images/UBA-logo.png" class="bank-logo" />
@@ -386,7 +416,6 @@
                   <option value="projects">Church Projects Inquiry</option>
                   <option value="preacher-support">Preacher Support</option>
                   <option value="benevolence">Benevolence Questions</option>
-                  <option value="receipt">Request Receipt</option>
                   <option value="other">Other</option>
                 </select>
               </div>
@@ -424,7 +453,7 @@
                 class="footer-logo"
               />
               <p class="footer-motto">
-                The Ground and Pillar of Truth – 1 Timothy 3:15
+                The Pillar and Ground of the Truth<br />1 Timothy 3:15
               </p>
             </div>
             <div class="footer-contact">
@@ -522,12 +551,24 @@
 
       function handleEnquiry(e) {
         e.preventDefault();
-        // Form handling logic here
-        document.getElementById("formMessage").className =
-          "form-message success";
-        document.getElementById("formMessage").textContent =
-          "Thank you! We will respond shortly.";
-        document.getElementById("formMessage").style.display = "block";
+        const form = e.target;
+        const data = new FormData(form);
+        const lines = [];
+        for (const [key, value] of data.entries()) {
+          if (value && value.toString().trim() !== "") {
+            lines.push(`${key}: ${value}`);
+          }
+        }
+        const subject = encodeURIComponent("Giving Enquiry - Church of Christ, Lawanson");
+        const body = encodeURIComponent(lines.join("\n"));
+        window.location.href = `mailto:josiahchikwendu@gmail.com?subject=${subject}&body=${body}`;
+
+        const msg = document.getElementById("formMessage");
+        if (msg) {
+          msg.className = "form-message success";
+          msg.textContent = "Opening your email app to send to josiahchikwendu@gmail.com...";
+          msg.style.display = "block";
+        }
       }
 
       setActiveNav();
@@ -536,5 +577,6 @@
         navToggle.classList.toggle("active");
       });
     </script>
-  </body>
+      <script src="scroll-animations.js"></script>
+</body>
 </html>

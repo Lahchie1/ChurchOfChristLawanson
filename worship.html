@@ -1,24 +1,53 @@
-<!-- ============================================ -->
-<!-- WORSHIP.HTML - WORSHIP & SERVICES PAGE -->
-<!-- ============================================ -->
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Worship & Services | Church of Christ, Lawanson</title>
-     <link rel="stylesheet" type="text/css" href="styles.css">
-    <link rel="stylesheet" href="worship.css">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Worship &amp; Services | Church of Christ, Lawanson</title>
+    <meta name="description" content="Join us for Sunday School (8:45 AM), Morning Worship (10:15 AM), Evening Worship (6:00 PM), and midweek Bible study and prayer at Church of Christ, Lawanson." />
+    <meta name="keywords" content="Worship times Church of Christ Lawanson, Sunday service Surulere, Midweek Bible study Lagos" />
+    <meta name="author" content="Church of Christ, Lawanson" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#1a237e" />
+    <link rel="canonical" href="https://coclawanson.netlify.app/worship.html" />
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/svg+xml" href="assets/svgs/COCL-Logomark.svg" />
+    <link rel="icon" type="image/png" href="assets/Images/COCL-Logomark.png" />
+    <link rel="apple-touch-icon" href="assets/Images/COCL-Logomark.png" />
+
+    <!-- Open Graph / Link Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Church of Christ, Lawanson" />
+    <meta property="og:title" content="Worship &amp; Services | Church of Christ, Lawanson" />
+    <meta property="og:description" content="Join us for Sunday School (8:45 AM), Morning Worship (10:15 AM), Evening Worship (6:00 PM), and midweek Bible study and prayer at Church of Christ, Lawanson." />
+    <meta property="og:url" content="https://coclawanson.netlify.app/worship.html" />
+    <meta property="og:image" content="https://coclawanson.netlify.app/assets/Images/COCL-Logomark.png" />
+    <meta property="og:image:alt" content="Church of Christ, Lawanson Logomark" />
+    <meta property="og:locale" content="en_NG" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Worship &amp; Services | Church of Christ, Lawanson" />
+    <meta name="twitter:description" content="Join us for Sunday School (8:45 AM), Morning Worship (10:15 AM), Evening Worship (6:00 PM), and midweek Bible study and prayer at Church of Christ, Lawanson." />
+    <meta name="twitter:image" content="https://coclawanson.netlify.app/assets/Images/COCL-Logomark.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="worship.css" />
   </head>
-<body>
+  <body>
     <!-- Navigation -->
     <nav class="navbar">
       <div class="nav-container">
         <a href="index.html" class="logo-link">
-          <img src="assets/svgs/complete-logo-1.svg" alt="Church of Christ, Lawanson Logo" class="nav-logo"/>
+          <img
+            src="assets/svgs/complete-logo-1.svg"
+            alt="Church of Christ, Lawanson Logo"
+            class="nav-logo"
+          />
         </a>
         <button
-          class="nav-toggle" id="navToggle"
+          class="nav-toggle"
+          id="navToggle"
           aria-label="Toggle navigation"
           onclick="toggleNav()"
         >
@@ -28,45 +57,105 @@
         </button>
         <ul class="nav-menu" id="navMenu">
           <li class="nav-item dropdown" onclick="toggleDropdown(this)">
-            <div class="nav-link dropdown-toggle">About Us<img src="assets/svgs/icons/chevron-down.svg" class="dropdown-toggle-icon"></div>
+            <div class="nav-link dropdown-toggle">
+              About Us<img
+                src="assets/svgs/icons/chevron-down.svg"
+                class="dropdown-toggle-icon"
+                alt=""
+              />
+            </div>
             <div class="dropdown-menu">
-              <a href="about-who-we-are.html" class="dropdown-item">Who We Are</a>
+              <a href="about-who-we-are.html" class="dropdown-item"
+                >Who We Are</a
+              >
               <a href="about-history.html" class="dropdown-item">Our History</a>
               <a href="about-beliefs.html" class="dropdown-item">Our Beliefs</a>
-              <a href="about-minister.html" class="dropdown-item">Meet Our Minister</a>
-              <a href="about-leaders.html" class="dropdown-item">Church Leaders</a>
+              <a href="about-minister.html" class="dropdown-item"
+                >Meet Our Minister</a
+              >
+              <a href="about-leaders.html" class="dropdown-item"
+                >Church Leaders</a
+              >
             </div>
           </li>
-          <li class="nav-item"><a href="worship.html" class="nav-link">Worship & Services</a></li>
+          <li class="nav-item">
+            <a href="worship.html" class="nav-link active"
+              >Worship &amp; Services</a
+            >
+          </li>
           <li class="nav-item dropdown" onclick="toggleDropdown(this)">
-            <div class="nav-link dropdown-toggle">Ministries<img src="assets/svgs/icons/chevron-down.svg" class="dropdown-toggle-icon"></div>
+            <div class="nav-link dropdown-toggle">
+              Ministries<img
+                src="assets/svgs/icons/chevron-down.svg"
+                class="dropdown-toggle-icon"
+                alt=""
+              />
+            </div>
             <div class="dropdown-menu">
-              <a href="ministries-all.html" class="dropdown-item">All Ministries</a>
-              <a href="ministries-secretariat.html" class="dropdown-item">Secretariat</a>
-              <a href="ministries-finance.html" class="dropdown-item">Finance</a>
-              <a href="ministries-infrastructure.html" class="dropdown-item">Infrastructure</a>
-              <a href="ministries-evangelism.html" class="dropdown-item">Evangelism</a>
+              <a href="ministries-all.html" class="dropdown-item"
+                >All Ministries</a
+              >
+              <a href="ministries-secretariat.html" class="dropdown-item"
+                >Secretariat</a
+              >
+              <a href="ministries-finance.html" class="dropdown-item"
+                >Finance</a
+              >
+              <a href="ministries-infrastructure.html" class="dropdown-item"
+                >Infrastructure</a
+              >
+              <a href="ministries-evangelism.html" class="dropdown-item"
+                >Evangelism</a
+              >
               <a href="ministries-health.html" class="dropdown-item">Health</a>
-              <a href="ministries-publicity.html" class="dropdown-item">Publicity</a>
-              <a href="ministries-sisters.html" class="dropdown-item">Sisters</a>
+              <a href="ministries-guidance.html" class="dropdown-item"
+                >Guidance and Counseling</a
+              >
+              <a href="ministries-publicity.html" class="dropdown-item"
+                >Publicity</a
+              >
+              <a href="ministries-sisters.html" class="dropdown-item"
+                >Sisters</a
+              >
               <a href="ministries-youth.html" class="dropdown-item">Youth</a>
-              <a href="ministries-children.html" class="dropdown-item">Children</a>
-              <a href="ministries-singles.html" class="dropdown-item">Singles</a>
+              <a href="ministries-children.html" class="dropdown-item"
+                >Children</a
+              >
+              <a href="ministries-singles.html" class="dropdown-item"
+                >Singles</a
+              >
             </div>
           </li>
-          <li class="nav-item"><a href="announcements.html" class="nav-link">Announcements</a></li>
-          <li class="nav-item"><a href="resources.html" class="nav-link">Resources</a></li>
-          <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
-          <div class="nav-btn"><a href="give.html" class="btn btn-light" onclick="event.stopPropagation()">Give Now</a></div>
+          <li class="nav-item">
+            <a href="announcements.html" class="nav-link">Announcements</a>
+          </li>
+          <li class="nav-item">
+            <a href="resources.html" class="nav-link">Resources</a>
+          </li>
+          <li class="nav-item">
+            <a href="contact.html" class="nav-link">Contact</a>
+          </li>
+          <div class="nav-btn">
+            <a
+              href="give.html"
+              class="btn btn-light"
+              onclick="event.stopPropagation()"
+              >Give Now</a
+            >
+          </div>
         </ul>
       </div>
     </nav>
 
     <!-- Page Hero -->
-     <section class="page-hero">
-      <img src="assets/Images/worship.png" class="page-hero-image" />
+    <section class="page-hero">
+      <img
+        src="assets/Images/hero-worship.png"
+        alt="Lord's Supper communion table in warm sanctuary light"
+        class="page-hero-image"
+      />
       <div class="page-hero-content">
-        <h1>Worship & Services</h1>
+        <h1>Worship &amp; Services</h1>
         <p class="page-tagline">
           Join us in fellowship as we praise God and study His word
           together. Experience spiritual growth and community.
@@ -74,177 +163,305 @@
       </div>
     </section>
 
-    <!-- Main Content -->
-    <section class="section">
-      <div class="container">
-        <div class="worship-section">
-          <div class="worship-header">
-            <h2 class="section-title">Our Weekly Schedules</h2>
-            <p class="section-subtitle">Regular opportunities for worship, Bible study, and collective prayer throughout the week.</p>
+    <main>
+      <!-- Worship Rhythm Overview -->
+      <section class="section worship-overview-section">
+        <div class="container">
+          <div class="worship-rhythm-grid">
+            <article class="rhythm-card rhythm-card--featured">
+              <span class="rhythm-badge">Weekly rhythm</span>
+              <h3>Worship that centers Christ</h3>
+              <p>
+                Every gathering is designed to help believers pray sincerely,
+                study Scripture faithfully, and grow together in love and truth.
+              </p>
+            </article>
+
+            <article class="rhythm-card">
+              <span class="rhythm-badge">Sunday</span>
+              <h3>Sunday School &amp; Worship</h3>
+              <p>
+                Begin with Bible-centered teaching and continue with a rich,
+                reverent worship experience for the whole family.
+              </p>
+            </article>
+
+            <article class="rhythm-card">
+              <span class="rhythm-badge">Midweek</span>
+              <h3>Prayer &amp; Bible Study</h3>
+              <p>
+                Strengthen your faith midweek through focused teaching, music,
+                and prayer meetings built for spiritual growth.
+              </p>
+            </article>
           </div>
-          
-          <div class="sunday-services">
-              <div class="worship-period-title">
-                <img src="assets/svgs/icons/sunday-service.svg" class="worship-icons">
+        </div>
+      </section>
+
+      <!-- Weekly Schedules -->
+      <section class="section">
+        <div class="container">
+          <div class="worship-schedule-shell">
+            <div class="worship-shell-header">
+              <h2 class="section-title">Our Weekly Schedules</h2>
+              <p class="section-subtitle">
+                Regular opportunities for worship, Bible study, and collective
+                prayer throughout the week.
+              </p>
+            </div>
+
+            <!-- Sunday Service -->
+            <div class="schedule-block" id="sunday-services">
+              <div class="schedule-block-heading">
                 <h3>Sunday Service</h3>
               </div>
 
-              <div class="worship-period">
-                  <div class="service-info">
-                      <div class="time-icon">
-                        <p>8:45 AM - 10:00 AM</p>
-                        <img src="assets/svgs/icons/holy-bible.svg" class="service-info-icon">
-                      </div>
-                      <div class="service-info-content">
-                        <h3>Sunday School</h3>
-                        <p>Learn from indepth exploration of bible teachings, music classes, health talks and other teachings that need to be exposed.</p>
-                      </div>
+              <div class="sunday-grid">
+                <article class="sunday-card">
+                  <div class="sunday-card-top">
+                    <span class="time-pill">8:45 AM - 10:00 AM</span>
+                    <img
+                      src="assets/svgs/icons/holy-bible.svg"
+                      alt=""
+                      class="schedule-icon"
+                    />
                   </div>
+                  <h4>Sunday School</h4>
+                  <p>
+                    Learn from indepth exploration of bible teachings, music
+                    classes, health talks and other teachings that need to be
+                    exposed.
+                  </p>
+                </article>
 
-                  <div class="service-info">
-                      <div class="time-icon">
-                        <p>10:15 AM - 12:00 PM</p>
-                        <img src="assets/svgs/icons/holy-bible.svg" class="service-info-icon">
-                      </div>
-                      <div class="service-info-content">
-                        <h3>Morning Worship</h3>
-                        <p>Worship activities featuring the five (5) acts which are congregational singing, prayer, Lord's supper, giving and sermon.</p>
-                      </div>
+                <article class="sunday-card sunday-card--highlight">
+                  <div class="sunday-card-top">
+                    <span class="time-pill">10:15 AM - 12:00 PM</span>
+                    <img
+                      src="assets/svgs/icons/holy-bible.svg"
+                      alt=""
+                      class="schedule-icon"
+                    />
                   </div>
+                  <h4>Morning Worship</h4>
+                  <p>
+                    Worship activities featuring the five (5) acts which are
+                    congregational singing, prayer, Lord&apos;s supper, giving
+                    and sermon.
+                  </p>
+                </article>
 
-                  <div class="service-info">
-                      <div class="time-icon">
-                        <p>6:00 PM - 7:00 PM</p>
-                        <img src="assets/svgs/icons/holy-bible.svg" class="service-info-icon">
-                      </div>
-                      <div class="service-info-content">
-                        <h3>Evening Worship</h3>
-                        <p>A repeat of worship activities for brethren who were unable to attend morning worship and desire to worship.</p>
-                      </div>
+                <article class="sunday-card">
+                  <div class="sunday-card-top">
+                    <span class="time-pill">6:00 PM - 7:00 PM</span>
+                    <img
+                      src="assets/svgs/icons/holy-bible.svg"
+                      alt=""
+                      class="schedule-icon"
+                    />
                   </div>
+                  <h4>Evening Worship</h4>
+                  <p>
+                    A repeat of worship activities for brethren who were unable
+                    to attend morning worship and desire to worship.
+                  </p>
+                </article>
               </div>
-          </div>
-          
-          <div class="midweek-services" id="midweekServices">
-            <div class="worship-period-title">
-              <img src="assets/svgs/icons/date-time.svg" class="worship-icons">
-              <h3>Mid-Week Activities</h3>
             </div>
 
-            <div class="midweek-worship-period">
-              <div class="midweek-service-info">
-                <div class="day-time">
-                  <h5>Tuesday</h5>
-                  <h4>7:00 PM - 8:00 PM</h4>
-                </div>
-                <div class="midweek-service-info-content">
-                  <h3>Sister's Class</h3>
-                  <p>Learn from the wealth of knowledge gathered by sisters from both experiences and bible studying.</p>
-                </div>
+            <!-- Mid-Week Activities -->
+            <div class="schedule-block" id="midweekServices">
+              <div class="schedule-block-heading">
+                <h3>Mid-Week Activities</h3>
               </div>
 
-              <div class="midweek-service-info">
-                <div class="day-time">
-                  <h5>Wednesday</h5>
-                  <h4>6:30 PM - 8:00 PM</h4>
-                </div>
-                <div class="midweek-service-info-content">
-                  <h3>Bible Study</h3>
-                  <p>Study the bible and learn more about God's mind and how He expects us to live in this world.</p>
-                </div>
-              </div>
+              <div class="midweek-grid">
+                <article class="midweek-card">
+                  <div class="midweek-card-day">
+                    <span class="day-name">Tuesday</span>
+                    <span class="day-time-text">7:00 PM - 8:00 PM</span>
+                  </div>
+                  <div class="midweek-card-body">
+                    <h4>Sister&apos;s Class</h4>
+                    <p>
+                      Learn from the wealth of knowledge gathered by sisters
+                      from both experiences and bible studying.
+                    </p>
+                  </div>
+                </article>
 
-              <div class="midweek-service-info">
-                <div class="day-time">
-                  <h5>Thursday</h5>
-                  <h4>7:00 PM - 8:00 PM</h4>
-                </div>
-                <div class="midweek-service-info-content">
-                  <h3>Prayer Meeting</h3>
-                  <p>Fellowship as a zone (based on your location), share and solve problems, pray with love and unity.</p>
-                </div>
-              </div>
+                <article class="midweek-card">
+                  <div class="midweek-card-day">
+                    <span class="day-name">Wednesday</span>
+                    <span class="day-time-text">6:30 PM - 8:00 PM</span>
+                  </div>
+                  <div class="midweek-card-body">
+                    <h4>Bible Study &amp; Music Class</h4>
+                    <p>
+                      Study the bible, learn and be practical in applying its
+                      teachings and also learn how to sing melodiously to God.
+                    </p>
+                  </div>
+                </article>
 
-              <div class="midweek-service-info">
-                <div class="day-time">
-                  <h5>Friday</h5>
-                  <h4>7:00 PM - 8:30 PM</h4>
-                </div>
-                <div class="midweek-service-info-content">
-                  <h3>Youth Class</h3>
-                  <p>Fellowship and equip with God's Word as youths in other to overcome the distractions of this world.</p>
-                </div>
+                <article class="midweek-card">
+                  <div class="midweek-card-day">
+                    <span class="day-name">Thursday</span>
+                    <span class="day-time-text">7:00 PM - 8:00 PM</span>
+                  </div>
+                  <div class="midweek-card-body">
+                    <h4>Prayer Meeting</h4>
+                    <p>
+                      Fellowship as a zone, share and solve problems, pray with
+                      love and unity.
+                    </p>
+                  </div>
+                </article>
+
+                <article class="midweek-card">
+                  <div class="midweek-card-day">
+                    <span class="day-name">Friday</span>
+                    <span class="day-time-text">7:00 PM - 8:30 PM</span>
+                  </div>
+                  <div class="midweek-card-body">
+                    <h4>Youth Class</h4>
+                    <p>
+                      Fellowship and be equipped with God&apos;s Word as youths
+                    </p>
+                  </div>
+                </article>
               </div>
             </div>
-          </div>
 
-          <div class="monthly-fellowship">
-              <div class="worship-period-title">
-                <img src="assets/svgs/icons/date-time.svg" class="worship-icons">
+            <!-- Monthly Activities -->
+            <div class="schedule-block" id="monthly-activities">
+              <div class="schedule-block-heading">
                 <h3>Monthly Activities</h3>
               </div>
 
-            <div class="monthly-activities">
-              <div class="monthly-activites-info">
-                <img src="assets/svgs/icons/users.svg" class="worship-icons-mini">
-                  
-                <div class="monthly-activites-info-content">
-                  <h4>1st Sunday</h4>
-                  <p>Church meeting</p>
-                </div>
+              <div class="monthly-grid">
+                <article class="monthly-card">
+                  <div class="monthly-icon-wrap">
+                    <img src="assets/svgs/icons/users.svg" alt="" />
+                  </div>
+                  <div>
+                    <h4>1st Sunday</h4>
+                    <p>Church meeting</p>
+                  </div>
+                </article>
+
+                <article class="monthly-card">
+                  <div class="monthly-icon-wrap">
+                    <img src="assets/svgs/icons/prayer.svg" alt="" />
+                  </div>
+                  <div>
+                    <h4>2nd Saturday</h4>
+                    <p>Fasting and Prayer</p>
+                  </div>
+                </article>
+
+                <article class="monthly-card">
+                  <div class="monthly-icon-wrap">
+                    <img src="assets/svgs/icons/users.svg" alt="" />
+                  </div>
+                  <div>
+                    <h4>Last Sunday</h4>
+                    <p>Youth Meeting</p>
+                  </div>
+                </article>
+
+                <article class="monthly-card">
+                  <div class="monthly-icon-wrap">
+                    <img src="assets/svgs/icons/prayer.svg" alt="" />
+                  </div>
+                  <div>
+                    <h4>Last Thursday</h4>
+                    <p>General Prayer Meeting</p>
+                  </div>
+                </article>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-              <div class="monthly-activites-info">
-                <img src="assets/svgs/icons/prayer.svg" class="worship-icons-mini">
-                
-                <div class="monthly-activites-info-content">
-                  <h4>2nd Saturday</h4>
-                  <p>Fasting and Prayer</p>
-                </div>
-              </div>
+      <!-- First time visiting CTA -->
+      <section class="section worship-visit-section" id="visit-us">
+        <div class="container">
+          <div class="visit-card">
+            <div class="visit-copy">
+              <h2>First time visiting?</h2>
+              <p>
+                We are a welcoming community of believers following the new
+                testament pattern of worship. We would love to have your
+                presence in our midst.
+              </p>
+            </div>
 
-              <div class="monthly-activites-info">
-                <img src="assets/svgs/icons/users.svg" class="worship-icons-mini">
-                
-                <div class="monthly-activites-info-content">
-                  <h4>Last Sunday</h4>
-                  <p>Youth Meeting</p>
-                </div>
-              </div>
+            <div class="visit-actions">
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Church+of+Christ+Lawanson+9%2F11+Odubiyi+Street+Ikate+Surulere+Lagos+Nigeria"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-light"
+                onclick="event.stopPropagation()"
+                >Get Directions</a
+              >
 
-              <div class="monthly-activites-info">
-                <img src="assets/svgs/icons/prayer.svg" class="worship-icons-mini">
+              <div class="contact-fab preacher-contact-fab" id="preacherContactFab">
+                <button
+                  type="button"
+                  class="btn btn-accent preacher-contact-toggle"
+                  aria-label="Open preacher contact options"
+                  aria-expanded="false"
+                >
+                  <img
+                    src="assets/svgs/icons/phone.svg"
+                    class="contact-icon"
+                    alt=""
+                  />
+                  <span>Contact Preacher</span>
+                </button>
 
-                <div class="monthly-activites-info-content">
-                  <h4>Last Thursday</h4>
-                  <p>General Prayer Meeting</p>
+                <div class="contact-fab-options">
+                  <a
+                    href="tel:+2348069553181"
+                    class="contact-fab-option call-option"
+                    aria-label="Call preacher"
+                    title="Call"
+                  >
+                    <img
+                      src="assets/svgs/icons/phone.svg"
+                      class="call-icon"
+                      alt="Call"
+                    />
+                  </a>
+
+                  <a
+                    href="https://wa.me/2348069553181"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="contact-fab-option whatsapp-option"
+                    aria-label="WhatsApp preacher"
+                    title="WhatsApp"
+                  >
+                    <img
+                      src="assets/svgs/icons/whatsapp.svg"
+                      class="icon"
+                      alt="WhatsApp"
+                    />
+                  </a>
                 </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- Future Story -->
-    <Section class="section">
-      <div class="container">
-        <div class="connect">
-          <div class="connect-info">
-            <h2>First time visiting?</h2>
-            <p>We are a welcoming community of believers following the new testament pattern of worship. We would love to have your presence in our midst.</p>
-          </div>
-          <div class="connect-btn">
-            <a href="about-minister.html" class="btn btn-light" onclick="event.stopPropagation()">Get Directions</a>
-            <a href="about-who-we-are.html" class="btn btn-accent" onclick="event.stopPropagation()">Contact Preacher</a>
-          </div>
-        </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
     <!-- Footer -->
     <footer class="footer">
-      <img src="assets/Images/footer.png" class="footer-image">
+      <img src="assets/Images/footer.png" class="footer-image" alt="" />
       <div class="footer-container">
         <div class="container">
           <div class="footer-grid">
@@ -255,7 +472,7 @@
                 class="footer-logo"
               />
               <p class="footer-motto">
-                The Ground and Pillar of Truth – 1 Timothy 3:15
+                The Pillar and Ground of the Truth<br />1 Timothy 3:15
               </p>
             </div>
             <div class="footer-contact">
@@ -279,6 +496,7 @@
               <a
                 href="https://www.youtube.com/@coclawanson"
                 target="_blank"
+                rel="noopener noreferrer"
                 class="btn btn-accent"
                 >YouTube Channel</a
               >
@@ -298,10 +516,11 @@
 
       function toggleDropdown(element) {
         if (window.innerWidth <= 768) {
-          // Check if the click target is a dropdown item link
           const target = event.target;
-          if (target.classList.contains("dropdown-item") || target.closest(".dropdown-item")) {
-            // Allow the link to navigate, don't toggle
+          if (
+            target.classList.contains("dropdown-item") ||
+            target.closest(".dropdown-item")
+          ) {
             return;
           }
           element.classList.toggle("active");
@@ -317,7 +536,6 @@
             link.classList.add("active");
           }
         });
-        // Special handling for dropdown parents
         if (path.includes("/about-")) {
           const aboutLink = document.querySelector(".nav-link.dropdown-toggle");
           if (aboutLink && aboutLink.textContent.includes("About Us")) {
@@ -339,90 +557,33 @@
 
       setActiveNav();
 
-      // Simplified Livestream Implementation - Direct iframe approach
-      let currentVideoId = 'VPQEq919Tw4'; // Default fallback
-      let configCheckInterval;
+      const navToggle = document.getElementById("navToggle");
+      navToggle.addEventListener("click", () => {
+        navToggle.classList.toggle("active");
+      });
 
-      function initializeLivestream() {
-        console.log('Initializing livestream with video ID:', currentVideoId);
-        const container = document.getElementById('youtube-player-container');
-        if (!container) {
-          console.error('YouTube container not found');
-          return;
-        }
+      const preacherContactFab = document.getElementById("preacherContactFab");
+      const preacherContactToggle = document.querySelector(
+        ".preacher-contact-toggle",
+      );
 
-        // Clear loading content and show the video directly
-        container.innerHTML = `
-          <iframe
-            src="https://www.youtube.com/embed/${currentVideoId}?autoplay=1&mute=1&rel=0&modestbranding=1&showinfo=0&iv_load_policy=3"
-            frameborder="0"
-            allow="autoplay; encrypted-media; fullscreen"
-            allowfullscreen
-            style="width: 100%; height: 100%; position: absolute; top: 0; left: 0;">
-          </iframe>
-        `;
+      if (preacherContactFab && preacherContactToggle) {
+        preacherContactToggle.addEventListener("click", function (event) {
+          event.preventDefault();
+          const isOpen = preacherContactFab.classList.toggle("is-open");
+          preacherContactToggle.classList.toggle("selected", isOpen);
+          preacherContactToggle.setAttribute("aria-expanded", String(isOpen));
+        });
 
-        console.log('Livestream iframe created');
+        document.addEventListener("click", function (event) {
+          if (!preacherContactFab.contains(event.target)) {
+            preacherContactFab.classList.remove("is-open");
+            preacherContactToggle.classList.remove("selected");
+            preacherContactToggle.setAttribute("aria-expanded", "false");
+          }
+        });
       }
-
-      function checkConfigFile() {
-        fetch('livestream-config.json', { cache: 'no-cache' })
-          .then(response => response.json())
-          .then(config => {
-            if (config.currentVideoId && config.currentVideoId !== currentVideoId) {
-              console.log('New video ID found in config:', config.currentVideoId);
-              currentVideoId = config.currentVideoId;
-              initializeLivestream(); // Reload with new video
-            }
-          })
-          .catch(error => {
-            console.log('Config check failed:', error);
-          });
-      }
-
-      function showFallback() {
-        const container = document.getElementById('youtube-player-container');
-        if (container) {
-          container.innerHTML = `
-            <div class="livestream-fallback-content">
-              <h3>🔴 Live Worship Service</h3>
-              <p>Join us for live worship and fellowship</p>
-              <p class="livestream-note">Click below to watch our current service</p>
-              <a href="https://www.youtube.com/watch?v=${currentVideoId}" target="_blank" class="btn btn-primary btn-large">Watch Live on YouTube</a>
-              <p class="livestream-fallback"><small>Services are streamed every Sunday</small></p>
-            </div>
-          `;
-        }
-      }
-
-      // Function to update video ID (can be called to change livestream)
-      function updateLiveStream(videoId) {
-        console.log('Manually updating livestream to:', videoId);
-        currentVideoId = videoId;
-        initializeLivestream();
-      }
-
-      // Initialize when page loads
-      window.onload = function() {
-        console.log('Page loaded, initializing livestream...');
-
-        setActiveNav();
-
-        // Load config first, then initialize
-        checkConfigFile();
-
-        // Initialize livestream after a short delay to ensure DOM is ready
-        setTimeout(() => {
-          initializeLivestream();
-        }, 100);
-
-        // Check for config updates every 30 seconds
-        configCheckInterval = setInterval(checkConfigFile, 30000);
-      };
-      const navToggle = document.getElementById ('navToggle')
-      navToggle.addEventListener('click', () =>{
-        navToggle.classList.toggle ('active');
-      })
     </script>
+      <script src="scroll-animations.js"></script>
 </body>
 </html>

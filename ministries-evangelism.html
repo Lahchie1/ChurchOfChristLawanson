@@ -7,6 +7,33 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Evangelism Ministry | Church of Christ, Lawanson</title>
+    <meta name="description" content="Evangelism Ministry at Church of Christ, Lawanson — sharing the gospel through outreach, Bible lectures, and community care." />
+    <meta name="keywords" content="Evangelism Ministry Church of Christ Lawanson, Gospel outreach Lagos, Annual Bible Lectures" />
+    <meta name="author" content="Church of Christ, Lawanson" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#1a237e" />
+    <link rel="canonical" href="https://coclawanson.netlify.app/ministries-evangelism.html" />
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/svg+xml" href="assets/svgs/COCL-Logomark.svg" />
+    <link rel="icon" type="image/png" href="assets/Images/COCL-Logomark.png" />
+    <link rel="apple-touch-icon" href="assets/Images/COCL-Logomark.png" />
+
+    <!-- Open Graph / Link Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Church of Christ, Lawanson" />
+    <meta property="og:title" content="Evangelism Ministry | Church of Christ, Lawanson" />
+    <meta property="og:description" content="Evangelism Ministry at Church of Christ, Lawanson — sharing the gospel through outreach, Bible lectures, and community care." />
+    <meta property="og:url" content="https://coclawanson.netlify.app/ministries-evangelism.html" />
+    <meta property="og:image" content="https://coclawanson.netlify.app/assets/Images/COCL-Logomark.png" />
+    <meta property="og:image:alt" content="Church of Christ, Lawanson Logomark" />
+    <meta property="og:locale" content="en_NG" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Evangelism Ministry | Church of Christ, Lawanson" />
+    <meta name="twitter:description" content="Evangelism Ministry at Church of Christ, Lawanson — sharing the gospel through outreach, Bible lectures, and community care." />
+    <meta name="twitter:image" content="https://coclawanson.netlify.app/assets/Images/COCL-Logomark.png" />
     <link rel="stylesheet" type="text/css" href="styles.css" />
     <link rel="stylesheet" href="ministries-evangelism.css" />
   </head>
@@ -80,6 +107,9 @@
                 >Evangelism</a
               >
               <a href="ministries-health.html" class="dropdown-item">Health</a>
+              <a href="ministries-guidance.html" class="dropdown-item"
+                >Guidance and Counseling</a
+              >
               <a href="ministries-publicity.html" class="dropdown-item"
                 >Publicity</a
               >
@@ -219,7 +249,7 @@
     </section>
 
     <!-- Gallery -->
-    <section class="section">
+    <section class="section" hidden style="display: none;">
       <div class="container">
         <div class="gallery-section">
           <div class="gallery-header">
@@ -280,7 +310,7 @@
 
             <div class="evangelism-join-form-container">
               <h3 class="evangelism-join-form-title">Join the Team</h3>
-              <form class="evangelism-join-form">
+              <form class="evangelism-join-form" onsubmit="handleEvangelismJoin(event)">
                 <input
                   type="text"
                   placeholder="Full Name"
@@ -311,120 +341,66 @@
           <div class="ministry-members-header">
             <h2 class="section-title">Meet Our Members</h2>
             <p class="section-subtitle">
-              Passionate soul-winners carrying the light of Christ to every
-              corner of our community.
+              Passionate soul-winners carrying the light of Christ to every corner of our community.
             </p>
           </div>
 
-          <div class="ministry-members-list">
-            <!-- Head of Ministry -->
-            <div class="ministry-member-top">
-              <div class="ministry-head">
-                <div class="ministry-leader-photo">
-                  <img
-                    src="assets/Images/minister.png"
-                    alt="Bro. Evangelism Head"
-                    class="ministry-head-photo"
-                  />
-                </div>
-                <div class="ministry-head-info">
+          <div class="ministry-members-cards">
+              <div class="ministry-member-item">
+                <div class="ministry-member-avatar" aria-hidden="true">OO</div>
+                <div class="ministry-member-info">
                   <h3>Bro. Ogbu Otola</h3>
                   <p>Evangelism Director</p>
                 </div>
               </div>
-            </div>
 
-            <div class="ministry-members-grid">
-              <!-- Leader 1 -->
-              <div class="ministry-member-card">
-                <div class="ministry-members-photo">
-                  <img
-                    src="assets/Images/leader2.png"
-                    alt="Sis. Outreach Coordinator"
-                    class="members-photo"
-                  />
-                </div>
-                <div class="leader-info">
+              <div class="ministry-member-item">
+                <div class="ministry-member-avatar" aria-hidden="true">M1</div>
+                <div class="ministry-member-info">
                   <h3>Bro. Member 1</h3>
                   <p>Outreach Coordinator</p>
                 </div>
               </div>
 
-              <!-- Leader 2 -->
-              <div class="ministry-member-card">
-                <div class="ministry-members-photo">
-                  <img
-                    src="assets/Images/leader3.png"
-                    alt="Bro. Mission Leader"
-                    class="members-photo"
-                  />
-                </div>
-                <div class="leader-info">
+              <div class="ministry-member-item">
+                <div class="ministry-member-avatar" aria-hidden="true">M2</div>
+                <div class="ministry-member-info">
                   <h3>Bro. Member 2</h3>
                   <p>Missions Coordinator</p>
                 </div>
               </div>
 
-              <!-- Leader 3 -->
-              <div class="ministry-member-card">
-                <div class="ministry-members-photo">
-                  <img
-                    src="assets/Images/leader4.png"
-                    alt="Sis. Discipleship Leader"
-                    class="members-photo"
-                  />
-                </div>
-                <div class="leader-info">
+              <div class="ministry-member-item">
+                <div class="ministry-member-avatar" aria-hidden="true">M3</div>
+                <div class="ministry-member-info">
                   <h3>Bro. Member 3</h3>
                   <p>Discipleship Coordinator</p>
                 </div>
               </div>
 
-              <!-- Leader 4 -->
-              <div class="ministry-member-card">
-                <div class="ministry-members-photo">
-                  <img
-                    src="assets/Images/leader5.png"
-                    alt="Bro. Community Outreach"
-                    class="members-photo"
-                  />
-                </div>
-                <div class="leader-info">
+              <div class="ministry-member-item">
+                <div class="ministry-member-avatar" aria-hidden="true">M4</div>
+                <div class="ministry-member-info">
                   <h3>Bro. Member 4</h3>
                   <p>Community Outreach</p>
                 </div>
               </div>
 
-              <!-- Leader 5 -->
-              <div class="ministry-member-card">
-                <div class="ministry-members-photo">
-                  <img
-                    src="assets/Images/leader6.png"
-                    alt="Sis. Evangelism Member"
-                    class="members-photo"
-                  />
-                </div>
-                <div class="leader-info">
+              <div class="ministry-member-item">
+                <div class="ministry-member-avatar" aria-hidden="true">M5</div>
+                <div class="ministry-member-info">
                   <h3>Bro. Member 5</h3>
                   <p>Team Member</p>
                 </div>
               </div>
 
-              <!-- Leader 6 -->
-              <div class="ministry-member-card">
-                <div class="ministry-members-photo">
-                  <img
-                    src="assets/Images/leader7.png"
-                    alt="Bro. Evangelism Member 2"
-                    class="members-photo"
-                  />
-                </div>
-                <div class="leader-info">
+              <div class="ministry-member-item">
+                <div class="ministry-member-avatar" aria-hidden="true">M6</div>
+                <div class="ministry-member-info">
                   <h3>Bro. Member 6</h3>
                   <p>Team Member</p>
                 </div>
               </div>
-            </div>
           </div>
         </div>
       </div>
@@ -443,7 +419,7 @@
               wide.
             </p>
             <div class="connect-btn">
-              <a href="give.html" class="btn btn-accent">Support Us</a>
+              <a href="give.html#ways-to-support" class="btn btn-accent">Support Us</a>
             </div>
           </div>
         </div>
@@ -463,7 +439,7 @@
                 class="footer-logo"
               />
               <p class="footer-motto">
-                The Ground and Pillar of Truth – 1 Timothy 3:15
+                The Pillar and Ground of the Truth<br />1 Timothy 3:15
               </p>
             </div>
             <div class="footer-contact">
@@ -551,6 +527,17 @@
       navToggle.addEventListener("click", () => {
         navToggle.classList.toggle("active");
       });
+
+      function handleEvangelismJoin(e) {
+        e.preventDefault();
+        const form = e.target;
+        const name = (form.querySelector('input[type="text"]')?.value || "").trim();
+        const email = (form.querySelector('input[type="email"]')?.value || "").trim();
+        const subject = encodeURIComponent("Evangelism Ministry Application");
+        const body = encodeURIComponent(`Hello,\n\nI would like to join the Evangelism Ministry.\n\nFull Name: ${name}\nEmail Address: ${email}\n`);
+        window.location.href = `mailto:josiahchikwendu@gmail.com?subject=${subject}&body=${body}`;
+      }
     </script>
-  </body>
+      <script src="scroll-animations.js"></script>
+</body>
 </html>

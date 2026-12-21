@@ -1,451 +1,483 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Announcements & Bulletin | Church of Christ, Lawanson</title>
-    <link rel="stylesheet" type="text/css" href="styles.css" />
-    <link rel="stylesheet" href="announcements.css">
-  </head>
-  <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-      <div class="nav-container">
-        <a href="index.html" class="logo-link">
-          <img
-            src="assets/svgs/complete-logo-1.svg"
-            alt="Church of Christ, Lawanson Logo"
-            class="nav-logo"
-          />
-        </a>
-        <button
-          class="nav-toggle" id="navToggle"
-          aria-label="Toggle navigation"
-          onclick="toggleNav()"
-        >
-          <div class="line1"></div>
-          <div class="line2"></div>
-          <div class="line3"></div>
-        </button>
-        <ul class="nav-menu" id="navMenu">
-          <li class="nav-item dropdown" onclick="toggleDropdown(this)">
-            <div class="nav-link dropdown-toggle">About Us<img src="assets/svgs/icons/chevron-down.svg" class="dropdown-toggle-icon"></div>
-            <div class="dropdown-menu">
-              <a href="about-who-we-are.html" class="dropdown-item"
-                >Who We Are</a
-              >
-              <a href="about-history.html" class="dropdown-item">Our History</a>
-              <a href="about-beliefs.html" class="dropdown-item">Our Beliefs</a>
-              <a href="about-minister.html" class="dropdown-item"
-                >Meet Our Minister</a
-              >
-              <a href="about-leaders.html" class="dropdown-item"
-                >Church Leaders</a
-              >
-            </div>
-          </li>
-          <li class="nav-item">
-            <a href="worship.html" class="nav-link">Worship & Services</a>
-          </li>
-          <li class="nav-item dropdown" onclick="toggleDropdown(this)">
-            <div class="nav-link dropdown-toggle">Ministries<img src="assets/svgs/icons/chevron-down.svg" class="dropdown-toggle-icon"></div>
-            <div class="dropdown-menu">
-              <a href="ministries-all.html" class="dropdown-item">All Ministries</a>
-              <a href="ministries-secretariat.html" class="dropdown-item"
-                >Secretariat</a
-              >
-              <a href="ministries-finance.html" class="dropdown-item"
-                >Finance</a
-              >
-              <a href="ministries-infrastructure.html" class="dropdown-item"
-                >Infrastructure</a
-              >
-              <a href="ministries-evangelism.html" class="dropdown-item"
-                >Evangelism</a
-              >
-              <a href="ministries-health.html" class="dropdown-item">Health</a>
-              <a href="ministries-publicity.html" class="dropdown-item"
-                >Publicity</a
-              >
-              <a href="ministries-sisters.html" class="dropdown-item"
-                >Sisters</a
-              >
-              <a href="ministries-youth.html" class="dropdown-item">Youth</a>
-              <a href="ministries-children.html" class="dropdown-item"
-                >Children</a
-              >
-              <a href="ministries-singles.html" class="dropdown-item"
-                >Singles</a
-              >
-            </div>
-          </li>
-          <li class="nav-item">
-            <a href="announcements.html" class="nav-link active"
-              >Announcements</a
-            >
-          </li>
-          <li class="nav-item">
-            <a href="resources.html" class="nav-link">Resources</a>
-          </li>
-          <li class="nav-item">
-            <a href="contact.html" class="nav-link">Contact</a>
-          </li>
-          <div class="nav-btn">
-            <a
-              href="give.html"
-              class="btn btn-light"
-              onclick="event.stopPropagation()"
-              >Give Now</a
-            >
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Announcements & Bulletin | Church of Christ, Lawanson</title>
+  <meta name="description"
+    content="View and download this week's Church Bulletin, read important congregation reminders, and stay updated with Church of Christ, Lawanson." />
+  <meta name="keywords"
+    content="Church of Christ Lawanson bulletin, weekly church announcements, Lawanson church news" />
+  <meta name="author" content="Church of Christ, Lawanson" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#1a237e" />
+  <link rel="canonical" href="https://coclawanson.netlify.app/announcements.html" />
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="assets/svgs/COCL-Logomark.svg" />
+  <link rel="icon" type="image/png" href="assets/Images/COCL-Logomark.png" />
+  <link rel="apple-touch-icon" href="assets/Images/COCL-Logomark.png" />
+
+  <!-- Open Graph / Link Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Church of Christ, Lawanson" />
+  <meta property="og:title" content="Announcements & Bulletin | Church of Christ, Lawanson" />
+  <meta property="og:description"
+    content="View and download this week's Church Bulletin, read important congregation reminders, and stay updated with Church of Christ, Lawanson." />
+  <meta property="og:url" content="https://coclawanson.netlify.app/announcements.html" />
+  <meta property="og:image" content="https://coclawanson.netlify.app/assets/Images/COCL-Logomark.png" />
+  <meta property="og:image:alt" content="Church of Christ, Lawanson Logomark" />
+  <meta property="og:locale" content="en_NG" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Announcements & Bulletin | Church of Christ, Lawanson" />
+  <meta name="twitter:description"
+    content="View and download this week's Church Bulletin, read important congregation reminders, and stay updated with Church of Christ, Lawanson." />
+  <meta name="twitter:image" content="https://coclawanson.netlify.app/assets/Images/COCL-Logomark.png" />
+  <link rel="stylesheet" type="text/css" href="styles.css" />
+  <link rel="stylesheet" href="announcements.css">
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo-link">
+        <img src="assets/svgs/complete-logo-1.svg" alt="Church of Christ, Lawanson Logo" class="nav-logo" />
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" onclick="toggleNav()">
+        <div class="line1"></div>
+        <div class="line2"></div>
+        <div class="line3"></div>
+      </button>
+      <ul class="nav-menu" id="navMenu">
+        <li class="nav-item dropdown" onclick="toggleDropdown(this)">
+          <div class="nav-link dropdown-toggle">About Us<img src="assets/svgs/icons/chevron-down.svg"
+              class="dropdown-toggle-icon"></div>
+          <div class="dropdown-menu">
+            <a href="about-who-we-are.html" class="dropdown-item">Who We Are</a>
+            <a href="about-history.html" class="dropdown-item">Our History</a>
+            <a href="about-beliefs.html" class="dropdown-item">Our Beliefs</a>
+            <a href="about-minister.html" class="dropdown-item">Meet Our Minister</a>
+            <a href="about-leaders.html" class="dropdown-item">Church Leaders</a>
           </div>
-        </ul>
-      </div>
-    </nav>
+        </li>
+        <li class="nav-item">
+          <a href="worship.html" class="nav-link">Worship & Services</a>
+        </li>
+        <li class="nav-item dropdown" onclick="toggleDropdown(this)">
+          <div class="nav-link dropdown-toggle">Ministries<img src="assets/svgs/icons/chevron-down.svg"
+              class="dropdown-toggle-icon"></div>
+          <div class="dropdown-menu">
+            <a href="ministries-all.html" class="dropdown-item">All Ministries</a>
+            <a href="ministries-secretariat.html" class="dropdown-item">Secretariat</a>
+            <a href="ministries-finance.html" class="dropdown-item">Finance</a>
+            <a href="ministries-infrastructure.html" class="dropdown-item">Infrastructure</a>
+            <a href="ministries-evangelism.html" class="dropdown-item">Evangelism</a>
+            <a href="ministries-health.html" class="dropdown-item">Health</a>
+            <a href="ministries-guidance.html" class="dropdown-item">Guidance and Counseling</a>
+            <a href="ministries-publicity.html" class="dropdown-item">Publicity</a>
+            <a href="ministries-sisters.html" class="dropdown-item">Sisters</a>
+            <a href="ministries-youth.html" class="dropdown-item">Youth</a>
+            <a href="ministries-children.html" class="dropdown-item">Children</a>
+            <a href="ministries-singles.html" class="dropdown-item">Singles</a>
+          </div>
+        </li>
+        <li class="nav-item">
+          <a href="announcements.html" class="nav-link active">Announcements</a>
+        </li>
+        <li class="nav-item">
+          <a href="resources.html" class="nav-link">Resources</a>
+        </li>
+        <li class="nav-item">
+          <a href="contact.html" class="nav-link">Contact</a>
+        </li>
+        <div class="nav-btn">
+          <a href="give.html" class="btn btn-light" onclick="event.stopPropagation()">Give Now</a>
+        </div>
+      </ul>
+    </div>
+  </nav>
 
-    <!-- Page Hero -->
-    <section class="page-hero">
-      <img src="assets/Images/announcement.png" class="page-hero-image">
-      <div class="page-hero-content">
-        <h1>Announcements & Bulletin</h1>
-        <p class="page-tagline">
-          Stay connected with our community through weekly service programs and
-          ministry updates
-        </p>
-      </div>
-    </section>
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <img src="assets/Images/hero-announcements.png?v=2"
+      alt="Warm-lit wooden church notice board with announcement cards" class="page-hero-image">
+    <div class="page-hero-content">
+      <h1>Announcements & Bulletin</h1>
+      <p class="page-tagline">
+        Stay informed, engaged and connected with our community through weekly services, programs and
+        ministry activities.
+      </p>
+    </div>
+  </section>
 
-    <!-- Current Bulletin Card -->
-    <section class="section">
-      <div class="container">
-        <div class="bulletin-highlight">
-          <div class="bulletin-card">
-            <div class="bulletin-info">
-              <div class="bulletin-badges">
-                <span class="badge badge-primary">March 2026 Edition</span>
-                <span class="badge badge-success">Active</span>
-              </div>
-              <h2>Theme: "Divine Alignment"</h2>
-              <p class="bulletin-desc">
-                Here is the Announcement bulletin for this week. In this bulletin,
-                you would find the following information:
-              </p>
-              <ul class="bulletin-features">
-                <li>
-                  <img src="assets/svgs/icons/check.svg" class="icons">
-                  Order of Service
-                </li>
-                <li>
-                  <img src="assets/svgs/icons/check.svg" class="icons">
-                  Weekly Activities Schedule
-                </li>
-                <li>
-                  <img src="assets/svgs/icons/check.svg" class="icons">
-                  Stewards & Ushers List
-                </li>
-                <li>
-                  <img src="assets/svgs/icons/check.svg" class="icons">
-                  Correspondence and so on...
-                </li>
-              </ul>
-              <div class="bulletin-actions">
-                <a href="#" class="btn btn-light">View Online
-                </a>
-                <a href="#" class="btn btn-accent">Download PDF
-                </a>
-              </div>
+  <!-- Current Bulletin Card -->
+  <section class="section">
+    <div class="container">
+      <div class="bulletin-highlight">
+        <div class="bulletin-card">
+          <div class="bulletin-info">
+            <div class="bulletin-badges">
+              <span class="badge badge-primary" id="currentBulletinEdition">March 2026 Edition</span>
+              <span class="badge badge-success">Active</span>
             </div>
-            <div class="bulletin-cover">
-              <img
-                src="assets/svgs/icons/PDF_icon.svg"
-                alt="Current Bulletin Cover" class="bulletin-cover-image"
-              />
+            <h2>Theme: "Divine Alignment"</h2>
+            <p class="bulletin-desc">
+              Here is the Announcement bulletin for this week. In this bulletin,
+              you would find the following information:
+            </p>
+            <ul class="bulletin-features">
+              <li>
+                <img src="assets/svgs/icons/check.svg" class="icons">
+                Order of Service
+              </li>
+              <li>
+                <img src="assets/svgs/icons/check.svg" class="icons">
+                Weekly Activities Schedule
+              </li>
+              <li>
+                <img src="assets/svgs/icons/check.svg" class="icons">
+                Stewards & Ushers List
+              </li>
+              <li>
+                <img src="assets/svgs/icons/check.svg" class="icons">
+                Correspondence and so on...
+              </li>
+            </ul>
+            <div class="bulletin-actions">
+              <button type="button" class="btn btn-light" id="viewCurrentBulletinBtn">
+                View Bulletin
+              </button>
+              <button type="button" class="btn btn-accent" id="downloadCurrentBulletinBtn">
+                Download PDF
+              </button>
             </div>
+          </div>
+          <div class="bulletin-cover">
+            <img src="assets/svgs/icons/PDF_icon.svg" alt="Current Bulletin Cover" class="bulletin-cover-image" />
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Past Bulletins Archive -->
-    <section class="section">
-      <div class="container">
-        <div class="archive">
-          <h2>Past Bulletins Archive</h2>
-          <div class="archive-grid">
-            <div class="archive-item">
-              <div class="archive-thumb">
-                <img
-                  src="assets/svgs/icons/PDF_icon.svg"
-                  alt="March 30 Bulletin" class="archive-icon"
-                />
-              </div>
-              <p class="archive-date">March 30, 2026</p>
-            </div>
-            <div class="archive-item">
-              <div class="archive-thumb">
-                <img
-                  src="assets/svgs/icons/PDF_icon.svg"
-                  alt="March 23 Bulletin" class="archive-icon"
-                />
-              </div>
-              <p class="archive-date">March 23, 2026</p>
-            </div>
-            <div class="archive-item">
-              <div class="archive-thumb">
-                <img
-                  src="assets/svgs/icons/PDF_icon.svg"
-                  alt="March 16 Bulletin" class="archive-icon"
-                />
-              </div>
-              <p class="archive-date">March 16, 2026</p>
-            </div>
-            <div class="archive-item">
-              <div class="archive-thumb">
-                <img
-                  src="assets/svgs/icons/PDF_icon.svg"
-                  alt="March 9 Bulletin" class="archive-icon"
-                />
-              </div>
-              <p class="archive-date">March 9, 2026</p>
-            </div>
-            <div class="archive-item">
-              <div class="archive-thumb">
-                <img
-                  src="assets/svgs/icons/PDF_icon.svg"
-                  alt="March 2 Bulletin" class="archive-icon"
-                />
-              </div>
-              <p class="archive-date">March 2, 2026</p>
-            </div>
-            <div class="archive-item">
-              <div class="archive-thumb">
-                <img
-                  src="assets/svgs/icons/PDF_icon.svg"
-                  alt="February 23 Bulletin" class="archive-icon"
-                />
-              </div>
-              <p class="archive-date">February 23, 2026</p>
-            </div>
-          </div>
+  <!-- Ministry Dashboard -->
+  <section class="section">
+    <div class="container">
+      <div class="dashboard">
+        <div class="section-header">
+          <h2>Ministry Dashboard</h2>
         </div>
-      </div>
-    </section>
-
-    <!-- Ministry Dashboard -->
-    <section class="section">
-      <div class="container">
-        <div class="dashboard">
-          <div class="section-header">
-            <h2>Ministry Dashboard</h2>
-          </div>
-          <div class="dashboard-grid">
-            <div class="dashboard-left">
-              <!-- Financial Matters -->
-              <div class="dashboard-card">
-                <div class="card-header">
-                  <img src="assets/Images/finance.png" class="dashboard-image">
-                </div>
-                <h3>Financial Matters</h3>
-                <div class="progress-block">
-                  <div class="progress-header">
-                    <span>Church Bus</span>
-                    <span>Goal: <span class="amount">₦25,000,000</span></span>
-                  </div>
-                  <div class="progress-container">
-                    <div class="progress-bar">
-                      <div class="bus-progress-fill"></div>
-                    </div>
-                    <p class="progress-text">10% Complete</p>
-                  </div>
-                </div>
-
-                <div class="progress-block">
-                  <div class="progress-header">
-                    <span>Church Building Restoration</span>
-                    <span>Goal: <span class="amount">₦20,000,000</span></span>
-                  </div>
-                  <div class="progress-container">
-                    <div class="progress-bar">
-                      <div class="hall-progress-fill"></div>
-                    </div>
-                    <p class="progress-text">60% Complete</p>
-                  </div>
-                </div>
-
-                <div class="progress-block">
-                  <div class="progress-header">
-                    <span>Solar Grid</span>
-                    <span>Goal: <span class="amount">₦10,000,000</span></span>
-                  </div>
-                  <div class="progress-container">
-                    <div class="progress-bar">
-                      <div class="solar-progress-fill"></div>
-                    </div>
-                    <p class="progress-text">25% Complete</p>
-                  </div>
-                </div>
-
-                <div class="progress-block">
-                  <div class="progress-header">
-                    <span>Priesthood Furniture Upgrade</span>
-                    <span>Goal: <span class="amount">₦500,000</span></span>
-                  </div>
-                  <div class="progress-container">
-                    <div class="progress-bar">
-                      <div class="priesthood-progress-fill"></div>
-                    </div>
-                    <p class="progress-text">60% Complete</p>
-                  </div>
-                </div>
-                <p class="quote">
-                  "God loves a cheerful giver." Thanks to all contributors!
-                </p>
-              </div>
-
-              <!-- Cooperative Ministry -->
-              <div class="dashboard-card">
-                <div class="card-header">
-                  <img src="assets/Images/cooperative.png" class="dashboard-image">
-                </div>
-                <h3>Unique Royal Cooperative</h3>
-                <p>
-                  Join our cooperative society to support church projects and
-                  member empowerment initiatives.
-                </p>
-                <a href="#" class="btn btn-small btn-outline"
-                  >Learn More & Apply</a
-                >
-              </div>
-            </div>
-
-            <!-- Upcoming Events -->
+        <div class="dashboard-grid">
+          <div class="dashboard-left">
+            <!-- Financial Matters -->
             <div class="dashboard-card">
               <div class="card-header">
-                <img src="assets/Images/events.png" class="dashboard-image">
+                <img src="assets/Images/finance.png" class="dashboard-image">
               </div>
-              <h3>Upcoming Events</h3>
-              <ul class="event-list">
-                <li>
-                  <img src="assets/Images/youth fellowship.png" class="event-image">
-                  <div class="event-contents">
-                    <div class="event-date">
-                      <span class="month">APR</span>
-                      <span class="day">12</span>
-                    </div>
-                    <div class="event-details">
-                      <p class="event-title">Youth Fellowship</p>
-                      <p class="event-location">Fellowship Hall • 4:00 PM</p>
-                    </div>
+              <h3>Financial Matters</h3>
+              <div class="progress-block">
+                <div class="progress-header">
+                  <span>Church Bus</span>
+                  <span>Goal: <span class="amount">₦25,000,000</span></span>
+                </div>
+                <div class="progress-container" hidden style="display: none;">
+                  <div class="progress-bar">
+                    <div class="bus-progress-fill"></div>
                   </div>
-                </li>
-                <li>
-                  <img src="assets/Images/sisters-retreat.png" class="event-image">
-                  <div class="event-contents">
-                    <div class="event-date">
-                      <span class="month">APR</span>
-                      <span class="day">15</span>
-                    </div>
-                    <div class="event-details">
-                      <p class="event-title">Sisters' Retreat Planning</p>
-                      <p class="event-location">Conference Room • 5:00 PM</p>
-                    </div>
+                  <p class="progress-text">10% Complete</p>
+                </div>
+              </div>
+
+              <div class="progress-block">
+                <div class="progress-header">
+                  <span>Church Building Restoration</span>
+                  <span>Goal: <span class="amount">₦20,000,000</span></span>
+                </div>
+                <div class="progress-container" hidden style="display: none;">
+                  <div class="progress-bar">
+                    <div class="hall-progress-fill"></div>
                   </div>
-                </li>
-                <li>
-                  <img src="assets/Images/evangelism-outreach.png" class="event-image">
-                  <div class="event-contents">
-                    <div class="event-date">
-                      <span class="month">APR</span>
-                      <span class="day">19</span>
-                    </div>
-                    <div class="event-details">
-                      <p class="event-title">Evangelism Outreach</p>
-                      <p class="event-location">Ikate Market • 9:00 AM</p>
-                    </div>
+                  <p class="progress-text">60% Complete</p>
+                </div>
+              </div>
+
+              <div class="progress-block">
+                <div class="progress-header">
+                  <span>Solar Grid</span>
+                  <span>Goal: <span class="amount">₦10,000,000</span></span>
+                </div>
+                <div class="progress-container" hidden style="display: none;">
+                  <div class="progress-bar">
+                    <div class="solar-progress-fill"></div>
                   </div>
-                </li>
-              </ul>
+                  <p class="progress-text">25% Complete</p>
+                </div>
+              </div>
+
+              <div class="progress-block">
+                <div class="progress-header">
+                  <span>Priesthood Furniture Upgrade</span>
+                  <span>Goal: <span class="amount">₦500,000</span></span>
+                </div>
+                <div class="progress-container" hidden style="display: none;">
+                  <div class="progress-bar">
+                    <div class="priesthood-progress-fill"></div>
+                  </div>
+                  <p class="progress-text">60% Complete</p>
+                </div>
+              </div>
+              <p class="quote">
+                "God loves a cheerful giver." Thanks to all contributors!
+              </p>
+              <a href="give.html#ways-to-support" class="btn btn-light">Kindly Contribute</a>
+            </div>
+
+            <!-- Cooperative Ministry -->
+            <div class="dashboard-card">
+              <div class="card-header">
+                <img src="assets/Images/cooperative.png" class="dashboard-image">
+              </div>
+              <h3>Unique Royal Cooperative</h3>
+              <p>
+                Join our cooperative society to support church projects and
+                member empowerment initiatives.
+              </p>
+              <a href="#" class="btn btn-small btn-outline">Learn More & Apply</a>
+            </div>
+          </div>
+
+          <!-- Upcoming Events -->
+          <div class="dashboard-card">
+            <div class="card-header">
+              <img src="assets/Images/events.png" class="dashboard-image">
+            </div>
+            <h3>Upcoming Events</h3>
+            <ul class="event-list">
+              <li>
+                <img src="assets/Images/youth fellowship.png" class="event-image">
+                <div class="event-contents">
+                  <div class="event-date">
+                    <span class="month">APR</span>
+                    <span class="day">12</span>
+                  </div>
+                  <div class="event-details">
+                    <p class="event-title">Youth Fellowship</p>
+                    <p class="event-location">Fellowship Hall • 4:00 PM</p>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <img src="assets/Images/sisters-retreat.png" class="event-image">
+                <div class="event-contents">
+                  <div class="event-date">
+                    <span class="month">APR</span>
+                    <span class="day">15</span>
+                  </div>
+                  <div class="event-details">
+                    <p class="event-title">Sisters' Retreat Planning</p>
+                    <p class="event-location">Conference Room • 5:00 PM</p>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <img src="assets/Images/evangelism-outreach.png" class="event-image">
+                <div class="event-contents">
+                  <div class="event-date">
+                    <span class="month">APR</span>
+                    <span class="day">19</span>
+                  </div>
+                  <div class="event-details">
+                    <p class="event-title">Evangelism Outreach</p>
+                    <p class="event-location">Ikate Market • 9:00 AM</p>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <!-- Sermon Schedule Table -->
+    <section class="section" id="sermons">
+      <div class="container">
+        <div class="sermon-schedule">
+          <div class="schedule-section">
+            <div class="section-header">
+              <h2>Upcoming Sermon Schedule</h2>
+            </div>
+            <div class="schedule-table-wrapper">
+              <table class="schedule-table">
+                <thead>
+                  <tr>
+                    <th class="tr-date">Date</th>
+                    <th>Sermon Title</th>
+                    <th>Speaker</th>
+                    <th class="tr-scrpture">Scripture</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="date-cell">Apr 12, 2026</td>
+                    <td class="title-cell">Living the Great Commandment</td>
+                    <td>Bro. Ogbu Otola</td>
+                    <td class="scripture">Matthew 22:36-40</td>
+                  </tr>
+                  <tr>
+                    <td class="date-cell">Apr 19, 2026</td>
+                    <td class="title-cell">Fruit of the Spirit: Peace</td>
+                    <td>Bro. Ogbu Otola</td>
+                    <td class="scripture">Galatians 5:22-23</td>
+                  </tr>
+                  <tr>
+                    <td class="date-cell">Apr 26, 2026</td>
+                    <td class="title-cell">The Power of Forgiveness</td>
+                    <td>Bro. Ogbu Otola</td>
+                    <td class="scripture">Ephesians 4:31-32</td>
+                  </tr>
+                  <tr>
+                    <td class="date-cell">May 3, 2026</td>
+                    <td class="title-cell">Modern Discipleship</td>
+                    <td>Guest Speaker</td>
+                    <td class="scripture">Luke 9:23-24</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Attendance Highlight -->
-    <section
-      class="attendance-section"
-      style="
+    <!-- Teaching Schedule Table -->
+    <section class="section" id="teachings">
+      <div class="container">
+        <div class="teaching-schedule">
+          <div class="schedule-section">
+            <div class="section-header">
+              <h2>Upcoming Teaching Schedule</h2>
+            </div>
+            <div class="schedule-table-wrapper">
+              <table class="schedule-table">
+                <thead>
+                  <tr>
+                    <th class="tr-date">Date</th>
+                    <th>Sermon Title</th>
+                    <th>Speaker</th>
+                    <th class="tr-scrpture">Scripture</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="date-cell">Apr 12, 2026</td>
+                    <td class="title-cell">Living the Great Commandment</td>
+                    <td>Bro. Ogbu Otola</td>
+                    <td class="scripture">Matthew 22:36-40</td>
+                  </tr>
+                  <tr>
+                    <td class="date-cell">Apr 19, 2026</td>
+                    <td class="title-cell">Fruit of the Spirit: Peace</td>
+                    <td>Bro. Ogbu Otola</td>
+                    <td class="scripture">Galatians 5:22-23</td>
+                  </tr>
+                  <tr>
+                    <td class="date-cell">Apr 26, 2026</td>
+                    <td class="title-cell">The Power of Forgiveness</td>
+                    <td>Bro. Ogbu Otola</td>
+                    <td class="scripture">Ephesians 4:31-32</td>
+                  </tr>
+                  <tr>
+                    <td class="date-cell">May 3, 2026</td>
+                    <td class="title-cell">Modern Discipleship</td>
+                    <td>Guest Speaker</td>
+                    <td class="scripture">Luke 9:23-24</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  <!-- Attendance Highlight -->
+  <section class="attendance-section" style="
         background-image: url('assets/Images/attendance-section.png');
-      "
-    >
-      <div class="container">
-        <div class="attendance-box">
-          <h3>Last Sunday's Attendance</h3>
-          <div class="attendance-numbers">
-            <div class="attendance-item">
-              <span class="number">206</span>
-              <span class="label">Adults</span>
-            </div>
-            <div class="attendance-plus">+</div>
-            <div class="attendance-item">
-              <span class="number">121</span>
-              <span class="label">Children</span>
-            </div>
-            <div class="attendance-equals">=</div>
-            <div class="attendance-item total">
-              <span class="number">327</span>
-              <span class="label">Total</span>
-            </div>
+      ">
+    <div class="container">
+      <div class="attendance-box">
+        <h3>Last Sunday's Attendance</h3>
+        <div class="attendance-numbers">
+          <div class="attendance-item">
+            <span class="number">206</span>
+            <span class="label">Adults</span>
           </div>
-          <p class="attendance-date">Sunday, 1st March 2026</p>
+          <div class="attendance-plus">+</div>
+          <div class="attendance-item">
+            <span class="number">121</span>
+            <span class="label">Children</span>
+          </div>
+          <div class="attendance-equals">=</div>
+          <div class="attendance-item total">
+            <span class="number">327</span>
+            <span class="label">Total</span>
+          </div>
         </div>
+        <p class="attendance-date" id="attendanceDate">Sunday, 1st March 2026</p>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="section">
-      <div class="container">
-        <!-- Important Notes -->
-        <div class="notes-section">
-          <div class="notes-box">
-            <div class="notes-content">
-              <h3>Important Notes & Reminders</h3>
-              <div class="notes-grid">
-                <div class="note-item">
-                  <span class="bullet">•</span>
-                  <div class="note-content">
-                    <h4>Membership Meeting</h4>
-                    <p>The quarterly general
+  <section class="section">
+    <div class="container">
+      <!-- Important Notes -->
+      <div class="notes-section">
+        <div class="notes-box">
+          <div class="notes-content">
+            <h3>Important Notes & Reminders</h3>
+            <div class="notes-grid">
+              <div class="note-item">
+                <span class="bullet">•</span>
+                <div class="note-content">
+                  <h4>Membership Meeting</h4>
+                  <p>The quarterly general
                     assembly is scheduled for next Sunday, April 12th, after the
                     second service. All members are encouraged to attend.</p>
-                  </div>
                 </div>
-                <div class="note-item">
-                  <span class="bullet">•</span>
-                  <div class="note-content">
-                    <h4>Building Maintenance</h4>
-                    <p>
-                      The main entrance gate will be repainted this week. Please
-                      use the side entrance on Wednesday and Thursday.
-                    </p>
-                  </div>
+              </div>
+              <div class="note-item">
+                <span class="bullet">•</span>
+                <div class="note-content">
+                  <h4>Building Maintenance</h4>
+                  <p>
+                    The main entrance gate will be repainted this week. Please
+                    use the side entrance on Wednesday and Thursday.
+                  </p>
                 </div>
-                <div class="note-item">
-                  <span class="bullet">•</span>
-                  <div class="note-content">
-                    <h4>Food Pantry</h4>
-                    <p>
-                      We are collecting rice, beans,and garri for distribution
-                      to needy families. Drop off at the welfare office.
-                    </p>
-                  </div>
+              </div>
+              <div class="note-item">
+                <span class="bullet">•</span>
+                <div class="note-content">
+                  <h4>Food Pantry</h4>
+                  <p>
+                    We are collecting rice, beans,and garri for distribution
+                    to needy families. Drop off at the welfare office.
+                  </p>
                 </div>
-                <div class="note-item">
-                  <span class="bullet">•</span>
-                  <div class="note-content">
-                    <h4>Volunteer Call</h4>
-                    <p>
-                      We need ushers for the 8:45 AM service. Contact the head
-                      usher if you can serve.
-                    </p>
+              </div>
+              <div class="note-item">
+                <span class="bullet">•</span>
+                <div class="note-content">
+                  <h4>Volunteer Call</h4>
+                  <p>
+                    We need ushers for the 8:45 AM service. Contact the head
+                    usher if you can serve.
+                  </p>
                   </p>
                 </div>
               </div>
@@ -453,109 +485,335 @@
           </div>
         </div>
       </div>
-    </section>
+  </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-      <img src="assets/Images/footer.png" class="footer-image" />
-      <div class="footer-container">
-        <div class="container">
-          <div class="footer-grid">
-            <div class="footer-brand">
-              <img
-                src="assets/svgs/complete-logo-h-2.svg"
-                alt="Church Logo"
-                class="footer-logo"
-              />
-              <p class="footer-motto">
-                The Ground and Pillar of Truth – 1 Timothy 3:15
-              </p>
-            </div>
-            <div class="footer-contact">
-              <h4>Contact Us</h4>
-              <p>9/11 Odubiyi Street, Ikate, Surulere<br />Lagos, Nigeria</p>
-              <p>Email: coclawanson@yahoo.com</p>
-              <p>Phone: 08069553181 | 08121133361 | 07049172845</p>
-            </div>
-            <div class="footer-links">
-              <h4>Quick Links</h4>
-              <ul>
-                <li><a href="about-who-we-are.html">About Us</a></li>
-                <li><a href="worship.html">Worship Times</a></li>
-                <li><a href="announcements.html">Announcements</a></li>
-                <li><a href="give.html">Give Online</a></li>
-              </ul>
-            </div>
-            <div class="footer-stream">
-              <h4>Watch Live</h4>
-              <p>Join us every Sunday for live streaming</p>
-              <a
-                href="https://www.youtube.com/@coclawanson"
-                target="_blank"
-                class="btn btn-accent"
-                >YouTube Channel</a
-              >
-            </div>
+  <!-- Footer -->
+  <footer class="footer">
+    <img src="assets/Images/footer.png" class="footer-image" />
+    <div class="footer-container">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <img src="assets/svgs/complete-logo-h-2.svg" alt="Church Logo" class="footer-logo" />
+            <p class="footer-motto">
+              The Pillar and Ground of the Truth<br>1 Timothy 3:15
+            </p>
           </div>
-          <div class="footer-bottom">
-            <p>&copy; 2026 Church of Christ, Lawanson. All rights reserved.</p>
+          <div class="footer-contact">
+            <h4>Contact Us</h4>
+            <p>9/11 Odubiyi Street, Ikate, Surulere<br />Lagos, Nigeria</p>
+            <p>Email: coclawanson@yahoo.com</p>
+            <p>Phone: 08069553181 | 08121133361 | 07049172845</p>
+          </div>
+          <div class="footer-links">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="about-who-we-are.html">About Us</a></li>
+              <li><a href="worship.html">Worship Times</a></li>
+              <li><a href="announcements.html">Announcements</a></li>
+              <li><a href="give.html">Give Online</a></li>
+            </ul>
+          </div>
+          <div class="footer-stream">
+            <h4>Watch Live</h4>
+            <p>Join us every Sunday for live streaming</p>
+            <a href="https://www.youtube.com/@coclawanson" target="_blank" class="btn btn-accent">YouTube Channel</a>
           </div>
         </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 Church of Christ, Lawanson. All rights reserved.</p>
+        </div>
       </div>
-    </footer>
+    </div>
+  </footer>
 
-    <script>
-      function toggleNav() {
-        document.getElementById("navMenu").classList.toggle("active");
+  <!-- Bulletin Progress Modal -->
+  <div class="bulletin-modal-backdrop" id="bulletinModalBackdrop" role="dialog" aria-modal="true"
+    aria-labelledby="bulletinModalTitle" hidden>
+    <div class="bulletin-modal">
+      <div class="bulletin-modal-icon">
+        <img src="assets/svgs/icons/PDF_icon.svg" alt="" />
+      </div>
+      <h3 id="bulletinModalTitle">Loading Bulletin</h3>
+      <p class="bulletin-modal-filename" id="bulletinModalFilename"></p>
+      <div class="bulletin-progress-track">
+        <div class="bulletin-progress-bar" id="bulletinProgressBar"></div>
+      </div>
+      <p class="bulletin-modal-status" id="bulletinModalStatus">0%</p>
+      <div class="bulletin-modal-actions" id="bulletinModalActions">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-light" id="bulletinModalFallbackLink"
+          hidden>
+          Open File
+        </a>
+        <button type="button" class="btn btn-outline" id="bulletinModalCloseBtn">
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleNav() {
+      document.getElementById("navMenu").classList.toggle("active");
+    }
+
+    function toggleDropdown(element) {
+      if (window.innerWidth <= 768) {
+        // Check if the click target is a dropdown item link
+        const target = event.target;
+        if (target.classList.contains("dropdown-item") || target.closest(".dropdown-item")) {
+          // Allow the link to navigate, don't toggle
+          return;
+        }
+        element.classList.toggle("active");
       }
+    }
 
-      function toggleDropdown(element) {
-        if (window.innerWidth <= 768) {
-          // Check if the click target is a dropdown item link
-          const target = event.target;
-          if (target.classList.contains("dropdown-item") || target.closest(".dropdown-item")) {
-            // Allow the link to navigate, don't toggle
-            return;
-          }
-          element.classList.toggle("active");
+    function setActiveNav() {
+      const path = window.location.pathname;
+      const filename = path.split("/").pop();
+      const navLinks = document.querySelectorAll(".nav-link");
+      navLinks.forEach((link) => {
+        if (link.getAttribute("href") === filename) {
+          link.classList.add("active");
+        }
+      });
+      // Special handling for dropdown parents
+      if (path.includes("/about-")) {
+        const aboutLink = document.querySelector(".nav-link.dropdown-toggle");
+        if (aboutLink && aboutLink.textContent.includes("About Us")) {
+          aboutLink.classList.add("active");
         }
       }
-
-      function setActiveNav() {
-        const path = window.location.pathname;
-        const filename = path.split("/").pop();
-        const navLinks = document.querySelectorAll(".nav-link");
-        navLinks.forEach((link) => {
-          if (link.getAttribute("href") === filename) {
-            link.classList.add("active");
-          }
-        });
-        // Special handling for dropdown parents
-        if (path.includes("/about-")) {
-          const aboutLink = document.querySelector(".nav-link.dropdown-toggle");
-          if (aboutLink && aboutLink.textContent.includes("About Us")) {
-            aboutLink.classList.add("active");
-          }
-        }
-        if (path.includes("/ministries-")) {
-          const ministriesLink = document.querySelectorAll(
-            ".nav-link.dropdown-toggle",
-          )[1];
-          if (
-            ministriesLink &&
-            ministriesLink.textContent.includes("Ministries")
-          ) {
-            ministriesLink.classList.add("active");
-          }
+      if (path.includes("/ministries-")) {
+        const ministriesLink = document.querySelectorAll(
+          ".nav-link.dropdown-toggle",
+        )[1];
+        if (
+          ministriesLink &&
+          ministriesLink.textContent.includes("Ministries")
+        ) {
+          ministriesLink.classList.add("active");
         }
       }
+    }
 
-      setActiveNav();
-      const navToggle = document.getElementById ('navToggle')
-      navToggle.addEventListener('click', () =>{
-        navToggle.classList.toggle ('active');
-      })
-    </script>
-  </body>
+    setActiveNav();
+    const navToggle = document.getElementById("navToggle");
+    navToggle.addEventListener("click", () => {
+      navToggle.classList.toggle("active");
+    });
+
+    const WEB_APP_URL =
+      "https://script.google.com/macros/s/AKfycby59-kv14rD3lhbZ7M1WT-DYws8HS8Puzot35-E0-FklLgS87HcojE664ph9D_sPfO0/exec";
+
+    function getOrdinalSuffix(day) {
+      if (day > 3 && day < 21) return "th";
+      switch (day % 10) {
+        case 1:
+          return "st";
+        case 2:
+          return "nd";
+        case 3:
+          return "rd";
+        default:
+          return "th";
+      }
+    }
+
+    function getDriveDownloadUrl(viewUrl) {
+      const match = viewUrl.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      if (match && match[1]) {
+        return `https://drive.google.com/uc?export=download&id=${match[1]}`;
+      }
+      return viewUrl;
+    }
+
+    async function openBulletin(fileName, shouldDownload = false) {
+      const backdrop = document.getElementById("bulletinModalBackdrop");
+      const titleEl = document.getElementById("bulletinModalTitle");
+      const filenameEl = document.getElementById("bulletinModalFilename");
+      const barEl = document.getElementById("bulletinProgressBar");
+      const statusEl = document.getElementById("bulletinModalStatus");
+      const fallbackLink = document.getElementById("bulletinModalFallbackLink");
+      const closeBtn = document.getElementById("bulletinModalCloseBtn");
+
+      let progress = 8;
+      let timerId = null;
+      let cancelled = false;
+
+      function setProgress(pct, label) {
+        barEl.style.width = `${pct}%`;
+        statusEl.textContent = label || `${pct}%`;
+      }
+
+      function closeModal(immediate = false) {
+        cancelled = true;
+        if (timerId) clearInterval(timerId);
+        backdrop.classList.remove("is-open");
+        if (immediate) {
+          backdrop.hidden = true;
+          return;
+        }
+        setTimeout(() => {
+          if (!backdrop.classList.contains("is-open")) {
+            backdrop.hidden = true;
+          }
+        }, 220);
+      }
+
+      closeBtn.textContent = "Cancel";
+      closeBtn.onclick = closeModal;
+      fallbackLink.hidden = true;
+      fallbackLink.href = "#";
+
+      titleEl.textContent = shouldDownload
+        ? "Preparing Download"
+        : "Loading Bulletin";
+      filenameEl.textContent = fileName;
+      setProgress(progress, shouldDownload ? "Preparing download... 8%" : "Locating bulletin... 8%");
+
+      backdrop.hidden = false;
+      requestAnimationFrame(() => backdrop.classList.add("is-open"));
+
+      timerId = setInterval(() => {
+        if (progress < 86) {
+          progress += Math.max(2, Math.round((88 - progress) * 0.18));
+          setProgress(
+            progress,
+            shouldDownload
+              ? `Preparing download... ${progress}%`
+              : `Loading bulletin... ${progress}%`,
+          );
+        }
+      }, 180);
+
+      try {
+        const response = await fetch(
+          `${WEB_APP_URL}?name=${encodeURIComponent(fileName)}`,
+        );
+        const result = (await response.text()).trim();
+        if (cancelled) return;
+
+        clearInterval(timerId);
+
+        if (result.startsWith("http")) {
+          const targetUrl = shouldDownload
+            ? getDriveDownloadUrl(result)
+            : result;
+          setProgress(
+            100,
+            shouldDownload
+              ? "Download ready — starting now (100%)"
+              : "Bulletin ready — opening now (100%)",
+          );
+
+          if (shouldDownload) {
+            fallbackLink.textContent = "Download PDF";
+            fallbackLink.href = targetUrl;
+            fallbackLink.hidden = false;
+            closeBtn.textContent = "Close";
+
+            const dlFrame = document.createElement("iframe");
+            dlFrame.style.display = "none";
+            dlFrame.src = targetUrl;
+            document.body.appendChild(dlFrame);
+
+            setTimeout(() => {
+              dlFrame.remove();
+              closeModal();
+            }, 1600);
+          } else {
+            const opened = window.open(targetUrl, "_blank");
+            if (opened) {
+              opened.opener = null;
+              closeModal(true);
+            } else {
+              fallbackLink.textContent = "Open Bulletin";
+              fallbackLink.href = targetUrl;
+              fallbackLink.hidden = false;
+              closeBtn.textContent = "Close";
+              statusEl.textContent = "Ready! Click Open Bulletin below.";
+            }
+          }
+        } else {
+          setProgress(100, `Bulletin not found: ${fileName}`);
+          closeBtn.textContent = "Close";
+        }
+      } catch (error) {
+        if (cancelled) return;
+        clearInterval(timerId);
+        setProgress(100, "Could not load the bulletin. Please try again.");
+        closeBtn.textContent = "Close";
+      }
+    }
+
+    function updateBulletinDates() {
+      const now = new Date();
+      const months = [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December",
+      ];
+
+      // Most recent Sunday (today if Sunday, otherwise previous Sunday)
+      const latestSunday = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate() - now.getDay(),
+      );
+
+      const currentDay = latestSunday.getDate();
+      const currentMonth = months[latestSunday.getMonth()];
+      const currentYear = latestSunday.getFullYear();
+      const currentFileName = `Church Bulletin - ${currentDay}${getOrdinalSuffix(currentDay)} ${currentMonth} ${currentYear}.pdf`;
+
+      // Update current bulletin edition badge
+      const editionEl = document.getElementById("currentBulletinEdition");
+      if (editionEl) {
+        editionEl.textContent = `${currentDay}${getOrdinalSuffix(currentDay)} ${currentMonth} ${currentYear} Edition`;
+      }
+
+      const viewBtn = document.getElementById("viewCurrentBulletinBtn");
+      if (viewBtn) {
+        viewBtn.addEventListener("click", () =>
+          openBulletin(currentFileName, false),
+        );
+      }
+
+      const downloadBtn = document.getElementById(
+        "downloadCurrentBulletinBtn",
+      );
+      if (downloadBtn) {
+        downloadBtn.addEventListener("click", () =>
+          openBulletin(currentFileName, true),
+        );
+      }
+
+      // Update Last Sunday's Attendance date
+      const attendanceDateEl = document.getElementById("attendanceDate");
+      if (attendanceDateEl) {
+        const lastSunday = new Date(latestSunday);
+        if (now.getDay() === 0) {
+          lastSunday.setDate(latestSunday.getDate() - 7);
+        }
+        const dayNum = lastSunday.getDate();
+        attendanceDateEl.textContent = `Sunday, ${dayNum}${getOrdinalSuffix(dayNum)} ${months[lastSunday.getMonth()]} ${lastSunday.getFullYear()}`;
+      }
+    }
+
+    updateBulletinDates();
+  </script>
+    <script src="scroll-animations.js"></script>
+</body>
+
 </html>
-
