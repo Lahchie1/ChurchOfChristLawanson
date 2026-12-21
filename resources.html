@@ -446,8 +446,48 @@
       </div>
     </footer>
 
-    <script>
-      function toggleNav() {
+    <!-- Bulletin Progress Modal -->
+    <div
+      class="bulletin-modal-backdrop"
+      id="bulletinModalBackdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="bulletinModalTitle"
+      hidden
+    >
+      <div class="bulletin-modal">
+        <div class="bulletin-modal-icon">
+          <img src="assets/svgs/icons/PDF_icon.svg" alt="" />
+        </div>
+        <h3 id="bulletinModalTitle">Loading Bulletin</h3>
+        <p class="bulletin-modal-filename" id="bulletinModalFilename"></p>
+        <div class="bulletin-progress-track">
+          <div class="bulletin-progress-bar" id="bulletinProgressBar"></div>
+        </div>
+        <p class="bulletin-modal-status" id="bulletinModalStatus">0%</p>
+        <div class="bulletin-modal-actions" id="bulletinModalActions">
+          <a
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-light"
+            id="bulletinModalFallbackLink"
+            hidden
+          >
+            Open Bulletin
+          </a>
+          <button
+            type="button"
+            class="btn btn-outline"
+            id="bulletinModalCloseBtn"
+          >
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>      function toggleNav() {
         document.getElementById("navMenu").classList.toggle("active");
       }
 
@@ -517,35 +557,87 @@
       }
 
       async function openBulletin(fileName) {
-        const newTab = window.open("about:blank", "_blank");
-        if (newTab) {
-          newTab.document.write(
-            '<p style="font-family: sans-serif; padding: 20px;">Loading bulletin...</p>',
-          );
+        const backdrop = document.getElementById("bulletinModalBackdrop");
+        const titleEl = document.getElementById("bulletinModalTitle");
+        const filenameEl = document.getElementById("bulletinModalFilename");
+        const barEl = document.getElementById("bulletinProgressBar");
+        const statusEl = document.getElementById("bulletinModalStatus");
+        const fallbackLink = document.getElementById("bulletinModalFallbackLink");
+        const closeBtn = document.getElementById("bulletinModalCloseBtn");
+
+        let progress = 8;
+        let timerId = null;
+        let cancelled = false;
+
+        function setProgress(pct, label) {
+          barEl.style.width = `${pct}%`;
+          statusEl.textContent = label || `${pct}%`;
         }
+
+        function closeModal(immediate = false) {
+          cancelled = true;
+          if (timerId) clearInterval(timerId);
+          backdrop.classList.remove("is-open");
+          if (immediate) {
+            backdrop.hidden = true;
+            return;
+          }
+          setTimeout(() => {
+            if (!backdrop.classList.contains("is-open")) {
+              backdrop.hidden = true;
+            }
+          }, 220);
+        }
+
+        closeBtn.textContent = "Cancel";
+        closeBtn.onclick = () => closeModal(false);
+        fallbackLink.hidden = true;
+        fallbackLink.href = "#";
+
+        titleEl.textContent = "Loading Bulletin";
+        filenameEl.textContent = fileName;
+        setProgress(progress, "Locating bulletin... 8%");
+
+        backdrop.hidden = false;
+        requestAnimationFrame(() => backdrop.classList.add("is-open"));
+
+        timerId = setInterval(() => {
+          if (progress < 86) {
+            progress += Math.max(2, Math.round((88 - progress) * 0.18));
+            setProgress(progress, `Loading bulletin... ${progress}%`);
+          }
+        }, 180);
 
         try {
           const response = await fetch(
             `${WEB_APP_URL}?name=${encodeURIComponent(fileName)}`,
           );
           const result = (await response.text()).trim();
+          if (cancelled) return;
+
+          clearInterval(timerId);
 
           if (result.startsWith("http")) {
-            if (newTab) {
-              newTab.location.replace(result);
+            setProgress(100, "Bulletin ready — opening now (100%)");
+            const opened = window.open(result, "_blank");
+            if (opened) {
+              opened.opener = null;
+              closeModal(true);
             } else {
-              window.open(result, "_blank", "noopener,noreferrer");
+              fallbackLink.href = result;
+              fallbackLink.hidden = false;
+              closeBtn.textContent = "Close";
+              statusEl.textContent = "Ready! Click Open Bulletin below.";
             }
-          } else if (newTab) {
-            newTab.document.body.innerHTML = `<p style="font-family: sans-serif; padding: 20px;">Bulletin not found: ${fileName}</p>`;
           } else {
-            alert(`Bulletin not found: ${fileName}`);
+            setProgress(100, `Bulletin not found: ${fileName}`);
+            closeBtn.textContent = "Close";
           }
         } catch (error) {
-          if (newTab) {
-            newTab.close();
-          }
-          alert("Could not load the bulletin. Please try again.");
+          if (cancelled) return;
+          clearInterval(timerId);
+          setProgress(100, "Could not load the bulletin. Please try again.");
+          closeBtn.textContent = "Close";
         }
       }
 
