@@ -232,9 +232,7 @@ img {
 .btn-light.is-selected,
 .btn-light:focus-visible {
 
-  background: var(--white);
-  color: var(--primary);
-  border: 2px solid var(--primary);
+  background: var(--primary-dark); color: var(--white); border: 2px solid var(--primary-dark);
   box-shadow: none;
 }
 .btn-accent {
@@ -250,9 +248,7 @@ img {
 .btn-accent.selected,
 .btn-accent.is-selected,
 .btn-accent:focus-visible {
-  background: var(--white);
-  color: var(--primary-dark);
-  border: 2px solid var(--accent);
+  background: var(--accent-light); color: var(--primary-dark); border: 2px solid var(--accent-light);
   box-shadow: none;
 }
 .btn-small {
@@ -463,33 +459,30 @@ img {
 }
 /* ABOUT PAGE - Who We Are */
 .identity-box {
-
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   max-width: 1200px;
-  margin-top: -100px;
+  margin-top: -135px;
   margin-left: auto;
   margin-right: auto;
   margin-bottom: 40px;
   gap: 1.5rem;
   position: relative;
-  z-index: 1;
+  z-index: 5;
 }
 .identity-item-1 {
 
   background: var(--white);
   padding: 1.5rem;
   border-left: 4px solid var(--accent);
-  border-radius: 8px;
-  box-shadow: none;
+  border-radius: 12px; box-shadow: var(--shadow-md);
 }
 .identity-item-2 {
 
   background: var(--primary-dark);
   padding: 1.5rem;
   border-left: 4px solid var(--accent);
-  border-radius: 8px;
-  box-shadow: none;
+  border-radius: 12px; box-shadow: var(--shadow-md);
 }
 .identity-item-1 p {
 
@@ -862,10 +855,17 @@ font-size: 0.95rem;
   }
 /* ── Who We Are ── */
   .identity-box {
-    grid-template-columns: repeat(2, 1fr);
-    margin-top: -80px;
-    gap: 1.25rem;
-  }
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  max-width: 1200px;
+  margin-top: -135px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 40px;
+  gap: 1.5rem;
+  position: relative;
+  z-index: 5;
+}
   .about-card {
     grid-template-columns: 1.05fr 1fr;
     height: auto;
@@ -981,10 +981,17 @@ body {
   }
 /* ── Who We Are ── */
   .identity-box {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.25rem;
-    margin-bottom: -4rem;
-  }
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  max-width: 1200px;
+  margin-top: -135px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 40px;
+  gap: 1.5rem;
+  position: relative;
+  z-index: 5;
+}
 .about-card {
     grid-template-columns: 1fr;
     height: auto;
@@ -1278,11 +1285,17 @@ body {
   }
 /* ── Section-specific: Who We Are ── */
   .identity-box {
-    grid-template-columns: 1fr;
-    margin-bottom: -2rem;
-    gap: 1rem;
-    padding: 0 0.5rem;
-  }
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  max-width: 1200px;
+  margin-top: -135px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 40px;
+  gap: 1.5rem;
+  position: relative;
+  z-index: 5;
+}
 .about-card {
     grid-template-columns: 1fr;
     height: auto;

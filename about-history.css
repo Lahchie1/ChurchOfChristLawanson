@@ -204,9 +204,7 @@ img {
 .btn-accent.selected,
 .btn-accent.is-selected,
 .btn-accent:focus-visible {
-  background: var(--white);
-  color: var(--primary-dark);
-  border: 2px solid var(--accent);
+  background: var(--accent-light); color: var(--primary-dark); border: 2px solid var(--accent-light);
   box-shadow: none;
 }
 .btn-light {
@@ -222,9 +220,7 @@ img {
 .btn-light.selected,
 .btn-light.is-selected,
 .btn-light:focus-visible {
-  background: var(--white);
-  color: var(--primary);
-  border: 2px solid var(--primary);
+  background: var(--primary-dark); color: var(--white); border: 2px solid var(--primary-dark);
   box-shadow: none;
 }
 .btn-small {
@@ -344,13 +340,24 @@ img {
 }
 .vision-content {
   display: flex;
-  padding: 2rem;
+  padding: 1.5rem 2rem;
   width: fit-content;
-  height: 80px;
+  min-height: 80px;
+  height: auto;
   gap: 10px;
-  background-color: var(--light-blue);
+  background-color: var(--primary);
+  color: var(--white);
+  border-left: 4px solid var(--accent);
   border-radius: 15px;
   align-items: center;
+  box-shadow: var(--shadow-sm);
+}
+.vision-content h4 {
+  color: var(--accent-light);
+  margin-bottom: 0.35rem;
+}
+.vision-content p {
+  color: rgba(255, 255, 255, 0.92);
 }
 .right-content {
   width: 36%;

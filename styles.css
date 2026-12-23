@@ -262,9 +262,9 @@ img {
 .btn-accent.selected,
 .btn-accent.is-selected,
 .btn-accent:focus-visible {
-  background: var(--white);
+  background: var(--accent-light);
   color: var(--primary-dark);
-  border: 2px solid var(--accent);
+  border: 2px solid var(--accent-light);
   transform: translateY(-2px);
   box-shadow: var(--shadow-sm);
 }
@@ -281,15 +281,16 @@ img {
 .btn-light.selected,
 .btn-light.is-selected,
 .btn-light:focus-visible {
-  background: var(--white);
-  color: var(--primary);
-  border: 2px solid var(--primary);
+  background: var(--primary-dark);
+  color: var(--white);
+  border: 2px solid var(--primary-dark);
   transform: translateY(-2px);
   box-shadow: var(--shadow-sm);
 }
 .btn-outline {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
   padding: 1rem 2.5rem;
   border-radius: 15px;
@@ -304,8 +305,30 @@ img {
 .btn-outline.selected,
 .btn-outline.is-selected,
 .btn-outline:focus-visible {
-  background: var(--primary);
+  background: var(--light-blue);
+  color: var(--primary-dark);
+  border-color: var(--primary-dark);
+  transform: translateY(-2px);
+}
+.btn-outline-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem 2.5rem;
+  border-radius: 15px;
+  border: 2px solid var(--white);
   color: var(--white);
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s;
+  background: transparent;
+}
+.btn-outline-light:hover,
+.btn-outline-light:focus-visible {
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--white);
+  transform: translateY(-2px);
 }
 .btn-small {
   display: flex;

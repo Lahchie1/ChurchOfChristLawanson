@@ -233,9 +233,7 @@ img {
 .btn-accent.is-selected,
 .btn-accent:focus-visible {
 
-  background: var(--white);
-  color: var(--primary-dark);
-  border: 2px solid var(--accent);
+  background: var(--accent-light); color: var(--primary-dark); border: 2px solid var(--accent-light);
   box-shadow: none;
 }
 .btn-light {
@@ -253,9 +251,7 @@ img {
 .btn-light.is-selected,
 .btn-light:focus-visible {
 
-  background: var(--white);
-  color: var(--primary);
-  border: 2px solid var(--primary);
+  background: var(--primary-dark); color: var(--white); border: 2px solid var(--primary-dark);
   box-shadow: none;
 }
 .btn-small {

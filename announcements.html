@@ -405,34 +405,6 @@
       </div>
     </section>
 
-  <!-- Attendance Highlight -->
-  <section class="attendance-section" style="
-        background-image: url('assets/Images/attendance-section.png');
-      ">
-    <div class="container">
-      <div class="attendance-box">
-        <h3>Last Sunday's Attendance</h3>
-        <div class="attendance-numbers">
-          <div class="attendance-item">
-            <span class="number">206</span>
-            <span class="label">Adults</span>
-          </div>
-          <div class="attendance-plus">+</div>
-          <div class="attendance-item">
-            <span class="number">121</span>
-            <span class="label">Children</span>
-          </div>
-          <div class="attendance-equals">=</div>
-          <div class="attendance-item total">
-            <span class="number">327</span>
-            <span class="label">Total</span>
-          </div>
-        </div>
-        <p class="attendance-date" id="attendanceDate">Sunday, 1st March 2026</p>
-      </div>
-    </div>
-  </section>
-
   <section class="section">
     <div class="container">
       <!-- Important Notes -->
@@ -503,7 +475,7 @@
             <h4>Contact Us</h4>
             <p>9/11 Odubiyi Street, Ikate, Surulere<br />Lagos, Nigeria</p>
             <p>Email: coclawanson@yahoo.com</p>
-            <p>Phone: 08069553181 | 08121133361 | 07049172845</p>
+            <p>Phone: 08069553181 | 07014950046 | 07049172845</p>
           </div>
           <div class="footer-links">
             <h4>Quick Links</h4>
@@ -797,17 +769,6 @@
         downloadBtn.addEventListener("click", () =>
           openBulletin(currentFileName, true),
         );
-      }
-
-      // Update Last Sunday's Attendance date
-      const attendanceDateEl = document.getElementById("attendanceDate");
-      if (attendanceDateEl) {
-        const lastSunday = new Date(latestSunday);
-        if (now.getDay() === 0) {
-          lastSunday.setDate(latestSunday.getDate() - 7);
-        }
-        const dayNum = lastSunday.getDate();
-        attendanceDateEl.textContent = `Sunday, ${dayNum}${getOrdinalSuffix(dayNum)} ${months[lastSunday.getMonth()]} ${lastSunday.getFullYear()}`;
       }
     }
 

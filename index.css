@@ -367,9 +367,7 @@ border: 2px solid var(--primary);
 .btn-light.is-selected,
 .btn-light:focus-visible {
 
-background: var(--white);
-color: var(--primary);
-border: 2px solid var(--primary);
+background: var(--primary-dark); color: var(--white); border: 2px solid var(--primary-dark);
 transform: translateY(-2px);
 box-shadow: var(--shadow-sm);
 }
@@ -386,9 +384,7 @@ box-shadow: var(--shadow-sm);
 .btn-accent.selected,
 .btn-accent.is-selected,
 .btn-accent:focus-visible {
-  background: var(--white);
-  color: var(--primary-dark);
-  border: 2px solid var(--accent);
+  background: var(--accent-light); color: var(--primary-dark); border: 2px solid var(--accent-light);
   transform: translateY(-2px);
   box-shadow: var(--shadow-sm);
 }
