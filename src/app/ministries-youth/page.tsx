@@ -22,7 +22,7 @@ export default function Page() {
     <>
 {/* Page Hero */}
     <section className="page-hero">
-      <img src="/assets/Images/hero-youth.jpg" className="page-hero-image" />
+      <img src="/assets/Images/hero-resources.jpg" className="page-hero-image" />
       <div className="page-hero-content">
         <h1>Youth Ministry</h1>
         <p className="page-tagline">
