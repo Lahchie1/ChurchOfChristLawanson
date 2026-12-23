@@ -21,7 +21,7 @@ export default function MinisterClient() {
       {/* Page Hero */}
       <section className="page-hero">
         <img
-          src="/assets/Images/hero-minister.png"
+          src="/assets/Images/hero-minister.jpg"
           alt="Study desk with open Bible and warm desk lamp"
           className="page-hero-image"
         />

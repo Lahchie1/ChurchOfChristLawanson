@@ -240,7 +240,7 @@ export default function HistoryClient() {
       {/* Page Hero */}
       <section className="page-hero">
         <img
-          src="/assets/Images/hero-history.png"
+          src="/assets/Images/hero-history.jpg"
           alt="Heritage Bible and wooden pews in historic sanctuary light"
           className="page-hero-image"
         />

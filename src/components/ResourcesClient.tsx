@@ -166,7 +166,7 @@ export default function ResourcesClient() {
       {/* Page Hero */}
       <section className="page-hero">
         <img
-          src="/assets/Images/resources.png"
+          src="/assets/Images/hero-resources.jpg"
           alt="Sermons & Teachings"
           className="page-hero-image"
         />
@@ -373,7 +373,6 @@ export default function ResourcesClient() {
                     />
                   </div>
                   <div className="archive-meta">
-                    <span className="archive-label">Sunday Bulletin</span>
                     <p className="archive-date">{item.dateLabel}</p>
                     <span className="archive-cta">View PDF &rarr;</span>
                   </div>

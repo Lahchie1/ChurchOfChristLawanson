@@ -1512,19 +1512,16 @@ body {
 .archive-meta {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.3rem;
   min-width: 0;
-}
-.archive-label {
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent-dark);
+  text-align: left;
 }
 .archive-date {
   margin: 0;
   padding: 0;
+  width: 100%;
   text-align: left;
   font-size: 1.05rem;
   font-weight: 700;
@@ -1532,10 +1529,13 @@ body {
   line-height: 1.3;
 }
 .archive-cta {
+  display: inline-block;
+  margin: 0;
+  padding: 0;
+  text-align: left;
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--text-light);
-  margin-top: 0.1rem;
   transition: color 0.2s ease, transform 0.2s ease;
 }
 .archive-item:hover .archive-cta {

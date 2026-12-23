@@ -22,7 +22,7 @@ export default function Page() {
     <>
 {/* Page Hero */}
   <section className="page-hero">
-    <img src="/assets/Images/sola-scriptura.png" className="page-hero-image" />
+    <img src="/assets/Images/hero-beliefs.jpg" className="page-hero-image" />
     <div className="page-hero-content">
       <h1>What We Believe</h1>
       <p className="page-tagline">At Church of Christ, Lawanson, our faith is built on the foundation of the Apostles, with
