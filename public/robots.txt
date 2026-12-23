@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /content-management.html
+Disallow: /ministries-guidance.html
+
+Sitemap: https://coclawanson.netlify.app/sitemap.xml
