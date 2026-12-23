@@ -40,7 +40,7 @@ export default function EvangelismClient() {
       {/* Page Hero */}
       <section className="page-hero">
         <img
-          src="/assets/Images/evangelism.png"
+          src="/assets/Images/hero-evangelism.jpg"
           alt="Evangelism Ministry"
           className="page-hero-image"
         />
@@ -290,7 +290,7 @@ export default function EvangelismClient() {
               </p>
             </div>
             <div className="connect-btn">
-              <Link href="/give#ways-to-support" className="btn btn-accent">
+              <Link href="/give#ways-to-support" className="btn btn-primary">
                 Support Us
               </Link>
             </div>

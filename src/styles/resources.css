@@ -1433,9 +1433,10 @@ body {
 /* Past Bulletins Archive */
 .archive {
   background-color: var(--white);
-  padding: 2rem;
-  border-radius: 16px;
+  padding: 2.25rem;
+  border-radius: 20px;
   box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
 }
 .archive-header {
   display: flex;
@@ -1443,16 +1444,25 @@ body {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 1rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.75rem;
 }
 .archive h2 {
   color: var(--primary);
   margin: 0;
-  font-size: 1.8rem;
+  font-size: 1.75rem;
+  letter-spacing: -0.01em;
 }
+.btn.btn-light.archive-view-all,
 .archive-view-all {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: auto;
-  padding: 0.7rem 1.4rem;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: 0.65rem 1.5rem;
+  border-radius: 12px;
+  font-size: 0.95rem;
 }
 .archive-grid {
   display: grid;
@@ -1462,65 +1472,75 @@ body {
 .archive-item {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 1.1rem;
   padding: 1.25rem 1.35rem;
   text-decoration: none;
-  background-color: var(--light-blue);
+  background: linear-gradient(180deg, #f8faff 0%, var(--light-blue) 100%);
   cursor: pointer;
   border-radius: 16px;
-  border: 2px solid transparent;
+  border: 1.5px solid rgba(26, 35, 126, 0.08);
   border-top: 4px solid var(--accent);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
 }
 .archive-item:hover {
   transform: translateY(-4px);
+  background: var(--white);
   border-color: var(--primary);
   border-top-color: var(--accent);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-md);
 }
 .archive-thumb {
-  display: grid;
-  place-items: center;
-  width: 58px;
-  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  padding: 10px;
   flex-shrink: 0;
-  border-radius: 12px;
+  border-radius: 14px;
   background: var(--white);
+  border: 1px solid rgba(26, 35, 126, 0.08);
   box-shadow: var(--shadow-sm);
 }
 .archive-icon {
-  width: 34px;
-  height: 34px;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
+  display: block;
   padding: 0;
 }
 .archive-meta {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 0.25rem;
   min-width: 0;
 }
 .archive-label {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent-dark);
 }
 .archive-date {
+  margin: 0;
   padding: 0;
   text-align: left;
   font-size: 1.05rem;
   font-weight: 700;
   color: var(--primary);
+  line-height: 1.3;
 }
 .archive-cta {
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--text-light);
+  margin-top: 0.1rem;
+  transition: color 0.2s ease, transform 0.2s ease;
 }
 .archive-item:hover .archive-cta {
   color: var(--primary);
+  transform: translateX(2px);
 }
 @media (max-width: 900px) {
   .archive-grid {
@@ -1545,6 +1565,7 @@ body {
     grid-template-columns: 1fr;
     gap: 0.9rem;
   }
+  .btn.btn-light.archive-view-all,
   .archive-view-all {
     order: 3;
     width: 100%;

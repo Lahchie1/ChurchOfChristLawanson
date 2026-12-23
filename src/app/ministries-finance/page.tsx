@@ -22,7 +22,7 @@ export default function Page() {
     <>
 {/* Page Hero */}
     <section className="page-hero">
-      <img src="/assets/Images/hero-finance.png" alt="Wooden church offering box and stewardship ledger in warm light" className="page-hero-image" />
+      <img src="/assets/Images/hero-finance.jpg" alt="Wooden church offering box and stewardship ledger in warm light" className="page-hero-image" />
       <div className="page-hero-content">
         <h1>Financial Ministry</h1>
         <p className="page-tagline">

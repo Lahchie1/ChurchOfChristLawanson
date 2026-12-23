@@ -144,7 +144,7 @@ export default function Navbar() {
                 alt=""
               />
             </div>
-            <div className="dropdown-menu">
+            <div className="dropdown-menu dropdown-menu--columns">
               <Link
                 href="/ministries-all"
                 className={`dropdown-item${isActive("/ministries-all") ? " active" : ""}`}
