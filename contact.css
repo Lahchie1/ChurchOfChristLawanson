@@ -1374,13 +1374,6 @@ body {
     padding: 1rem 0.75rem;
     margin-top: 1rem;
   }
-.ministry-member-card {
-    width: calc(50% - 0.5rem);
-    height: auto;
-  }
-.members-photo {
-    height: 120px;
-  }
 .footer-container {
     padding: 1rem;
   }

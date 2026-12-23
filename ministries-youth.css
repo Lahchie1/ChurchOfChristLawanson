@@ -802,95 +802,6 @@ img {
   text-align: center;
   margin-bottom: 3rem;
 }
-.ministry-members-list {
-
-  display: flex;
-  gap: 1rem;
-  width: 100%;
-}
-.ministry-head {
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  width: 400px;
-  height: fit-content;
-  background-color: var(--primary);
-  border-radius: 16px;
-  padding: 1rem;
-}
-.ministry-leader-photo {
-
-  width: 100%;
-  height: fit-content;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.ministry-head-photo {
-
-  width: 100%;
-  height: 360px;
-  border-radius: 8px;
-}
-.ministry-head-info {
-
-  display: flex;
-  flex-direction: column;
-  padding: 1.5rem;
-  align-items: center;
-}
-.ministry-head-info h3 {
-
-  color: var(--accent);
-  font-size: 1.6rem;
-  margin-bottom: 0.3rem;
-}
-.ministry-head-info p {
-
-  color: var(--white);
-  font-size: 1.2rem;
-  margin-bottom: 0.5rem;
-}
-.ministry-members-grid {
-
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  width: 900px;
-  padding-left: 0.8rem;
-}
-.ministry-member-card {
-
-  background: var(--light-blue);
-  width: 220px;
-  height: 260px;
-  padding: 0.5rem;
-  border-radius: 16px;
-  overflow: hidden;
-  text-align: center;
-  transition:
-    transform 0.3s,
-    box-shadow 0.3s;
-}
-.ministry-members-photo {
-
-  width: 100%;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 4rem;
-  color: var(--white);
-}
-.members-photo {
-
-  width: 100%;
-  height: 160px;
-  border-radius: 8px;
-}
 .activity-track p {
 
   margin-bottom: 0.5rem;
@@ -1380,28 +1291,6 @@ img {
     gap: 1.5rem;
   }
 /* ── Ministry Members ── */
-  .ministry-members-list {
-    flex-direction: row;
-    gap: 1.25rem;
-  }
-.ministry-head {
-    width: 340px;
-    flex-shrink: 0;
-    flex-direction: column;
-  }
-.ministry-head-photo {
-    width: 100%;
-    height: 320px;
-  }
-  .ministry-members-grid {
-    width: 100%;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-  }
-  .ministry-member-card {
-    width: 31.5%;
-    height: 240px;
-  }
   .leader-info {
     padding: 0.5rem;
   }
@@ -1544,36 +1433,6 @@ img {
   .ministry-members {
     margin-top: -2rem;
     margin-bottom: -2rem;
-  }
-  .ministry-members-list {
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-  .ministry-head {
-    width: fit-content;
-    gap: 1.5rem;
-  }
-  .ministry-leader-photo {
-    width: fit-content;
-  }
-  .ministry-head-photo {
-    width: 280px;
-    height: 280px;
-    flex-shrink: 0;
-  }
-  .ministry-head-info {
-    width: 100%;
-  }
-  .ministry-head-info h3 {
-    font-size: 1.3rem;
-  }
-  .ministry-members-grid {
-    width: 100%;
-    justify-content: flex-start;
-  }
-  .ministry-member-card {
-    width: calc(33.333% - 0.75rem);
-    height: auto;
   }
   /* ── Footer ── */
   .footer {
@@ -1856,24 +1715,6 @@ img {
   .ministry-members {
     margin-bottom: -2rem;
   }
-  .ministry-members-list {
-    flex-direction: column;
-    gap: 1rem;
-  }
-  .ministry-head {
-    width: 100%;
-  }
-  .ministry-head-photo {
-    height: 280px;
-  }
-  .ministry-members-grid {
-    width: 100%;
-    justify-content: start;
-    padding-left: 0;
-  }
-  .ministry-member-card {
-    width: calc(50% - 0.5rem);
-  }
   /* ── Ministry Body/Photo ── */
   .ministry-body {
     flex-direction: column;
@@ -2015,13 +1856,6 @@ img {
     padding: 1rem 0.75rem;
     margin-top: 1rem;
   }
-  .ministry-member-card {
-    width: calc(50% - 0.5rem);
-    height: auto;
-  }
-  .members-photo {
-    height: 120px;
-  }
   .gallery-image {
     width: 100%;
     height: 200px;
@@ -2059,10 +1893,6 @@ img {
   }
   .identity-box {
     margin-top: -4rem;
-  }
-  .ministry-members-grid {
-    justify-content: start;
-    padding-left: 0;
   }
   .summary-card {
     min-width: 0;

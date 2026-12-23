@@ -1196,23 +1196,6 @@ body {
     gap: 1rem;
   }
 /* ── Ministry Members ── */
-  .ministry-members-list {
-    flex-direction: column;
-    gap: 1rem;
-  }
-.ministry-head {
-    width: 100%;
-  }
-.ministry-head-photo {
-    height: 280px;
-  }
-.ministry-members-grid {
-    width: 100%;
-    justify-content: center;
-  }
-.ministry-member-card {
-    width: calc(50% - 0.5rem);
-  }
 /* ── Ministry Body/Photo ── */
   .ministry-body {
     flex-direction: column;
@@ -1282,13 +1265,6 @@ body {
   .section {
     padding: 1rem 0.75rem;
     margin-top: 1rem;
-  }
-  .ministry-member-card {
-    width: calc(50% - 0.5rem);
-    height: auto;
-  }
-  .members-photo {
-    height: 120px;
   }
   .footer-container {
     padding: 1rem;

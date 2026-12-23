@@ -709,65 +709,7 @@ transition: gap 0.3s;
 gap: 1rem;
 }
 /* Attendance Section */
-.attendance-section {
-
-background: var(--primary);
-color: var(--white);
-padding: 4rem 2rem;
-width: 100%;
-margin-top: 4rem;
-}
-.attendance-box {
-
-text-align: center;
-}
-.attendance-box h3 {
-
-font-size: 1.8rem;
-margin-bottom: 2rem;
-}
-.attendance-numbers {
-
-display: flex;
-justify-content: center;
-align-items: center;
-gap: 2rem;
-flex-wrap: wrap;
-}
-.attendance-item {
-
-text-align: center;
-}
-.attendance-item .number {
-
-display: block;
-font-size: 3.5rem;
-font-weight: bold;
-line-height: 1;
-}
-.attendance-item .label {
-
-font-size: 1.1rem;
-opacity: 0.9;
-margin-top: 0.5rem;
-display: block;
-}
-.attendance-item.total .number {
-
-color: var(--accent);
-}
 .attendance-plus,
-.attendance-equals {
-
-font-size: 2rem;
-opacity: 0.7;
-}
-.attendance-date {
-
-margin-top: 2rem;
-opacity: 0.8;
-font-style: italic;
-}
 /* Enquiry Section */
 .enquiry-section {
 
@@ -1390,12 +1332,6 @@ font-size: 0.95rem;
     .summaries-header h2 {
         font-size: 1.8rem;
     }
-    .attendance-section {
-        padding: 3rem 2rem;
-    }
-    .attendance-item .number {
-        font-size: 3rem;
-    }
     .enquiry-section {
         padding: 3.5rem 2rem;
     }
@@ -1567,12 +1503,6 @@ body {
   }
   .summaries-header h2 {
     font-size: 1.8rem;
-  }
-  .attendance-section {
-    padding: 3rem 2rem;
-  }
-  .attendance-item .number {
-    font-size: 3rem;
   }
   .enquiry-section {
     padding: 3.5rem 2rem;
@@ -2008,29 +1938,11 @@ body {
   }
 
   /* Attendance */
-  .attendance-section {
-    padding: 2.5rem 1rem;
-    margin-top: 1.5rem;
-  }
 
-  .attendance-box h3 {
-    font-size: 1.4rem;
-    margin-bottom: 1.5rem;
-  }
 
-  .attendance-numbers {
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
 
-  .attendance-item .number {
-    font-size: 2.5rem;
-  }
 
   .attendance-plus,
-  .attendance-equals {
-    font-size: 1.5rem;
-  }
 
   /* Enquiry Section */
   .enquiry-section {
@@ -2117,9 +2029,6 @@ body {
     grid-template-columns: 1fr;
   }
 
-  .attendance-item .number {
-    font-size: 2rem;
-  }
 
   .enquiry-info h2 {
     font-size: 1.4rem;
