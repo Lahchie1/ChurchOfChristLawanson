@@ -1480,39 +1480,76 @@ body {
 }
 .archive-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
 }
 .archive-item {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.35rem;
   text-decoration: none;
-  background-color: var(--white);
+  background-color: var(--light-blue);
   cursor: pointer;
   border-radius: 16px;
-  border: 1px solid rgba(197, 202, 233, 0.55);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  border: 2px solid transparent;
+  border-top: 4px solid var(--accent);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 .archive-item:hover {
-  transform: translateY(-5px);
+  transform: translateY(-4px);
+  border-color: var(--primary);
+  border-top-color: var(--accent);
   box-shadow: var(--shadow-sm);
 }
 .archive-thumb {
-  position: relative;
-  border-radius: 12px 12px 0 0;
-  overflow: hidden;
-  background: var(--light-blue);
-  margin-bottom: 0.25rem;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
 }
 .archive-icon {
-  width: 100%;
-  padding: 1rem;
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  padding: 0;
+}
+.archive-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+.archive-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-dark);
 }
 .archive-date {
-  padding: 0.85rem 0.75rem;
-  text-align: center;
+  padding: 0;
+  text-align: left;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+.archive-cta {
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--text);
+  color: var(--text-light);
+}
+.archive-item:hover .archive-cta {
+  color: var(--primary);
+}
+@media (max-width: 900px) {
+  .archive-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 @media (max-width: 768px) {
   .archive {
@@ -1529,8 +1566,8 @@ body {
   }
   .archive-grid {
     order: 2;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
   }
   .archive-view-all {
     order: 3;
