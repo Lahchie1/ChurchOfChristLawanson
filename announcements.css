@@ -290,8 +290,7 @@ img {
 .btn-outline.is-selected,
 .btn-outline:focus-visible {
 
-  background: var(--primary);
-  color: var(--white);
+  background: var(--light-blue); color: var(--primary-dark); border-color: var(--primary-dark);
 }
 .btn-small {
 

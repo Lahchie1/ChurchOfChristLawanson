@@ -458,11 +458,16 @@ img {
   gap: 0.5rem;
 }
 /* ABOUT PAGE - Who We Are */
+.section:has(.identity-box) {
+  margin-top: 0;
+  position: relative;
+  z-index: 5;
+}
 .identity-box {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   max-width: 1200px;
-  margin-top: -135px;
+  margin-top: -72px;
   margin-left: auto;
   margin-right: auto;
   margin-bottom: 40px;
@@ -854,11 +859,16 @@ font-size: 0.95rem;
     gap: 2rem;
   }
 /* ── Who We Are ── */
-  .identity-box {
+  .section:has(.identity-box) {
+  margin-top: 0;
+  position: relative;
+  z-index: 5;
+}
+.identity-box {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   max-width: 1200px;
-  margin-top: -135px;
+  margin-top: -72px;
   margin-left: auto;
   margin-right: auto;
   margin-bottom: 40px;
@@ -980,11 +990,16 @@ body {
     margin-bottom: 2rem;
   }
 /* ── Who We Are ── */
-  .identity-box {
+  .section:has(.identity-box) {
+  margin-top: 0;
+  position: relative;
+  z-index: 5;
+}
+.identity-box {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   max-width: 1200px;
-  margin-top: -135px;
+  margin-top: -72px;
   margin-left: auto;
   margin-right: auto;
   margin-bottom: 40px;
@@ -1284,11 +1299,16 @@ body {
     padding-top: 1.5rem;
   }
 /* ── Section-specific: Who We Are ── */
-  .identity-box {
+  .section:has(.identity-box) {
+  margin-top: 0;
+  position: relative;
+  z-index: 5;
+}
+.identity-box {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   max-width: 1200px;
-  margin-top: -135px;
+  margin-top: -72px;
   margin-left: auto;
   margin-right: auto;
   margin-bottom: 40px;
