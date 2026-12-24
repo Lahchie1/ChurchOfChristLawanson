@@ -412,7 +412,7 @@ export default function ResourcesClient() {
       {/* Bulletin Progress Modal */}
       {modalOpen && (
         <div
-          className="bulletin-modal-backdrop"
+          className="bulletin-modal-backdrop is-open"
           id="bulletinModalBackdrop"
           role="dialog"
           aria-modal="true"

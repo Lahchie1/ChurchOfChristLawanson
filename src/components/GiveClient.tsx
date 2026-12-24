@@ -3,14 +3,14 @@
 import React, { useState } from "react";
 
 export default function GiveClient() {
-  const [copiedAccount, setCopiedAccount] = useState<string | null>(null);
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [formMessage, setFormMessage] = useState("");
 
-  const copyToClipboard = (text: string) => {
+  const copyToClipboard = (text: string, key: string) => {
     if (navigator.clipboard) {
       navigator.clipboard.writeText(text).then(() => {
-        setCopiedAccount(text);
-        setTimeout(() => setCopiedAccount(null), 2000);
+        setCopiedKey(key);
+        setTimeout(() => setCopiedKey(null), 2000);
       });
     }
   };
@@ -104,11 +104,11 @@ export default function GiveClient() {
                     <button
                       type="button"
                       className="copy-btn"
-                      onClick={() => copyToClipboard("2016866362")}
+                      onClick={() => copyToClipboard("2016866362", "projects")}
                       title="Copy"
                     >
                       <span>
-                        {copiedAccount === "2016866362" ? "copied!" : "copy"}
+                        {copiedKey === "projects" ? "copied!" : "copy"}
                       </span>
                     </button>
                   </div>
@@ -145,11 +145,11 @@ export default function GiveClient() {
                     <button
                       type="button"
                       className="copy-btn accent"
-                      onClick={() => copyToClipboard("2081538913")}
+                      onClick={() => copyToClipboard("2081538913", "preacher")}
                       title="Copy"
                     >
                       <span>
-                        {copiedAccount === "2081538913" ? "copied!" : "copy"}
+                        {copiedKey === "preacher" ? "copied!" : "copy"}
                       </span>
                     </button>
                   </div>
@@ -187,11 +187,11 @@ export default function GiveClient() {
                     <button
                       type="button"
                       className="copy-btn"
-                      onClick={() => copyToClipboard("2016866362")}
+                      onClick={() => copyToClipboard("2016866362", "gospel")}
                       title="Copy"
                     >
                       <span>
-                        {copiedAccount === "2016866362" ? "copied!" : "copy"}
+                        {copiedKey === "gospel" ? "copied!" : "copy"}
                       </span>
                     </button>
                   </div>

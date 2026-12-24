@@ -509,6 +509,7 @@ export default function HistoryClient() {
                       name="phone"
                       type="tel"
                       autoComplete="tel"
+                      required
                       value={requesterPhone}
                       onChange={(e) => setRequesterPhone(e.target.value)}
                     />

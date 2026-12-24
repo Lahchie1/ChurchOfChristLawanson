@@ -123,7 +123,7 @@ export default function MinisterClient() {
 
             <div className="minister-info">
               <div className="bio-title">
-                <h2>Biograpahy</h2>
+                <h2>Biography</h2>
               </div>
               <div className="minister-bio">
                 <p>

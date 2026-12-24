@@ -656,7 +656,7 @@ export default function AnnouncementsClient() {
       {/* Bulletin Loading / Download Popup Modal */}
       {modalOpen && (
         <div
-          className="bulletin-modal-backdrop"
+          className="bulletin-modal-backdrop is-open"
           id="bulletinModalBackdrop"
           role="dialog"
           aria-modal="true"
