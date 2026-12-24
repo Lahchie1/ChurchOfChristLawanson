@@ -38,12 +38,10 @@ export default function Page() {
         <div className="financial-reports">
           <div className="ministry-overview">
             <div className="section-title-span">
-              <h2>Capital Projects & Restoration</h2>
-            </div>
-            <div className="description-schedule">
+              <h2>Capital Projects &amp; Restoration</h2>
               <p className="section-subtitle-span">
                 Witness the transformation of our sacred spaces as we invest in a
-              sustainable future for generations to come.
+                sustainable future for generations to come.
               </p>
             </div>
           </div>

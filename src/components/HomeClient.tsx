@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
-const TOTAL_SLIDES = 3;
+const TOTAL_SLIDES = 4;
 
 export default function HomeClient() {
   const router = useRouter();
@@ -108,6 +108,22 @@ export default function HomeClient() {
               }}
             />
           </div>
+
+          {/* Slide 4: Hero Slide Test */}
+          <div
+            className={`slide${currentSlide === 4 ? " active" : ""}`}
+            data-slide="4"
+            onClick={() => router.push("/worship")}
+          >
+            <div
+              className="slide-bg"
+              style={{
+                backgroundImage: 'url("/assets/Images/hero-slide-test.png")',
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+              }}
+            />
+          </div>
         </div>
 
         {/* Slider Controls */}
@@ -145,6 +161,12 @@ export default function HomeClient() {
             className={`dot${currentSlide === 3 ? " active" : ""}`}
             onClick={() => goToSlide(3)}
             aria-label="Slide 3"
+          />
+          <button
+            type="button"
+            className={`dot${currentSlide === 4 ? " active" : ""}`}
+            onClick={() => goToSlide(4)}
+            aria-label="Slide 4"
           />
         </div>
       </section>
