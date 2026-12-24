@@ -193,6 +193,13 @@ img {
   transform: translateY(0);
 }
 
+.dropdown.dropdown--dismissed:hover .dropdown-menu {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-8px);
+}
+
 .dropdown-item {
   display: block;
   padding: 0.8rem 1.5rem;

@@ -8,6 +8,7 @@ export default function Navbar() {
   const pathname = usePathname() || "/";
   const [menuOpen, setMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [dismissedDropdown, setDismissedDropdown] = useState<string | null>(null);
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
@@ -23,15 +24,18 @@ export default function Navbar() {
     }
   };
 
-  const closeMenu = () => {
+  const closeMenu = (dropdownName?: string) => {
     setMenuOpen(false);
     setOpenDropdown(null);
+    if (dropdownName) {
+      setDismissedDropdown(dropdownName);
+    }
   };
 
   return (
     <nav className="navbar">
       <div className="nav-container">
-        <Link href="/" className="logo-link" onClick={closeMenu}>
+        <Link href="/" className="logo-link" onClick={() => closeMenu()}>
           <img
             src="/assets/svgs/complete-logo-1.svg"
             alt="Church of Christ, Lawanson Logo"
@@ -53,8 +57,9 @@ export default function Navbar() {
 
         <ul className={`nav-menu${menuOpen ? " active" : ""}`} id="navMenu">
           <li
-            className={`nav-item dropdown${openDropdown === "about" ? " active" : ""}`}
+            className={`nav-item dropdown${openDropdown === "about" ? " active" : ""}${dismissedDropdown === "about" ? " dropdown--dismissed" : ""}`}
             onClick={() => toggleDropdown("about")}
+            onMouseLeave={() => setDismissedDropdown((prev) => (prev === "about" ? null : prev))}
           >
             <div
               className={`nav-link dropdown-toggle${isAboutActive ? " active" : ""}`}
@@ -72,7 +77,7 @@ export default function Navbar() {
                 className={`dropdown-item${isActive("/about-who-we-are") ? " active" : ""}`}
                 onClick={(e) => {
                   e.stopPropagation();
-                  closeMenu();
+                  closeMenu("about");
                 }}
               >
                 Who We Are
@@ -82,7 +87,7 @@ export default function Navbar() {
                 className={`dropdown-item${isActive("/about-history") ? " active" : ""}`}
                 onClick={(e) => {
                   e.stopPropagation();
-                  closeMenu();
+                  closeMenu("about");
                 }}
               >
                 Our History
@@ -92,7 +97,7 @@ export default function Navbar() {
                 className={`dropdown-item${isActive("/about-beliefs") ? " active" : ""}`}
                 onClick={(e) => {
                   e.stopPropagation();
-                  closeMenu();
+                  closeMenu("about");
                 }}
               >
                 Our Beliefs
@@ -102,7 +107,7 @@ export default function Navbar() {
                 className={`dropdown-item${isActive("/about-minister") ? " active" : ""}`}
                 onClick={(e) => {
                   e.stopPropagation();
-                  closeMenu();
+                  closeMenu("about");
                 }}
               >
                 Meet Our Minister
@@ -112,7 +117,7 @@ export default function Navbar() {
                 className={`dropdown-item${isActive("/about-leaders") ? " active" : ""}`}
                 onClick={(e) => {
                   e.stopPropagation();
-                  closeMenu();
+                  closeMenu("about");
                 }}
               >
                 Church Leaders
@@ -124,15 +129,16 @@ export default function Navbar() {
             <Link
               href="/worship"
               className={`nav-link${isActive("/worship") ? " active" : ""}`}
-              onClick={closeMenu}
+              onClick={() => closeMenu()}
             >
               Worship &amp; Services
             </Link>
           </li>
 
           <li
-            className={`nav-item dropdown${openDropdown === "ministries" ? " active" : ""}`}
+            className={`nav-item dropdown${openDropdown === "ministries" ? " active" : ""}${dismissedDropdown === "ministries" ? " dropdown--dismissed" : ""}`}
             onClick={() => toggleDropdown("ministries")}
+            onMouseLeave={() => setDismissedDropdown((prev) => (prev === "ministries" ? null : prev))}
           >
             <div
               className={`nav-link dropdown-toggle${isMinistriesActive ? " active" : ""}`}
@@ -150,7 +156,7 @@ export default function Navbar() {
                 className={`dropdown-item${isActive("/ministries-all") ? " active" : ""}`}
                 onClick={(e) => {
                   e.stopPropagation();
-                  closeMenu();
+                  closeMenu("ministries");
                 }}
               >
                 All Ministries
@@ -160,7 +166,7 @@ export default function Navbar() {
                 className={`dropdown-item${isActive("/ministries-secretariat") ? " active" : ""}`}
                 onClick={(e) => {
                   e.stopPropagation();
-                  closeMenu();
+                  closeMenu("ministries");
                 }}
               >
                 Secretariat
@@ -170,7 +176,7 @@ export default function Navbar() {
                 className={`dropdown-item${isActive("/ministries-finance") ? " active" : ""}`}
                 onClick={(e) => {
                   e.stopPropagation();
-                  closeMenu();
+                  closeMenu("ministries");
                 }}
               >
                 Finance
@@ -180,7 +186,7 @@ export default function Navbar() {
                 className={`dropdown-item${isActive("/ministries-infrastructure") ? " active" : ""}`}
                 onClick={(e) => {
                   e.stopPropagation();
-                  closeMenu();
+                  closeMenu("ministries");
                 }}
               >
                 Infrastructure
@@ -190,7 +196,7 @@ export default function Navbar() {
                 className={`dropdown-item${isActive("/ministries-evangelism") ? " active" : ""}`}
                 onClick={(e) => {
                   e.stopPropagation();
-                  closeMenu();
+                  closeMenu("ministries");
                 }}
               >
                 Evangelism
@@ -200,7 +206,7 @@ export default function Navbar() {
                 className={`dropdown-item${isActive("/ministries-health") ? " active" : ""}`}
                 onClick={(e) => {
                   e.stopPropagation();
-                  closeMenu();
+                  closeMenu("ministries");
                 }}
               >
                 Health
@@ -218,7 +224,7 @@ export default function Navbar() {
                 className={`dropdown-item${isActive("/ministries-publicity") ? " active" : ""}`}
                 onClick={(e) => {
                   e.stopPropagation();
-                  closeMenu();
+                  closeMenu("ministries");
                 }}
               >
                 Publicity
@@ -228,7 +234,7 @@ export default function Navbar() {
                 className={`dropdown-item${isActive("/ministries-sisters") ? " active" : ""}`}
                 onClick={(e) => {
                   e.stopPropagation();
-                  closeMenu();
+                  closeMenu("ministries");
                 }}
               >
                 Sisters
@@ -238,7 +244,7 @@ export default function Navbar() {
                 className={`dropdown-item${isActive("/ministries-youth") ? " active" : ""}`}
                 onClick={(e) => {
                   e.stopPropagation();
-                  closeMenu();
+                  closeMenu("ministries");
                 }}
               >
                 Youth
@@ -248,7 +254,7 @@ export default function Navbar() {
                 className={`dropdown-item${isActive("/ministries-children") ? " active" : ""}`}
                 onClick={(e) => {
                   e.stopPropagation();
-                  closeMenu();
+                  closeMenu("ministries");
                 }}
               >
                 Children
@@ -258,7 +264,7 @@ export default function Navbar() {
                 className={`dropdown-item${isActive("/ministries-singles") ? " active" : ""}`}
                 onClick={(e) => {
                   e.stopPropagation();
-                  closeMenu();
+                  closeMenu("ministries");
                 }}
               >
                 Singles
@@ -270,7 +276,7 @@ export default function Navbar() {
             <Link
               href="/announcements"
               className={`nav-link${isActive("/announcements") ? " active" : ""}`}
-              onClick={closeMenu}
+              onClick={() => closeMenu()}
             >
               Announcements
             </Link>
@@ -279,7 +285,7 @@ export default function Navbar() {
             <Link
               href="/resources"
               className={`nav-link${isActive("/resources") ? " active" : ""}`}
-              onClick={closeMenu}
+              onClick={() => closeMenu()}
             >
               Resources
             </Link>
@@ -288,7 +294,7 @@ export default function Navbar() {
             <Link
               href="/contact"
               className={`nav-link${isActive("/contact") ? " active" : ""}`}
-              onClick={closeMenu}
+              onClick={() => closeMenu()}
             >
               Contact
             </Link>
@@ -299,7 +305,7 @@ export default function Navbar() {
               className="btn btn-light"
               onClick={(e) => {
                 e.stopPropagation();
-                closeMenu();
+                closeMenu("ministries");
               }}
             >
               Give Now
