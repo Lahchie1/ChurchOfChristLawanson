@@ -23,7 +23,7 @@ export default function Page() {
 {/* Page Hero */}
         <section className="page-hero">
         <img src="/assets/Images/hero-ministries.jpg" alt="Diverse hands gathered in unity over an open Bible" className="page-hero-image" />
-        <div className="page-hero-content" about-us>
+        <div className="page-hero-content">
             <h1>Our Ministries</h1>
             <p className="page-tagline">Serving the Lord and One Another</p>
         </div>

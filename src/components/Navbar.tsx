@@ -2,13 +2,28 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function Navbar() {
   const pathname = usePathname() || "/";
   const [menuOpen, setMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [dismissedDropdown, setDismissedDropdown] = useState<string | null>(null);
+  const aboutDropdownRef = useRef<HTMLLIElement>(null);
+  const ministriesDropdownRef = useRef<HTMLLIElement>(null);
+
+  useEffect(() => {
+    if (!dismissedDropdown) return;
+    const handlePointerMove = (e: MouseEvent) => {
+      const activeRef =
+        dismissedDropdown === "about" ? aboutDropdownRef : ministriesDropdownRef;
+      if (activeRef.current && !activeRef.current.contains(e.target as Node)) {
+        setDismissedDropdown(null);
+      }
+    };
+    document.addEventListener("mousemove", handlePointerMove, { passive: true });
+    return () => document.removeEventListener("mousemove", handlePointerMove);
+  }, [dismissedDropdown]);
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
@@ -57,9 +72,9 @@ export default function Navbar() {
 
         <ul className={`nav-menu${menuOpen ? " active" : ""}`} id="navMenu">
           <li
+            ref={aboutDropdownRef}
             className={`nav-item dropdown${openDropdown === "about" ? " active" : ""}${dismissedDropdown === "about" ? " dropdown--dismissed" : ""}`}
             onClick={() => toggleDropdown("about")}
-            onMouseLeave={() => setDismissedDropdown((prev) => (prev === "about" ? null : prev))}
           >
             <div
               className={`nav-link dropdown-toggle${isAboutActive ? " active" : ""}`}
@@ -136,9 +151,9 @@ export default function Navbar() {
           </li>
 
           <li
+            ref={ministriesDropdownRef}
             className={`nav-item dropdown${openDropdown === "ministries" ? " active" : ""}${dismissedDropdown === "ministries" ? " dropdown--dismissed" : ""}`}
             onClick={() => toggleDropdown("ministries")}
-            onMouseLeave={() => setDismissedDropdown((prev) => (prev === "ministries" ? null : prev))}
           >
             <div
               className={`nav-link dropdown-toggle${isMinistriesActive ? " active" : ""}`}
