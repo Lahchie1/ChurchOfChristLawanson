@@ -1,0 +1,40 @@
+name: Auto Update Church Bulletin Data
+
+on:
+  schedule:
+    # 00:00 UTC every Sunday = 1:00 AM WAT (Africa/Lagos)
+    - cron: "0 0 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-bulletin:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install bulletin parser dependencies
+        run: npm install --prefix scripts --no-audit --no-fund
+
+      - name: Fetch and parse latest Sunday bulletin
+        run: node scripts/update-bulletin.mjs
+
+      - name: Commit and push updated bulletin data
+        run: |
+          if git diff --quiet src/data/bulletin-data.json; then
+            echo "No bulletin changes detected."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/bulletin-data.json
+          git commit -m "chore: auto-update weekly bulletin data"
+          git push

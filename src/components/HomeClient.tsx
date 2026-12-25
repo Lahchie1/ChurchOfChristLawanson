@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import bulletinData from "@/data/bulletin-data.json";
 
 const TOTAL_SLIDES = 4;
 
@@ -203,13 +204,9 @@ export default function HomeClient() {
           <div className="thought-box">
             <h3>Thought for the Week</h3>
             <blockquote>
-              &ldquo;No life is perfect; no job is perfect. No childhood is
-              perfect; no marriage is perfect. And no group of people will
-              always meet our expectations. But we have a perfect God, who guides
-              us through this imperfect life, with unfailing strength, unmatched
-              wisdom, and infinite love.&rdquo;
+              &ldquo;{bulletinData.thoughtForTheWeek.quote}&rdquo;
             </blockquote>
-            <cite>&mdash; Keep trusting in God</cite>
+            <cite>&mdash; {bulletinData.thoughtForTheWeek.cite}</cite>
           </div>
         </div>
       </section>

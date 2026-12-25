@@ -1,0 +1,104 @@
+{
+  "lastUpdatedBulletin": "Church Bulletin - 20th December 2026.pdf",
+  "quarterTheme": "Divine Alignment",
+  "thoughtForTheWeek": {
+    "quote": "No life is perfect; no job is perfect. No childhood is perfect; no marriage is perfect. And no group of people will always meet our expectations. But we have a perfect God, who guides us through this imperfect life, with unfailing strength, unmatched wisdom, and infinite love.",
+    "cite": "Keep trusting in God"
+  },
+  "upcomingEvents": [
+    {
+      "month": "DEC",
+      "day": "24",
+      "title": "Youth Week 2026",
+      "location": "Thurs. 24th – Thurs. 31st Dec.",
+      "image": "/assets/Images/youth fellowship.png",
+      "alt": "Youth Fellowship"
+    },
+    {
+      "month": "DEC",
+      "day": "26",
+      "title": "Wedding: Esther Okorie & Samuel Oguobi",
+      "location": "Helsone Hotel, Aba • 11:00 AM",
+      "image": "/assets/Images/sisters-retreat.png",
+      "alt": "Wedding"
+    },
+    {
+      "month": "JAN",
+      "day": "03",
+      "title": "New Year Thanksgiving",
+      "location": "Church Auditorium • Morning Worship",
+      "image": "/assets/Images/evangelism-outreach.png",
+      "alt": "New Year Thanksgiving"
+    }
+  ],
+  "sermonSchedule": [
+    {
+      "date": "Dec 6, 2026",
+      "title": "Divine Alignment in the Digital Age",
+      "speaker": "Bro. Ogbu Otola (Min.)",
+      "scripture": "Rom. 12:2; 1 Cor. 6:12"
+    },
+    {
+      "date": "Dec 13, 2026",
+      "title": "Divine Alignment in the Digital Age",
+      "speaker": "Bro. Ogbu Otola (Min.)",
+      "scripture": "Phil. 4:8; Eph. 5:15–16"
+    },
+    {
+      "date": "Dec 20, 2026",
+      "title": "Divine Alignment in Marriage & the Christian Home",
+      "speaker": "Bro. Ogbu Otola (Min.)",
+      "scripture": "Rom. 12:2; Eph. 5:15–16"
+    },
+    {
+      "date": "Dec 27, 2026",
+      "title": "Youth Week Sermon",
+      "speaker": "Bro. Bright Amidiagbe",
+      "scripture": "11:10 AM – 11:50 AM"
+    }
+  ],
+  "teachingSchedule": [
+    {
+      "date": "Dec 6, 2026",
+      "program": "Quarter 4 Teaching Program",
+      "teacher": "Bro. Nelson Simeon",
+      "time": "9:00 AM – 9:45 AM"
+    },
+    {
+      "date": "Dec 13, 2026",
+      "program": "Quarter 4 Teaching Program",
+      "teacher": "Bro. Idong Stephen",
+      "time": "9:00 AM – 9:45 AM"
+    },
+    {
+      "date": "Dec 20, 2026",
+      "program": "Quarter 4 Teaching Program",
+      "teacher": "Bro. Ogbu Otola (Min.)",
+      "time": "9:00 AM – 9:45 AM"
+    },
+    {
+      "date": "Dec 27, 2026",
+      "program": "Youth Week",
+      "teacher": "Bro. Kizito Jasper",
+      "time": "9:00 AM – 9:45 AM"
+    }
+  ],
+  "importantNotes": [
+    {
+      "title": "Youth Week 2026",
+      "body": "Runs from Thursday 24th to Thursday 31st December 2026. Ankara is available: 6 yards at ₦6,000 and 12 yards at ₦12,000."
+    },
+    {
+      "title": "Preacher’s Family Support",
+      "body": "Quarter 1 support takes place on Sunday, 28th March 2027 on a zonal basis. Dedicated UBA account for monthly support: 2081538913."
+    },
+    {
+      "title": "Special Sunday Collections",
+      "body": "We give twice every 1st and 3rd Sunday — supporting Evangelism and Benevolence respectively. Inform the finance team when transfers are made."
+    },
+    {
+      "title": "Worship & Compound Etiquette",
+      "body": "Please fill the visitor’s register at the security post, keep phones on silent during worship, and note children may not play football while cars are parked."
+    }
+  ]
+}

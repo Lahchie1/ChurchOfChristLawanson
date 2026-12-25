@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import bulletinData from "@/data/bulletin-data.json";
 
 const WEB_APP_URL =
   "https://script.google.com/macros/s/AKfycby59-kv14rD3lhbZ7M1WT-DYws8HS8Puzot35-E0-FklLgS87HcojE664ph9D_sPfO0/exec";
@@ -216,7 +217,7 @@ export default function AnnouncementsClient() {
                   </span>
                   <span className="badge badge-success">Active</span>
                 </div>
-                <h2>Theme: &ldquo;Divine Alignment&rdquo;</h2>
+                <h2>Theme: &ldquo;{bulletinData.quarterTheme}&rdquo;</h2>
                 <p className="bulletin-desc">
                   Here is the Announcement bulletin for this week. In this
                   bulletin, you would find the following information:
@@ -420,65 +421,25 @@ export default function AnnouncementsClient() {
                 </div>
                 <h3>Upcoming Events</h3>
                 <ul className="event-list">
-                  <li>
-                    <img
-                      src="/assets/Images/youth fellowship.png"
-                      alt="Youth Fellowship"
-                      className="event-image"
-                    />
-                    <div className="event-contents">
-                      <div className="event-date">
-                        <span className="month">DEC</span>
-                        <span className="day">24</span>
+                  {bulletinData.upcomingEvents.map((ev, idx) => (
+                    <li key={`${ev.title}-${idx}`}>
+                      <img
+                        src={ev.image}
+                        alt={ev.alt}
+                        className="event-image"
+                      />
+                      <div className="event-contents">
+                        <div className="event-date">
+                          <span className="month">{ev.month}</span>
+                          <span className="day">{ev.day}</span>
+                        </div>
+                        <div className="event-details">
+                          <p className="event-title">{ev.title}</p>
+                          <p className="event-location">{ev.location}</p>
+                        </div>
                       </div>
-                      <div className="event-details">
-                        <p className="event-title">Youth Week 2026</p>
-                        <p className="event-location">
-                          Thurs. 24th &ndash; Thurs. 31st Dec.
-                        </p>
-                      </div>
-                    </div>
-                  </li>
-                  <li>
-                    <img
-                      src="/assets/Images/sisters-retreat.png"
-                      alt="Wedding"
-                      className="event-image"
-                    />
-                    <div className="event-contents">
-                      <div className="event-date">
-                        <span className="month">DEC</span>
-                        <span className="day">26</span>
-                      </div>
-                      <div className="event-details">
-                        <p className="event-title">
-                          Wedding: Esther Okorie &amp; Samuel Oguobi
-                        </p>
-                        <p className="event-location">
-                          Helsone Hotel, Aba &bull; 11:00 AM
-                        </p>
-                      </div>
-                    </div>
-                  </li>
-                  <li>
-                    <img
-                      src="/assets/Images/evangelism-outreach.png"
-                      alt="New Year Thanksgiving"
-                      className="event-image"
-                    />
-                    <div className="event-contents">
-                      <div className="event-date">
-                        <span className="month">JAN</span>
-                        <span className="day">03</span>
-                      </div>
-                      <div className="event-details">
-                        <p className="event-title">New Year Thanksgiving</p>
-                        <p className="event-location">
-                          Church Auditorium &bull; Morning Worship
-                        </p>
-                      </div>
-                    </div>
-                  </li>
+                    </li>
+                  ))}
                 </ul>
               </div>
             </div>
@@ -505,36 +466,14 @@ export default function AnnouncementsClient() {
                     </tr>
                   </thead>
                   <tbody>
-                    <tr>
-                      <td className="date-cell">Dec 6, 2026</td>
-                      <td className="title-cell">
-                        Divine Alignment in the Digital Age
-                      </td>
-                      <td>Bro. Ogbu Otola (Min.)</td>
-                      <td className="scripture">Rom. 12:2; 1 Cor. 6:12</td>
-                    </tr>
-                    <tr>
-                      <td className="date-cell">Dec 13, 2026</td>
-                      <td className="title-cell">
-                        Divine Alignment in the Digital Age
-                      </td>
-                      <td>Bro. Ogbu Otola (Min.)</td>
-                      <td className="scripture">Phil. 4:8; Eph. 5:15&ndash;16</td>
-                    </tr>
-                    <tr>
-                      <td className="date-cell">Dec 20, 2026</td>
-                      <td className="title-cell">
-                        Divine Alignment in Marriage &amp; the Christian Home
-                      </td>
-                      <td>Bro. Ogbu Otola (Min.)</td>
-                      <td className="scripture">Rom. 12:2; Eph. 5:15&ndash;16</td>
-                    </tr>
-                    <tr>
-                      <td className="date-cell">Dec 27, 2026</td>
-                      <td className="title-cell">Youth Week Sermon</td>
-                      <td>Bro. Bright Amidiagbe</td>
-                      <td className="scripture">11:10 AM &ndash; 11:50 AM</td>
-                    </tr>
+                    {bulletinData.sermonSchedule.map((row, idx) => (
+                      <tr key={`${row.date}-${idx}`}>
+                        <td className="date-cell">{row.date}</td>
+                        <td className="title-cell">{row.title}</td>
+                        <td>{row.speaker}</td>
+                        <td className="scripture">{row.scripture}</td>
+                      </tr>
+                    ))}
                   </tbody>
                 </table>
               </div>
@@ -562,30 +501,14 @@ export default function AnnouncementsClient() {
                     </tr>
                   </thead>
                   <tbody>
-                    <tr>
-                      <td className="date-cell">Dec 6, 2026</td>
-                      <td className="title-cell">Quarter 4 Teaching Program</td>
-                      <td>Bro. Nelson Simeon</td>
-                      <td className="scripture">9:00 AM &ndash; 9:45 AM</td>
-                    </tr>
-                    <tr>
-                      <td className="date-cell">Dec 13, 2026</td>
-                      <td className="title-cell">Quarter 4 Teaching Program</td>
-                      <td>Bro. Idong Stephen</td>
-                      <td className="scripture">9:00 AM &ndash; 9:45 AM</td>
-                    </tr>
-                    <tr>
-                      <td className="date-cell">Dec 20, 2026</td>
-                      <td className="title-cell">Quarter 4 Teaching Program</td>
-                      <td>Bro. Ogbu Otola (Min.)</td>
-                      <td className="scripture">9:00 AM &ndash; 9:45 AM</td>
-                    </tr>
-                    <tr>
-                      <td className="date-cell">Dec 27, 2026</td>
-                      <td className="title-cell">Youth Week</td>
-                      <td>Bro. Kizito Jasper</td>
-                      <td className="scripture">9:00 AM &ndash; 9:45 AM</td>
-                    </tr>
+                    {bulletinData.teachingSchedule.map((row, idx) => (
+                      <tr key={`${row.date}-${idx}`}>
+                        <td className="date-cell">{row.date}</td>
+                        <td className="title-cell">{row.program}</td>
+                        <td>{row.teacher}</td>
+                        <td className="scripture">{row.time}</td>
+                      </tr>
+                    ))}
                   </tbody>
                 </table>
               </div>
@@ -602,50 +525,15 @@ export default function AnnouncementsClient() {
               <div className="notes-content">
                 <h3>Important Notes &amp; Reminders</h3>
                 <div className="notes-grid">
-                  <div className="note-item">
-                    <span className="bullet">&bull;</span>
-                    <div className="note-content">
-                      <h4>Youth Week 2026</h4>
-                      <p>
-                        Runs from Thursday 24th to Thursday 31st December 2026.
-                        Ankara is available: 6 yards at &#8358;6,000 and 12
-                        yards at &#8358;12,000.
-                      </p>
+                  {bulletinData.importantNotes.map((note, idx) => (
+                    <div className="note-item" key={`${note.title}-${idx}`}>
+                      <span className="bullet">&bull;</span>
+                      <div className="note-content">
+                        <h4>{note.title}</h4>
+                        <p>{note.body}</p>
+                      </div>
                     </div>
-                  </div>
-                  <div className="note-item">
-                    <span className="bullet">&bull;</span>
-                    <div className="note-content">
-                      <h4>Preacher&rsquo;s Family Support</h4>
-                      <p>
-                        Quarter 1 support takes place on Sunday, 28th March 2027
-                        on a zonal basis. Dedicated UBA account for monthly
-                        support: 2081538913.
-                      </p>
-                    </div>
-                  </div>
-                  <div className="note-item">
-                    <span className="bullet">&bull;</span>
-                    <div className="note-content">
-                      <h4>Special Sunday Collections</h4>
-                      <p>
-                        We give twice every 1st and 3rd Sunday &mdash;
-                        supporting Evangelism and Benevolence respectively.
-                        Inform the finance team when transfers are made.
-                      </p>
-                    </div>
-                  </div>
-                  <div className="note-item">
-                    <span className="bullet">&bull;</span>
-                    <div className="note-content">
-                      <h4>Worship &amp; Compound Etiquette</h4>
-                      <p>
-                        Please fill the visitor&rsquo;s register at the security
-                        post, keep phones on silent during worship, and note
-                        children may not play football while cars are parked.
-                      </p>
-                    </div>
-                  </div>
+                  ))}
                 </div>
               </div>
             </div>
