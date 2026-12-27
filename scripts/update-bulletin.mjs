@@ -62,7 +62,6 @@ function getOrdinal(n) {
 }
 
 function getLagosDate(baseDate = new Date()) {
-  // Africa/Lagos is fixed UTC+1 (no DST)
   const utcMs = baseDate.getTime() + baseDate.getTimezoneOffset() * 60000;
   return new Date(utcMs + 60 * 60000);
 }
@@ -105,40 +104,54 @@ function parseQuarterTheme(text) {
 }
 
 function parseThoughtForTheWeek(lines) {
-  // Thought lines appear between the scripture line (Rom. 12:2...) and "Keep trusting in God" or "OTHER INFORMATION"
   const scriptureIdx = lines.findIndex((l) =>
     /Rom\.\s*12:2|Philippians\s*4:8|Eph\.\s*5:15/i.test(l)
   );
-  const keepIdx = lines.findIndex((l, i) =>
-    i > (scriptureIdx >= 0 ? scriptureIdx : 0) &&
-    /^Keep\s+trusting\s+in\s+God/i.test(l)
+  const otherInfoIdx = lines.findIndex(
+    (l, i) => i > (scriptureIdx >= 0 ? scriptureIdx : 0) && /^OTHER\s+INFORMATION$/i.test(l)
   );
 
-  if (scriptureIdx !== -1 && keepIdx !== -1 && keepIdx > scriptureIdx) {
-    const bodyLines = lines
-      .slice(scriptureIdx + 1, keepIdx)
-      .filter((l) => !/^THOUGHT FOR THE WEEK$/i.test(l));
-    if (bodyLines.length > 0) {
-      let quote = bodyLines.join(". ").replace(/\.\s*\./g, ".");
-      // Join softly if lines look like sentences without trailing punctuation
-      quote = bodyLines
-        .map((l, idx) => {
-          if (/[.!?]$/.test(l)) return l;
-          return idx === bodyLines.length - 1 ? `${l}.` : l;
-        })
-        .join(" ");
-      quote = quote.replace(/\s+/g, " ").trim();
-      return {
-        quote,
-        cite: lines[keepIdx],
-      };
+  if (scriptureIdx === -1) return null;
+  const endLimit = otherInfoIdx !== -1 ? otherInfoIdx : Math.min(lines.length, scriptureIdx + 15);
+  const candidateLines = lines
+    .slice(scriptureIdx + 1, endLimit)
+    .filter((l) => !/^THOUGHT FOR THE WEEK$/i.test(l));
+
+  if (candidateLines.length === 0) return null;
+
+  let cite = "Keep trusting in God";
+  const keepIdx = candidateLines.findIndex((l) => /^Keep\s+trusting\s+in\s+God/i.test(l));
+  let bodyLines = candidateLines;
+
+  if (keepIdx !== -1) {
+    cite = candidateLines[keepIdx];
+    bodyLines = candidateLines.slice(0, keepIdx);
+  } else {
+    // Strip trailing ALL-CAPS sermon/bulletin title line before OTHER INFORMATION (e.g., "DIVINE ALIGNMENT IN MARRIAGE...")
+    while (
+      bodyLines.length > 1 &&
+      bodyLines[bodyLines.length - 1] === bodyLines[bodyLines.length - 1].toUpperCase() &&
+      /[A-Z]{4,}/.test(bodyLines[bodyLines.length - 1])
+    ) {
+      bodyLines = bodyLines.slice(0, -1);
     }
   }
-  return null;
+
+  if (bodyLines.length === 0) return null;
+
+  const quote = bodyLines
+    .map((l, idx) => {
+      if (/[.!?]$/.test(l)) return l;
+      return idx === bodyLines.length - 1 ? `${l}.` : l;
+    })
+    .join(" ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  return { quote, cite };
 }
 
 function parseScheduleRows(sectionText, defaultTitle) {
-  // Join broken superscript ordinals like "6\nth\nDecember 2026"
   const normalized = sectionText
     .replace(/(\d+)\s*\n\s*(st|nd|rd|th)\s*\n\s*([A-Za-z]+\s+\d{4})/gi, "$1$2 $3")
     .replace(/(\d+)\s*\n\s*(st|nd|rd|th)\b/gi, "$1$2")
@@ -200,64 +213,74 @@ function parseNumberedEvents(text) {
     /EVENTS\/MATTERS\s+TO\s+REMEMBER([\s\S]*?)LEADERS\/PROGRAM/i
   );
   if (!m) return [];
-  const block = m[1].replace(/\r?\n/g, " ");
+  const block = m[1].replace(/(\d+)\s*\n\s*(st|nd|rd|th)\b/gi, "$1$2").replace(/\r?\n/g, " ");
   const items = [];
-  const itemRegex = /(?:^|\s)(\d{1,2})\.\s+([\s\S]*?)(?=(?:\s\d{1,2}\.\s)|$)/g;
+  const itemRegex = /(?:^|\s)(\d{1,2})\.\s+([\s\S]*?)(?=(?:\s\d{1,2}\.\s)|If you are interested in being a member|$)/g;
   let match;
   while ((match = itemRegex.exec(block)) !== null) {
-    items.push(normalizeSpace(match[2]));
+    items.push({ num: match[1], text: normalizeSpace(match[2]) });
   }
   return items;
 }
 
+function makeEventTitle(text) {
+  if (/wedding of/i.test(text)) {
+    const w = text.match(/wedding of\s+([^w]+?)\s+will hold/i);
+    return w ? `Wedding: ${normalizeSpace(w[1])}` : "Church Wedding";
+  }
+  if (/thanksgiving/i.test(text)) return "Thanksgiving Service";
+  if (/youth week/i.test(text)) return "Youth Week 2026";
+  if (/preacher.?s\s+family|monthly\s+salary/i.test(text)) return "Preacher's Family Support";
+  if (/church\s+projects|2016866362/i.test(text)) return "Church Projects Support";
+  if (/sweep/i.test(text)) return "Sisters Sanctuary Sweeping";
+  if (/cooperative/i.test(text)) return "Unique Royal Cooperative";
+  if (/giving twice/i.test(text)) return "1st & 3rd Sunday Special Giving";
+  if (/bus project/i.test(text)) return "Church Bus Project";
+  if (/membership number/i.test(text)) return "Membership Number Reminder";
+  if (/meet with/i.test(text)) {
+    const m = text.match(/meet with\s+([^.]+?)(?:\s+after|\s+on|$)/i);
+    return m ? `Church Meeting: ${normalizeSpace(m[1])}` : "Church Meeting";
+  }
+  const firstSentence = text.split(".")[0].trim();
+  return firstSentence.length > 55 ? `${firstSentence.slice(0, 52)}...` : firstSentence;
+}
+
 function extractUpcomingEvents(numberedItems, fallbackEvents) {
-  const events = [];
+  if (!numberedItems || numberedItems.length === 0) return fallbackEvents;
+
   const imageCycle = [
     { image: "/assets/Images/youth fellowship.png", alt: "Church Event" },
     { image: "/assets/Images/sisters-retreat.png", alt: "Fellowship Event" },
     { image: "/assets/Images/evangelism-outreach.png", alt: "Church Program" },
   ];
 
-  for (const item of numberedItems) {
-    // Look for items with an explicit date like "24th to Thurs. 31st", "Sat. 26th December 2026", "Sunday, 3rd January 2026"
+  return numberedItems.map((entry, idx) => {
+    const item = entry.text;
     const dateMatch = item.match(
       /(\d{1,2})(?:st|nd|rd|th)?\s+(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)/i
     );
-    if (!dateMatch) continue;
-    // Skip quarterly preacher support far in future or generic recurring items unless Thanksgiving/Wedding/Youth Week
-    if (/quarterly support/i.test(item)) continue;
 
-    const day = dateMatch[1].padStart(2, "0");
-    const mIdx = MONTHS.findIndex((mo) =>
-      mo.toLowerCase().startsWith(dateMatch[2].slice(0, 3).toLowerCase())
-    );
-    const month = mIdx >= 0 ? SHORT_MONTHS[mIdx] : "DEC";
+    let month = "ITEM";
+    let day = entry.num.padStart(2, "0");
 
-    let title = item.split(".")[0].trim();
-    if (/wedding of/i.test(item)) {
-      const w = item.match(/wedding of\s+([^w]+?)\s+will hold/i);
-      title = w ? `Wedding: ${normalizeSpace(w[1])}` : "Church Wedding";
-    } else if (/thanksgiving/i.test(item)) {
-      title = "Thanksgiving Service";
-    } else if (/youth week/i.test(item)) {
-      title = "Youth Week";
-    } else if (title.length > 55) {
-      title = `${title.slice(0, 52)}...`;
+    if (dateMatch) {
+      day = dateMatch[1].padStart(2, "0");
+      const mIdx = MONTHS.findIndex((mo) =>
+        mo.toLowerCase().startsWith(dateMatch[2].slice(0, 3).toLowerCase())
+      );
+      if (mIdx >= 0) month = SHORT_MONTHS[mIdx];
     }
 
-    const icon = imageCycle[events.length % imageCycle.length];
-    events.push({
+    const icon = imageCycle[idx % imageCycle.length];
+    return {
       month,
       day,
-      title,
-      location: item.length > 75 ? `${item.slice(0, 72)}...` : item,
+      title: makeEventTitle(item),
+      location: item,
       image: icon.image,
       alt: icon.alt,
-    });
-    if (events.length >= 3) break;
-  }
-
-  return events.length > 0 ? events : fallbackEvents;
+    };
+  });
 }
 
 function parseImportantNotes(text, fallbackNotes) {
@@ -265,14 +288,12 @@ function parseImportantNotes(text, fallbackNotes) {
   if (!m) return fallbackNotes;
   const bullets = m[1]
     .split(/|•/)
-    .map((b) => normalizeSpace(b))
+    .map((b) => normalizeSpace(b).replace(/\s*\.\s*\.\s*$/, ".").replace(/^\.\s*/, ""))
     .filter((b) => b.length > 8);
 
   if (bullets.length === 0) return fallbackNotes;
 
-  const grouped = [];
-  for (let i = 0; i < Math.min(4, bullets.length); i++) {
-    const body = bullets[i].replace(/\s*\.\s*\.\s*$/, ".").trim();
+  return bullets.slice(0, 4).map((body) => {
     let title = "Congregation Reminder";
     if (/finance|transfer/i.test(body)) title = "Finance & Transfers";
     else if (/football|compound|children/i.test(body)) title = "Compound Etiquette";
@@ -280,9 +301,95 @@ function parseImportantNotes(text, fallbackNotes) {
     else if (/phone|silent|visitor|sunday school/i.test(body)) title = "Worship Etiquette";
     else if (/property/i.test(body)) title = "Church Property";
     else if (/live streaming/i.test(body)) title = "Live Streaming";
-    grouped.push({ title, body });
+    return { title, body };
+  });
+}
+
+function extractField(block, label, stopLabels) {
+  const stopPattern = stopLabels.join("|");
+  const re = new RegExp(`${label}\\s*:\\s*([\\s\\S]*?)(?=${stopPattern}|$)`, "i");
+  const m = block.match(re);
+  if (!m) return "";
+  return normalizeSpace(m[1]);
+}
+
+function parseWeeklyClasses(text, existingClasses) {
+  const result = structuredClone(existingClasses || {});
+
+  // 1. Tuesday Sisters' Class
+  const sisMatch = text.match(
+    /(\d{1,2}\/\d{1,2}\/\d{4})\s+Tuesday\s+Sisters[’']?\s*Class\s+([\d:]+\s*(?:am|pm)\s*[-–]\s*[\d:]+\s*(?:am|pm))([\s\S]*?)(?=\d{1,2}\/\d{1,2}\/\d{4}\s+Wed\.|Wed\.\s*Bible)/i
+  );
+  if (sisMatch) {
+    const [, date, time, rawBody] = sisMatch;
+    const body = normalizeSpace(rawBody);
+    const stops = ["Moderator\\s*:", "Leader\\s*:", "Opening\\s+Prayer\\s*:", "Closing\\s+Prayer\\s*:"];
+    const moderator = extractField(body, "Moderator", stops);
+    const leader = extractField(body, "Leader", stops);
+    const openingPrayer = extractField(body, "Opening\\s+Prayer", stops);
+    const closingPrayer = extractField(body, "Closing\\s+Prayer", stops);
+
+    result.sistersClass = {
+      date: normalizeSpace(date),
+      time: normalizeSpace(time),
+      programme: /YOUTH WEEK PROG/i.test(body) ? "Youth Week Programme" : "",
+      moderator: moderator || "TBA",
+      leader: leader || "TBA",
+      openingPrayer: openingPrayer || "TBA",
+      closingPrayer: closingPrayer || "TBA",
+    };
   }
-  return grouped;
+
+  // 2. Wednesday Bible & Song Class
+  const wedMatch = text.match(
+    /(\d{1,2}\/\d{1,2}\/\d{4})\s+Wed\.\s*Bible\s*&?\s*Song\s*Class\s+([\d:]+\s*(?:am|pm)\s*[-–]\s*[\d:]+\s*(?:am|pm))([\s\S]*?)(?=\d{1,2}\/\d{1,2}\/\d{4}\s+(?:Time\s*:[\s\S]*?)?Thursday)/i
+  );
+  if (wedMatch) {
+    const [, date, time, rawBody] = wedMatch;
+    // Strip trailing attendance count like "65"
+    const body = normalizeSpace(rawBody).replace(/\s+\d{1,3}\s*$/, "").trim();
+    const stops = ["Song\\s+Leader\\s*:", "Leader\\s*:", "Topic\\s*:", "Ushers\\s*:"];
+    const songLeader = extractField(body, "Song\\s+Leader", stops);
+    const leader = extractField(body, "Leader", stops);
+    const topic = extractField(body, "Topic", stops);
+    const ushers = extractField(body, "Ushers", stops);
+
+    result.wednesdayClass = {
+      date: normalizeSpace(date),
+      time: normalizeSpace(time),
+      programme: /YOUTH WEEK PROG/i.test(body) ? "Youth Week Programme" : "",
+      songLeader: songLeader || "TBA",
+      leader: leader || "TBA",
+      topic: topic || (/YOUTH WEEK PROG/i.test(body) ? "Youth Week Programme" : "TBA"),
+      ushers: ushers || "TBA",
+    };
+  }
+
+  // 3. Friday Youth Class
+  const friMatch = text.match(
+    /(\d{1,2}\/\d{1,2}\/\d{4})\s+Friday\s+Youth\s+Class\s+([\d:]+\s*(?:am|pm)\s*[-–]\s*[\d:]+\s*(?:am|pm))([\s\S]*)$/i
+  );
+  if (friMatch) {
+    const [, date, time, rawBody] = friMatch;
+    const body = normalizeSpace(rawBody);
+    const stops = ["Programme\\s*:", "Moderator\\s*:", "Song\\s+leader\\s*:", "Usher\\s*:", "Time\\s*:"];
+    const programme = extractField(body, "Programme", stops);
+    const moderator = extractField(body, "Moderator", stops);
+    const songLeader = extractField(body, "Song\\s+leader", stops);
+    const usher = extractField(body, "Usher", stops);
+    const customTime = extractField(body, "Time", stops);
+
+    result.youthClass = {
+      date: normalizeSpace(date),
+      time: customTime || normalizeSpace(time),
+      programme: programme || "Weekly Youth Class",
+      moderator: moderator || "TBA",
+      songLeader: songLeader || "TBA",
+      usher: usher || "TBA",
+    };
+  }
+
+  return result;
 }
 
 async function fetchPdfBufferFromWebApp(fileName) {
@@ -348,6 +455,7 @@ async function main() {
     existing.upcomingEvents
   );
   const importantNotes = parseImportantNotes(text, existing.importantNotes);
+  const weeklyClasses = parseWeeklyClasses(text, existing.weeklyClasses);
 
   const updated = {
     lastUpdatedBulletin: bulletinName,
@@ -357,6 +465,7 @@ async function main() {
     sermonSchedule,
     teachingSchedule,
     importantNotes,
+    weeklyClasses,
   };
 
   fs.writeFileSync(DATA_PATH, `${JSON.stringify(updated, null, 2)}\n`, "utf-8");

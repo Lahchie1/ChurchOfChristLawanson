@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "@/styles/ministries-sisters.css";
+import bulletinData from "@/data/bulletin-data.json";
 
 export const metadata: Metadata = {
   title: "Sisters Ministry",
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
+  const sistersWeek = bulletinData.weeklyClasses?.sistersClass;
   return (
     <>
 {/* Page Hero */}
@@ -51,116 +53,59 @@ export default function Page() {
       </div>
     </div>
 
-    {/* Weekly Sisters Schedule */}
+    {/* Weekly & Monthly Sisters Schedule */}
     <section className="section">
       <div className="container">
         <div className="sisters-activity-schedule">
           <div className="ministry-overview">
             <div className="section-title-span">
-              <h2>Weekly Sisters Class</h2>
+              <h2>Sisters&apos; Class &amp; Monthly Activities</h2>
               <p className="section-subtitle-span">
                 Deepen your understanding of the Word through interactive study
-                and heartfelt discussion every Tuesday evening.
+                and heartfelt discussion every Tuesday evening, alongside our
+                monthly fellowship and sanctuary duties.
               </p>
             </div>
             <div className="year-schedule">
-              <h3>April 2026</h3>
+              <h3>Tuesdays</h3>
               <div className="schedule">
-                7:00 PM - 8:00 PM
+                {sistersWeek?.time || "7:00 PM - 8:00 PM"}
               </div>
             </div>
           </div>
 
           <div className="summaries-grid">
-              {/* Week 1 */}
+              {/* This Week (Auto-updated from Bulletin) */}
               <div className="summary-card summary-card-class1">
                 <div className="summary-card-content">
-                  <h3>Week 1</h3>
-                  <span className="summary-age-label class-1">7th April 2026</span>
+                  <h3>This Week &mdash; Sisters&apos; Class</h3>
+                  <span className="summary-age-label class-1">
+                    {sistersWeek?.date || "This Tuesday"} &bull; {sistersWeek?.time || "7:00 PM - 8:00 PM"}
+                  </span>
                   <div className="summary-detail-list">
                     <div className="activity-track">
                       <div className="mini-header">
+                        {sistersWeek?.programme ? (
+                          <>
+                            <h4>Programme:</h4>
+                            <p>{sistersWeek.programme}</p>
+                          </>
+                        ) : null}
                         <h4>Moderator:</h4>
-                        <p>Sis. Elizabeth Bassey</p>
+                        <p>{sistersWeek?.moderator || "TBA"}</p>
                         <h4>Leader:</h4>
-                        <p>Sis. Chisom Otuya</p>
+                        <p>{sistersWeek?.leader || "TBA"}</p>
                         <h4>Opening Prayer:</h4>
-                        <p>Sis. Grace Edim</p>
+                        <p>{sistersWeek?.openingPrayer || "TBA"}</p>
                         <h4>Closing Prayer:</h4>
-                        <p>Sis. Immaculata Willie</p>
+                        <p>{sistersWeek?.closingPrayer || "TBA"}</p>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
 
-              {/* Week 2 */}
-              <div className="summary-card summary-card-class2">
-                <div className="summary-card-content">
-                  <h3>Week 2</h3>
-                  <span className="summary-age-label class-2">10th April 2026</span>
-                  <div className="summary-detail-list">
-                    <div className="activity-track">
-                      <div className="mini-header">
-                        <h4>Moderator:</h4>
-                        <p>Sis. Elizabeth Bassey</p>
-                        <h4>Leader:</h4>
-                        <p>Sis. Chisom Otuya</p>
-                        <h4>Opening Prayer:</h4>
-                        <p>Sis. Grace Edim</p>
-                        <h4>Closing Prayer:</h4>
-                        <p>Sis. Immaculata Willie</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Week 3 */}
-              <div className="summary-card summary-card-class3">
-                <div className="summary-card-content">
-                  <h3>Week 3</h3>
-                  <span className="summary-age-label class-3">17th April 2026</span>
-                  <div className="summary-detail-list">
-                    <div className="activity-track">
-                      <div className="mini-header">
-                        <h4>Moderator:</h4>
-                        <p>Sis. Elizabeth Bassey</p>
-                        <h4>Leader:</h4>
-                        <p>Sis. Chisom Otuya</p>
-                        <h4>Opening Prayer:</h4>
-                        <p>Sis. Grace Edim</p>
-                        <h4>Closing Prayer:</h4>
-                        <p>Sis. Immaculata Willie</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Week 4 */}
-              <div className="summary-card summary-card-class4">
-                <div className="summary-card-content">
-                  <h3>Week 4</h3>
-                  <span className="summary-age-label class-4">24th April 2026</span>
-                  <div className="summary-detail-list">
-                    <div className="activity-track">
-                      <div className="mini-header">
-                        <h4>Moderator:</h4>
-                        <p>Sis. Elizabeth Bassey</p>
-                        <h4>Leader:</h4>
-                        <p>Sis. Chisom Otuya</p>
-                        <h4>Opening Prayer:</h4>
-                        <p>Sis. Grace Edim</p>
-                        <h4>Closing Prayer:</h4>
-                        <p>Sis. Immaculata Willie</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Sisters Meeting */}
+              {/* Monthly Sisters Meeting */}
               <div className="summary-card summary-card-class-constant">
                 <div className="summary-card-content">
                   <h3>Monthly Sisters Meeting</h3>
@@ -173,15 +118,8 @@ export default function Page() {
                       </div>
 
                       <div className="mini-header">
-                        <p>Discussions on the progress of the sisters and its activities</p>
-                        <h4>Moderator:</h4>
-                        <p>Sis. Elizabeth Bassey</p>
-                        <h4>Leader:</h4>
-                        <p>Sis. Chisom Otuya</p>
-                        <h4>Opening Prayer:</h4>
-                        <p>Sis. Grace Edim</p>
-                        <h4>Closing Prayer:</h4>
-                        <p>Sis. Immaculata Willie</p>
+                        <h4>Focus:</h4>
+                        <p>Discussions on the progress of the sisters, fellowship welfare, and ministry activities.</p>
                       </div>
                     </div>
                   </div>

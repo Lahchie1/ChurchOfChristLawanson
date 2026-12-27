@@ -419,7 +419,7 @@ export default function AnnouncementsClient() {
                     className="dashboard-image"
                   />
                 </div>
-                <h3>Upcoming Events</h3>
+                <h3>Events/Matters To Remember</h3>
                 <ul className="event-list">
                   {bulletinData.upcomingEvents.map((ev, idx) => (
                     <li key={`${ev.title}-${idx}`}>

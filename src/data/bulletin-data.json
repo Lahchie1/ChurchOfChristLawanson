@@ -2,7 +2,7 @@
   "lastUpdatedBulletin": "Church Bulletin - 27th December 2026.pdf",
   "quarterTheme": "Divine Alignment in the Digital Age",
   "thoughtForTheWeek": {
-    "quote": "No life is perfect; no job is perfect. No childhood is perfect; no marriage is perfect. And no group of people will always meet our expectations. But we have a perfect God, who guides us through this imperfect life, with unfailing strength, unmatched wisdom, and infinite love.",
+    "quote": "No matter the ups and downs of life No matter the successes and failures of life No matter the blessings and woes of life Count your blessings, name them one by one Count your blessings, see what God has done Count your blessings, name them one by one Count your many blessings, see what God has done.",
     "cite": "Keep trusting in God"
   },
   "upcomingEvents": [
@@ -84,5 +84,33 @@
       "title": "Church Property",
       "body": "Take proper care of every church property"
     }
-  ]
+  ],
+  "weeklyClasses": {
+    "sistersClass": {
+      "date": "29/12/2026",
+      "time": "7:00 pm – 8:00 pm",
+      "programme": "Youth Week Programme",
+      "moderator": "TBA",
+      "leader": "YOUTH WEEK PROG",
+      "openingPrayer": "TBA",
+      "closingPrayer": "TBA"
+    },
+    "youthClass": {
+      "date": "1/1/2027",
+      "time": "6 am to 10 am",
+      "programme": "GENERAL CLEANING OF CHURCH HALL & PREMISES",
+      "moderator": "TBA",
+      "songLeader": "TBA",
+      "usher": "TBA"
+    },
+    "wednesdayClass": {
+      "date": "30/12/2026",
+      "time": "6:30 pm – 8:00 pm",
+      "programme": "Youth Week Programme",
+      "songLeader": "TBA",
+      "leader": "TBA",
+      "topic": "Youth Week Programme",
+      "ushers": "TBA"
+    }
+  }
 }

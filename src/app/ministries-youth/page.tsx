@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "@/styles/ministries-youth.css";
+import bulletinData from "@/data/bulletin-data.json";
 
 export const metadata: Metadata = {
   title: "Youth Ministry",
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
+  const youthWeek = bulletinData.weeklyClasses?.youthClass;
   return (
     <>
 {/* Page Hero */}
@@ -57,122 +59,41 @@ export default function Page() {
         <div className="youth-activity-schedule">
           <div className="ministry-overview">
             <div className="section-title-span">
-              <h2>Friday Youth Class Schedule</h2>
+              <h2>Youth Class &amp; Monthly Activities</h2>
               <p className="section-subtitle-span">We offer engaging weekly classes that address the real-life challenges young
                 people face today, all through the lens of Scripture.
               </p>
             </div>
             <div className="year-schedule">
-              <h3>April 2026</h3>
+              <h3>Fridays</h3>
               <div className="schedule">
-                7:00 PM - 8:30 PM
+                {youthWeek?.time || "7:00 PM - 8:30 PM"}
               </div>
             </div>
           </div>
 
           <div className="summaries-grid">
-              {/* Week 1 */}
+              {/* This Week (Auto-updated from Bulletin) */}
               <div className="summary-card summary-card-class1">
                 <div className="summary-card-content">
-                  <h3>Week 1</h3>
-                  <span className="summary-age-label class-1">3rd April 2026</span>
+                  <h3>This Week &mdash; Youth Class</h3>
+                  <span className="summary-age-label class-1">
+                    {youthWeek?.date || "This Friday"} &bull; {youthWeek?.time || "7:00 PM - 8:30 PM"}
+                  </span>
                   <div className="summary-detail-list">
                     <div className="activity-track">
                       <div className="mini-header">
-                        <h4>Activity:</h4>
-                        <p>Health Talk</p>
+                        <h4>Programme:</h4>
+                        <p>{youthWeek?.programme || "Weekly Youth Class"}</p>
                       </div>
 
                       <div className="mini-header">
-                        <h4>Topic:</h4>
-                        <p>Lifestyle and Preventive Health for Youth</p>
-                        <h4>Speaker:</h4>
-                        <p>Bro. Nsisong Ema</p>
+                        <h4>Moderator:</h4>
+                        <p>{youthWeek?.moderator || "TBA"}</p>
                         <h4>Song Leader:</h4>
-                        <p>Bro. Augustine Ogbu</p>
+                        <p>{youthWeek?.songLeader || "TBA"}</p>
                         <h4>Usher:</h4>
-                        <p>Sis. Divine Udeh</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Week 2 */}
-              <div className="summary-card summary-card-class2">
-                <div className="summary-card-content">
-                  <h3>Week 2</h3>
-                  <span className="summary-age-label class-2">10th April 2026</span>
-                  <div className="summary-detail-list">
-                    <div className="activity-track">
-                      <div className="mini-header">
-                        <h4>Activity:</h4>
-                        <p>Health Talk</p>
-                      </div>
-
-                      <div className="mini-header">
-                        <h4>Topic:</h4>
-                        <p>Lifestyle and Preventive Health for Youth</p>
-                        <h4>Speaker:</h4>
-                        <p>Bro. Nsisong Ema</p>
-                        <h4>Song Leader:</h4>
-                        <p>Bro. Augustine Ogbu</p>
-                        <h4>Usher:</h4>
-                        <p>Sis. Divine Udeh</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Week 3 */}
-              <div className="summary-card summary-card-class3">
-                <div className="summary-card-content">
-                  <h3>Week 3</h3>
-                  <span className="summary-age-label class-3">17th April 2026</span>
-                  <div className="summary-detail-list">
-                    <div className="activity-track">
-                      <div className="mini-header">
-                        <h4>Activity:</h4>
-                        <p>Health Talk</p>
-                      </div>
-
-                      <div className="mini-header">
-                        <h4>Topic:</h4>
-                        <p>Lifestyle and Preventive Health for Youth</p>
-                        <h4>Speaker:</h4>
-                        <p>Bro. Nsisong Ema</p>
-                        <h4>Song Leader:</h4>
-                        <p>Bro. Augustine Ogbu</p>
-                        <h4>Usher:</h4>
-                        <p>Sis. Divine Udeh</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Week 4 */}
-              <div className="summary-card summary-card-class4">
-                <div className="summary-card-content">
-                  <h3>Week 4</h3>
-                  <span className="summary-age-label class-4">24th April 2026</span>
-                  <div className="summary-detail-list">
-                    <div className="activity-track">
-                      <div className="mini-header">
-                        <h4>Activity:</h4>
-                        <p>Health Talk</p>
-                      </div>
-
-                      <div className="mini-header">
-                        <h4>Topic:</h4>
-                        <p>Lifestyle and Preventive Health for Youth</p>
-                        <h4>Speaker:</h4>
-                        <p>Bro. Nsisong Ema</p>
-                        <h4>Song Leader:</h4>
-                        <p>Bro. Augustine Ogbu</p>
-                        <h4>Usher:</h4>
-                        <p>Sis. Divine Udeh</p>
+                        <p>{youthWeek?.usher || "TBA"}</p>
                       </div>
                     </div>
                   </div>
@@ -193,7 +114,7 @@ export default function Page() {
 
                       <div className="mini-header">
                         <p>Discussions on the progress of the youths and its activities</p>
-                        <h4>Speaker:</h4>
+                        <h4>Details:</h4>
                         <p>Check youth group for details.</p>
                       </div>
                     </div>

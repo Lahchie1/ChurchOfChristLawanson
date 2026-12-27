@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import bulletinData from "@/data/bulletin-data.json";
 
 export default function WorshipClient() {
   const [fabOpen, setFabOpen] = useState(false);
@@ -152,13 +153,16 @@ export default function WorshipClient() {
                   <article className="midweek-card">
                     <div className="midweek-card-day">
                       <span className="day-name">Tuesday</span>
-                      <span className="day-time-text">7:00 PM - 8:00 PM</span>
+                      <span className="day-time-text">
+                        {bulletinData.weeklyClasses?.sistersClass?.time || "7:00 PM - 8:00 PM"}
+                      </span>
                     </div>
                     <div className="midweek-card-body">
                       <h4>Sister&apos;s Class</h4>
                       <p>
-                        Learn from the wealth of knowledge gathered by sisters
-                        from both experiences and bible studying.
+                        {bulletinData.weeklyClasses?.sistersClass?.programme
+                          ? `This Week (${bulletinData.weeklyClasses.sistersClass.date}): ${bulletinData.weeklyClasses.sistersClass.programme}`
+                          : `This Week (${bulletinData.weeklyClasses?.sistersClass?.date || "Tuesday"}): Moderator — ${bulletinData.weeklyClasses?.sistersClass?.moderator || "TBA"}, Leader — ${bulletinData.weeklyClasses?.sistersClass?.leader || "TBA"}.`}
                       </p>
                     </div>
                   </article>
@@ -166,13 +170,16 @@ export default function WorshipClient() {
                   <article className="midweek-card">
                     <div className="midweek-card-day">
                       <span className="day-name">Wednesday</span>
-                      <span className="day-time-text">6:30 PM - 8:00 PM</span>
+                      <span className="day-time-text">
+                        {bulletinData.weeklyClasses?.wednesdayClass?.time || "6:30 PM - 8:00 PM"}
+                      </span>
                     </div>
                     <div className="midweek-card-body">
                       <h4>Bible Study &amp; Music Class</h4>
                       <p>
-                        Study the bible, learn and be practical in applying its
-                        teachings and also learn how to sing melodiously to God.
+                        {bulletinData.weeklyClasses?.wednesdayClass?.programme
+                          ? `This Week (${bulletinData.weeklyClasses.wednesdayClass.date}): ${bulletinData.weeklyClasses.wednesdayClass.programme}`
+                          : `This Week (${bulletinData.weeklyClasses?.wednesdayClass?.date || "Wednesday"}): ${bulletinData.weeklyClasses?.wednesdayClass?.topic || "Bible Study & Singing"} — Leader: ${bulletinData.weeklyClasses?.wednesdayClass?.leader || "TBA"}, Song Leader: ${bulletinData.weeklyClasses?.wednesdayClass?.songLeader || "TBA"}.`}
                       </p>
                     </div>
                   </article>
@@ -194,13 +201,14 @@ export default function WorshipClient() {
                   <article className="midweek-card">
                     <div className="midweek-card-day">
                       <span className="day-name">Friday</span>
-                      <span className="day-time-text">7:00 PM - 8:30 PM</span>
+                      <span className="day-time-text">
+                        {bulletinData.weeklyClasses?.youthClass?.time || "7:00 PM - 8:30 PM"}
+                      </span>
                     </div>
                     <div className="midweek-card-body">
                       <h4>Youth Class</h4>
                       <p>
-                        Fellowship and be equipped with God&apos;s Word as
-                        youths
+                        {`This Week (${bulletinData.weeklyClasses?.youthClass?.date || "Friday"}): ${bulletinData.weeklyClasses?.youthClass?.programme || "Fellowship and be equipped with God's Word as youths"}`}
                       </p>
                     </div>
                   </article>
