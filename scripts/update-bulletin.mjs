@@ -225,7 +225,7 @@ function parseNumberedEvents(text) {
 
 function makeEventTitle(text) {
   if (/wedding of/i.test(text)) {
-    const w = text.match(/wedding of\s+([^w]+?)\s+will hold/i);
+    const w = text.match(/wedding of\s+(.+?)\s+will hold/i);
     return w ? `Wedding: ${normalizeSpace(w[1])}` : "Church Wedding";
   }
   if (/thanksgiving/i.test(text)) return "Thanksgiving Service";
@@ -238,15 +238,23 @@ function makeEventTitle(text) {
   if (/bus project/i.test(text)) return "Church Bus Project";
   if (/membership number/i.test(text)) return "Membership Number Reminder";
   if (/meet with/i.test(text)) {
-    const m = text.match(/meet with\s+([^.]+?)(?:\s+after|\s+on|$)/i);
+    const m = text.match(/meet with\s+(.+?)(?:\s+after|\s+on|\s+at|$)/i);
     return m ? `Church Meeting: ${normalizeSpace(m[1])}` : "Church Meeting";
   }
-  const firstSentence = text.split(".")[0].trim();
-  return firstSentence.length > 55 ? `${firstSentence.slice(0, 52)}...` : firstSentence;
+  if (/guidance and counselling|zonal leaders/i.test(text)) {
+    return "Zonal Leaders & Guidance Meeting";
+  }
+  const firstSentence = text.split(/(?<!Bro|Sis|Mr|Mrs|Dr|Rev|Evang|St|Sat|Sun|Mon|Tue|Wed|Thu|Fri|Jan|Feb|Mar|Apr|Aug|Sep|Oct|Nov|Dec)\.\s+/i)[0].trim();
+  return firstSentence.length > 60 ? `${firstSentence.slice(0, 57)}...` : firstSentence;
 }
 
 function extractUpcomingEvents(numberedItems, fallbackEvents) {
   if (!numberedItems || numberedItems.length === 0) return fallbackEvents;
+
+  // Items 1-4 are represented in dedicated sections (Finance, Sweeping, Cooperative, Giving).
+  // Capture all items from #5 downwards completely without cutting any text.
+  const mattersFromFive = numberedItems.filter((entry) => Number(entry.num) >= 5);
+  const itemsToUse = mattersFromFive.length > 0 ? mattersFromFive : numberedItems;
 
   const imageCycle = [
     { image: "/assets/Images/youth fellowship.png", alt: "Church Event" },
@@ -254,7 +262,7 @@ function extractUpcomingEvents(numberedItems, fallbackEvents) {
     { image: "/assets/Images/evangelism-outreach.png", alt: "Church Program" },
   ];
 
-  return numberedItems.map((entry, idx) => {
+  return itemsToUse.map((entry, idx) => {
     const item = entry.text;
     const dateMatch = item.match(
       /(\d{1,2})(?:st|nd|rd|th)?\s+(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)/i
@@ -281,6 +289,51 @@ function extractUpcomingEvents(numberedItems, fallbackEvents) {
       alt: icon.alt,
     };
   });
+}
+
+function parseSweepingGroups(numberedItems, existingSweeping) {
+  const sweepItem = (numberedItems || []).find((entry) =>
+    /sweep/i.test(entry.text)
+  );
+  if (!sweepItem) {
+    return (
+      existingSweeping || {
+        activeGroups: [1],
+        allActive: false,
+        note: "Rotating sweeping duties every Saturday at 6:00 AM",
+      }
+    );
+  }
+
+  const text = sweepItem.text;
+  if (/all\s+sisters/i.test(text)) {
+    return {
+      activeGroups: [1, 2, 3, 4, 5, 6, 7, 8],
+      allActive: true,
+      note: text,
+    };
+  }
+
+  const nums = [];
+  const groupMatches = text.matchAll(/\b([1-8])\b/g);
+  for (const m of groupMatches) {
+    const n = Number(m[1]);
+    if (n >= 1 && n <= 8 && !nums.includes(n)) {
+      nums.push(n);
+    }
+  }
+  // Ignore the time "6am" if "6" was matched as a time rather than a group number
+  const timeMatch = text.match(/\b([1-8])\s*(?:am|pm)\b/i);
+  const filteredNums =
+    timeMatch && nums.length > 1
+      ? nums.filter((n) => n !== Number(timeMatch[1]))
+      : nums;
+
+  return {
+    activeGroups: filteredNums.length > 0 ? filteredNums : [1],
+    allActive: false,
+    note: text,
+  };
 }
 
 function parseImportantNotes(text, fallbackNotes) {
@@ -456,6 +509,10 @@ async function main() {
   );
   const importantNotes = parseImportantNotes(text, existing.importantNotes);
   const weeklyClasses = parseWeeklyClasses(text, existing.weeklyClasses);
+  const sweepingGroups = parseSweepingGroups(
+    numberedEvents,
+    existing.sweepingGroups
+  );
 
   const updated = {
     lastUpdatedBulletin: bulletinName,
@@ -466,6 +523,7 @@ async function main() {
     teachingSchedule,
     importantNotes,
     weeklyClasses,
+    sweepingGroups,
   };
 
   fs.writeFileSync(DATA_PATH, `${JSON.stringify(updated, null, 2)}\n`, "utf-8");

@@ -7,12 +7,52 @@
   },
   "upcomingEvents": [
     {
-      "month": "JAN",
-      "day": "10",
-      "title": "The church will meet with Bro",
-      "location": "The church will meet with Bro. Friday Edim after the close of service on...",
+      "month": "MAR",
+      "day": "28",
+      "title": "Preacher's Family Support",
+      "location": "The quarterly Support for the Preacher’s family for quarter 1 will take place on Sunday, 28th March 2027. This will be done on a zonal basis. The church is dedicating one of its UBA accounts 2081538913, to support the preacher’s monthly Salary. Kindly transfer into the account for this purpose.",
       "image": "/assets/Images/youth fellowship.png",
       "alt": "Church Event"
+    },
+    {
+      "month": "ITEM",
+      "day": "06",
+      "title": "Church Bus Project",
+      "location": "We are encouraged to support the church bus project in the Men, Women, & Youth Groups. The church's youth bank account will be used to collect funds.",
+      "image": "/assets/Images/sisters-retreat.png",
+      "alt": "Fellowship Event"
+    },
+    {
+      "month": "DEC",
+      "day": "31",
+      "title": "Youth Week 2026",
+      "location": "The Youth Week continues till 31st December 2026.",
+      "image": "/assets/Images/evangelism-outreach.png",
+      "alt": "Church Program"
+    },
+    {
+      "month": "JAN",
+      "day": "03",
+      "title": "Thanksgiving Service",
+      "location": "There will be THANKSGIVING on Sunday, 3rd January 2027. Let’s come prepared.",
+      "image": "/assets/Images/youth fellowship.png",
+      "alt": "Church Event"
+    },
+    {
+      "month": "ITEM",
+      "day": "09",
+      "title": "Membership Number Reminder",
+      "location": "Always write your membership number when you attend Church activities, especially on Sunday.",
+      "image": "/assets/Images/sisters-retreat.png",
+      "alt": "Fellowship Event"
+    },
+    {
+      "month": "JAN",
+      "day": "10",
+      "title": "Church Meeting: Bro. Friday Edim",
+      "location": "The church will meet with Bro. Friday Edim after the close of service on Sunday, 10th January 2027.",
+      "image": "/assets/Images/evangelism-outreach.png",
+      "alt": "Church Program"
     }
   ],
   "sermonSchedule": [
@@ -112,5 +152,12 @@
       "topic": "Youth Week Programme",
       "ushers": "TBA"
     }
+  },
+  "sweepingGroups": {
+    "activeGroups": [
+      1
+    ],
+    "allActive": false,
+    "note": "Sisters in group 1 will sweep this Sat. by 6am. Please be punctual."
   }
 }

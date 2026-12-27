@@ -20,6 +20,12 @@ export const metadata: Metadata = {
 
 export default function Page() {
   const sistersWeek = bulletinData.weeklyClasses?.sistersClass;
+  const sweeping = bulletinData.sweepingGroups || {
+    activeGroups: [1],
+    allActive: false,
+    note: "Rotating sweeping duties every Saturday at 6:00 AM",
+  };
+  const activeSet = new Set(sweeping.activeGroups || []);
   return (
     <>
 {/* Page Hero */}
@@ -126,45 +132,58 @@ export default function Page() {
                 </div>
               </div>
 
-              {/* Other Activities */}
+              {/* In-Group Duties */}
               <div className="summary-card-class-grouping">
                 <div className="summary-card-content">
                   <div>
-                    <h3>In-Group Duties</h3>
-                    <span className="summary-age-label class-constant">Rotating sweeping duties every Saturday at 6:00 AM</span>
+                    <div className="sweeping-header-row">
+                      <h3>In-Group Duties</h3>
+                      {sweeping.allActive ? (
+                        <span className="sweeping-status-pill sweeping-status-pill--all">
+                          All Sisters Active
+                        </span>
+                      ) : (
+                        <span className="sweeping-status-pill">
+                          Group {sweeping.activeGroups.join(", ")} This Week
+                        </span>
+                      )}
+                    </div>
+                    <span className="summary-age-label class-constant">
+                      {sweeping.note}
+                    </span>
                     <div className="group-class">
-                      <div className="grouping actioned">
-                        <h4>Group 1</h4>
-                        <p>March 7th</p>
-                      </div>
-                      <div className="grouping actioned">
-                        <h4>Group 2</h4>
-                        <p>March 14th</p>
-                      </div>
-                      <div className="grouping actioned">
-                        <h4>Group 3</h4>
-                        <p>March 21st</p>
-                      </div>
-                      <div className="grouping actioned">
-                        <h4>Group 4</h4>
-                        <p>March 28th</p>
-                      </div>
-                      <div className="grouping actioned">
-                        <h4>Group 5</h4>
-                        <p>April 4th</p>
-                      </div>
-                      <div className="grouping actioned">
-                        <h4>Group 6</h4>
-                        <p>April 11th</p>
-                      </div>
-                      <div className="grouping next-actioned">
-                        <h4>Group 7</h4>
-                        <p>April 18th</p>
-                      </div>
-                      <div className="grouping not-actioned">
-                        <h4>Group 8</h4>
-                        <p>April 25th</p>
-                      </div>
+                      {[1, 2, 3, 4, 5, 6, 7, 8].map((groupNum) => {
+                        const isActive =
+                          sweeping.allActive || activeSet.has(groupNum);
+                        return (
+                          <div
+                            key={groupNum}
+                            className={`grouping ${
+                              isActive
+                                ? "grouping--active"
+                                : "grouping--inactive"
+                            }`}
+                          >
+                            <div className="grouping-top">
+                              <h4>Group {groupNum}</h4>
+                              <span
+                                className={`grouping-badge ${
+                                  isActive
+                                    ? "grouping-badge--active"
+                                    : "grouping-badge--inactive"
+                                }`}
+                              >
+                                {isActive ? "Active" : "Standby"}
+                              </span>
+                            </div>
+                            <p>
+                              {isActive
+                                ? "Sweeping this Sat. 6:00 AM"
+                                : "Not scheduled this week"}
+                            </p>
+                          </div>
+                        );
+                      })}
                     </div>
                   </div>
                 </div>

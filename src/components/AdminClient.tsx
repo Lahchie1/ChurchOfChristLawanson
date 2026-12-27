@@ -63,6 +63,11 @@ interface BulletinData {
       usher: string;
     };
   };
+  sweepingGroups?: {
+    activeGroups: number[];
+    allActive: boolean;
+    note: string;
+  };
 }
 
 export default function AdminClient() {
@@ -216,6 +221,11 @@ export default function AdminClient() {
     moderator: "",
     songLeader: "",
     usher: "",
+  };
+  const sweeping = data.sweepingGroups || {
+    activeGroups: [1],
+    allActive: false,
+    note: "Rotating sweeping duties every Saturday at 6:00 AM",
   };
 
   return (
@@ -553,6 +563,73 @@ export default function AdminClient() {
                     }
                   />
                 </div>
+              </div>
+            </div>
+
+            <div className="admin-card">
+              <h2>This Week &mdash; Sisters Sweeping Groups</h2>
+              <div className="admin-field">
+                <label>Sweeping Announcement Note</label>
+                <input
+                  value={sweeping.note}
+                  onChange={(e) =>
+                    setData({
+                      ...data,
+                      sweepingGroups: { ...sweeping, note: e.target.value },
+                    })
+                  }
+                />
+              </div>
+              <div className="admin-field">
+                <label style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+                  <input
+                    type="checkbox"
+                    style={{ width: "auto" }}
+                    checked={sweeping.allActive}
+                    onChange={(e) => {
+                      const checked = e.target.checked;
+                      setData({
+                        ...data,
+                        sweepingGroups: {
+                          ...sweeping,
+                          allActive: checked,
+                          activeGroups: checked
+                            ? [1, 2, 3, 4, 5, 6, 7, 8]
+                            : [1],
+                        },
+                      });
+                    }}
+                  />
+                  All Sisters Sweeping (highlight all 8 groups)
+                </label>
+              </div>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "0.65rem" }}>
+                {[1, 2, 3, 4, 5, 6, 7, 8].map((g) => {
+                  const selected =
+                    sweeping.allActive || sweeping.activeGroups.includes(g);
+                  return (
+                    <button
+                      key={g}
+                      type="button"
+                      className={`admin-tab${selected ? " active" : ""}`}
+                      onClick={() => {
+                        const next = selected
+                          ? sweeping.activeGroups.filter((x) => x !== g)
+                          : [...sweeping.activeGroups, g].sort((a, b) => a - b);
+                        setData({
+                          ...data,
+                          sweepingGroups: {
+                            ...sweeping,
+                            allActive: next.length === 8,
+                            activeGroups: next,
+                          },
+                        });
+                      }}
+                    >
+                      Group {g}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
