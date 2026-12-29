@@ -277,6 +277,8 @@ export default function Navbar() {
               <Link
                 href="/ministries-singles"
                 className={`dropdown-item${isActive("/ministries-singles") ? " active" : ""}`}
+                hidden
+                style={{ display: "none" }}
                 onClick={(e) => {
                   e.stopPropagation();
                   closeMenu("ministries");

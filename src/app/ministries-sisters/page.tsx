@@ -52,9 +52,9 @@ export default function Page() {
         <h2 className="identity-number-accent">Tuesdays</h2>
         <h4 className="identity-time">7:00 PM</h4>
       </div>
-      <div className="identity-item-1">
+      <div className="identity-item-1" hidden style={{ display: "none" }}>
         <p className="identity-label">Annual Retreat</p>
-        <h2 className="identity-number">2026</h2>
+        <h2 className="identity-number">{new Date().getFullYear()}</h2>
         <h4>Coming Soon</h4>
       </div>
     </div>
@@ -193,8 +193,8 @@ export default function Page() {
         </div>
     </section>
 
-    {/* Upcoming Events */}
-    <div className="section">
+    {/* Upcoming Events (hidden until recalled) */}
+    <div className="section" hidden style={{ display: "none" }}>
       <div className="container">
         <div className="upcoming-events">
           <div className="summary-card summary-card--wide">
@@ -235,55 +235,39 @@ export default function Page() {
                 <div className="ministry-member-avatar" aria-hidden="true">MO</div>
                 <div className="ministry-member-info">
                   <h3>Sis. Mary Ogbu</h3>
-                  <p>Ministry Co-ordinator</p>
+                  <p>Co-ordinator</p>
                 </div>
               </div>
 
               <div className="ministry-member-item">
-                <div className="ministry-member-avatar" aria-hidden="true">IE</div>
+                <div className="ministry-member-avatar" aria-hidden="true">ES</div>
                 <div className="ministry-member-info">
-                  <h3>Bro. Idongesit Essien</h3>
-                  <p>Assistant Secretary</p>
+                  <h3>Sis. Ekaette Idong Stephen</h3>
+                  <p>Assistant Co-ordinator</p>
                 </div>
               </div>
 
               <div className="ministry-member-item">
-                <div className="ministry-member-avatar" aria-hidden="true">EI</div>
+                <div className="ministry-member-avatar" aria-hidden="true">HI</div>
                 <div className="ministry-member-info">
-                  <h3>Bro. Emmanuel Ibok</h3>
-                  <p>Member</p>
+                  <h3>Sis. Helen Igbeyi</h3>
+                  <p>Assistant Co-ordinator</p>
                 </div>
               </div>
 
               <div className="ministry-member-item">
-                <div className="ministry-member-avatar" aria-hidden="true">AU</div>
+                <div className="ministry-member-avatar" aria-hidden="true">RE</div>
                 <div className="ministry-member-info">
-                  <h3>Bro. Akan Udoh</h3>
-                  <p>Member</p>
+                  <h3>Sis. Rebecca Elu</h3>
+                  <p>Assistant Co-ordinator</p>
                 </div>
               </div>
 
               <div className="ministry-member-item">
-                <div className="ministry-member-avatar" aria-hidden="true">AU</div>
+                <div className="ministry-member-avatar" aria-hidden="true">NA</div>
                 <div className="ministry-member-info">
-                  <h3>Bro. Akan Udoh</h3>
-                  <p>Member</p>
-                </div>
-              </div>
-
-              <div className="ministry-member-item">
-                <div className="ministry-member-avatar" aria-hidden="true">AU</div>
-                <div className="ministry-member-info">
-                  <h3>Bro. Akan Udoh</h3>
-                  <p>Member</p>
-                </div>
-              </div>
-
-              <div className="ministry-member-item">
-                <div className="ministry-member-avatar" aria-hidden="true">AU</div>
-                <div className="ministry-member-info">
-                  <h3>Bro. Akan Udoh</h3>
-                  <p>Member</p>
+                  <h3>Sis. Nsisong Akpan</h3>
+                  <p>Assistant Co-ordinator</p>
                 </div>
               </div>
           </div>

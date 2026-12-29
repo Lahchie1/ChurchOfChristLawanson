@@ -1100,6 +1100,39 @@ img {
   margin-top: 1rem;
   font-size: 0.85rem;
 }
+.summary-card--primary {
+  background: var(--primary) !important;
+  color: var(--white) !important;
+}
+.summary-card--primary h3,
+.summary-card--primary h4,
+.summary-card--primary p,
+.summary-card--primary .summary-age-label {
+  color: var(--white) !important;
+}
+.summary-card--primary .summary-age-label {
+  background: rgba(255, 255, 255, 0.16);
+}
+.feature-grid--bento {
+  display: block;
+}
+.mentored-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  margin-bottom: 2rem;
+}
+.side-cards--bento {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+@media (max-width: 768px) {
+  .mentored-card {
+    grid-template-columns: 1fr;
+  }
+}
+
 .whatsapp-card {
 
   background: var(--primary);

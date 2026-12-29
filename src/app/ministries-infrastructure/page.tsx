@@ -61,12 +61,6 @@ export default function Page() {
                     Acquiring a new church bus to enhance our transportation capabilities
                     for evangelism and community outreach.
                   </p>
-                  <div className="progress-container">
-                    <div className="progress-bar">
-                      <div className="bus-progress-fill"></div>
-                    </div>
-                    <p className="progress-text">10% Complete</p>
-                  </div>
                 </div>
               </div>
 
@@ -84,12 +78,6 @@ export default function Page() {
                     structural integrity, and historic aesthetics. Phase 1 focuses
                     on roof repairs and interior lighting upgrades.
                   </p>
-                  <div className="progress-container">
-                    <div className="progress-bar">
-                      <div className="hall-progress-fill"></div>
-                    </div>
-                    <p className="progress-text">20% Complete</p>
-                  </div>
                 </div>
               </div>
             </div>
@@ -108,12 +96,6 @@ export default function Page() {
                     Transitioning to 100% renewable energy through a localized
                     church microgrid. Reducing costs and environmental impact.
                   </p>
-                  <div className="progress-container">
-                    <div className="progress-bar">
-                      <div className="solar-progress-fill"></div>
-                    </div>
-                    <p className="progress-text">25% Complete</p>
-                  </div>
                 </div>
               </div>
               
@@ -130,12 +112,6 @@ export default function Page() {
                     Repairs and upgrade of the Priesthood nursery & primary school furnitures
                     has begun. Set to be completed in 3 weeks.
                   </p>
-                  <div className="progress-container">
-                    <div className="progress-bar">
-                      <div className="priesthood-progress-fill"></div>
-                    </div>
-                    <p className="progress-text">60% Complete</p>
-                  </div>
                 </div>
               </div>
             </div>
@@ -160,55 +136,39 @@ export default function Page() {
                 <div className="ministry-member-avatar" aria-hidden="true">WN</div>
                 <div className="ministry-member-info">
                   <h3>Bro. Wilson Nta</h3>
-                  <p>Infrastructure Director</p>
+                  <p>Co-ordinator</p>
                 </div>
               </div>
 
               <div className="ministry-member-item">
-                <div className="ministry-member-avatar" aria-hidden="true">M1</div>
+                <div className="ministry-member-avatar" aria-hidden="true">MN</div>
                 <div className="ministry-member-info">
-                  <h3>Bro. Member 1</h3>
-                  <p>Project Manager</p>
+                  <h3>Bro. Moses Nduka</h3>
+                  <p>Member</p>
                 </div>
               </div>
 
               <div className="ministry-member-item">
-                <div className="ministry-member-avatar" aria-hidden="true">M2</div>
+                <div className="ministry-member-avatar" aria-hidden="true">PA</div>
                 <div className="ministry-member-info">
-                  <h3>Bro. Member 2</h3>
-                  <p>Facilities Co-ordinator</p>
+                  <h3>Bro. Philip Anusionwu</h3>
+                  <p>Member</p>
                 </div>
               </div>
 
               <div className="ministry-member-item">
-                <div className="ministry-member-avatar" aria-hidden="true">M3</div>
+                <div className="ministry-member-avatar" aria-hidden="true">GA</div>
                 <div className="ministry-member-info">
-                  <h3>Bro. Member 3</h3>
-                  <p>Electrical Specialist</p>
+                  <h3>Bro. Godswill Archibong</h3>
+                  <p>Member</p>
                 </div>
               </div>
 
               <div className="ministry-member-item">
-                <div className="ministry-member-avatar" aria-hidden="true">M4</div>
+                <div className="ministry-member-avatar" aria-hidden="true">MU</div>
                 <div className="ministry-member-info">
-                  <h3>Bro. Member 4</h3>
-                  <p>Maintenance Technician</p>
-                </div>
-              </div>
-
-              <div className="ministry-member-item">
-                <div className="ministry-member-avatar" aria-hidden="true">M5</div>
-                <div className="ministry-member-info">
-                  <h3>Bro. Member 5</h3>
-                  <p>Administrative Support</p>
-                </div>
-              </div>
-
-              <div className="ministry-member-item">
-                <div className="ministry-member-avatar" aria-hidden="true">M6</div>
-                <div className="ministry-member-info">
-                  <h3>Bro. Member 6</h3>
-                  <p>Team Member</p>
+                  <h3>Bro. Monday Udoh</h3>
+                  <p>Member</p>
                 </div>
               </div>
           </div>
@@ -227,7 +187,10 @@ export default function Page() {
               Share your ideas with the Infrastructure Team.
             </p>
             <div className="connect-btn">
-              <a href="#" className="btn btn-accent">Contact Infrastructure Team</a>
+              <a href="/contact" className="btn btn-light">
+                Contact Infrastructure Team
+                <img src="/assets/svgs/icons/chevron-right.svg" alt="" width={16} height={16} className="cta-icon" />
+              </a>
             </div>
           </div>
         </div>

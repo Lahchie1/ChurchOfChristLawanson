@@ -3,6 +3,7 @@ import "@/styles/ministries-singles.css";
 
 export const metadata: Metadata = {
   title: "Singles Ministry",
+  robots: { index: false, follow: false },
   description: "Singles Ministry at Church of Christ, Lawanson — encouraging Christian singles to grow in faith, purpose, and fellowship.",
   keywords: "Singles Ministry Church of Christ Lawanson, Christian singles fellowship Lagos",
   alternates: { canonical: "/ministries-singles" },

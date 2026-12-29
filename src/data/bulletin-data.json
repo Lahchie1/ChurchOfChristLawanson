@@ -159,5 +159,53 @@
     ],
     "allActive": false,
     "note": "Sisters in group 1 will sweep this Sat. by 6am. Please be punctual."
-  }
+  },
+  "childrenClassTeachers": {
+    "period": "Jan – Mar 2027",
+    "classes": [
+      {
+        "label": "Class 1",
+        "ages": "Ages 1 – 5",
+        "teachers": "Sisters Ekemini Nta, Hope Essien, Abigail Ekanem"
+      },
+      {
+        "label": "Class 2",
+        "ages": "Ages 6 – 9",
+        "teachers": "Sisters Ifeoma Eze & Abasiama Archibong"
+      },
+      {
+        "label": "Class 3",
+        "ages": "Ages 10 – 12",
+        "teachers": "Bro. Ambrose Bariledum & Sis. Eno Dan"
+      },
+      {
+        "label": "Class 4",
+        "ages": "Ages 12 -15",
+        "teachers": "Bros. Jeremiah Esio & Godswill Archibong"
+      },
+      {
+        "label": "Class 5",
+        "ages": "Above 15 years",
+        "teachers": "Bros. Chiemela Eze & Idongesit Essien"
+      },
+      {
+        "label": "Newly Baptized",
+        "ages": "Newly Baptized",
+        "teachers": "Bros. Nelson Simeon & Onuwagbagbe Omodiagbe"
+      }
+    ]
+  },
+  "healthSchedule": [],
+  "youthEvents": [
+    {
+      "title": "Church Bus Project",
+      "schedule": "Weekly / Upcoming Bulletin Notice",
+      "description": "We are encouraged to support the church bus project in the Men, Women, & Youth Groups. The church's youth bank account will be used to collect funds."
+    },
+    {
+      "title": "Youth Week 2026",
+      "schedule": "Weekly / Upcoming Bulletin Notice",
+      "description": "The Youth Week continues till 31st December 2026."
+    }
+  ]
 }

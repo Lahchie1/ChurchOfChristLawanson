@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "@/styles/ministries-publicity.css";
+import PublicitySignupForm from "@/components/PublicitySignupForm";
 
 export const metadata: Metadata = {
   title: "Publicity Ministry",
@@ -69,7 +70,7 @@ export default function Page() {
             </div>
 
             {/* Social Engagement */}
-            <div className="summary-card summary-card-soft">
+            <div className="summary-card summary-card--primary">
               <img
                 src="/assets/Images/social-engagement.png"
                 alt="Social Engagement"
@@ -120,84 +121,6 @@ export default function Page() {
       </div>
     </section>
 
-    {/* Recent Updates */}
-    <section className="section">
-      <div className="container">
-        <div className="recent-updates">
-          <div className="ministry-overview">
-            <div className="section-title-span">
-              <h2>Recent Updates</h2>
-            </div>
-          </div>
-
-          <div className="summaries-grid">
-            {/* Update 1 */}
-            <article className="summary-card">
-              <img
-                src="/assets/Images/projection-infrastructure.png"
-                alt="4K Camera Upgrade"
-                className="summary-card-image summary-card-image--tall"
-              />
-              <div className="summary-card-content">
-                <div className="card-meta-row">
-                  <span className="badge-pill">Equipment</span>
-                  <span className="meta-text">2 WEEKS AGO</span>
-                </div>
-                <h3>Upgraded & Relocated Projection Infrastructure</h3>
-                <p>
-                  We've replaced some HDMI cables and also moved the front
-                  splitters to the office to ensure ordelinessin worship.
-                </p>
-                <a href="#" className="summary-link">Read More →</a>
-              </div>
-            </article>
-
-            {/* Update 2 */}
-            <article className="summary-card">
-              <img
-                src="/assets/Images/tripod.png"
-                alt="Audio Workshop"
-                className="summary-card-image summary-card-image--tall"
-              />
-              <div className="summary-card-content">
-                <div className="card-meta-row">
-                  <span className="badge-pill">Workshop</span>
-                  <span className="meta-text">5 MONTHS AGO</span>
-                </div>
-                <h3>Tripod Projection Stand Upgrade</h3>
-                <p>
-                  We acquired a new tripod stand which aids the use of phones &
-                  camera, has a detachable mount pad for hand use.
-                </p>
-                <a href="#" className="summary-link">Read More →</a>
-              </div>
-            </article>
-
-            {/* Update 3 */}
-            <article className="summary-card">
-              <img
-                src="/assets/Images/social-media.png"
-                alt="Social Media Milestone"
-                className="summary-card-image summary-card-image--tall"
-              />
-              <div className="summary-card-content">
-                <div className="card-meta-row">
-                  <span className="badge-pill">Digital</span>
-                  <span className="meta-text">3 DAYS AGO</span>
-                </div>
-                <h3>Reaching 10,000 via Social Media</h3>
-                <p>
-                  This month we celebrated a milestone in our digital reach,
-                  connecting with more souls than ever.
-                </p>
-                <a href="#" className="summary-link">Read More →</a>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
     {/* Recruitment Section */}
     <section className="section">
       <div className="container">
@@ -227,29 +150,7 @@ export default function Page() {
           </div>
 
           <div className="recruitment-side">
-            <div className="sign-up-card">
-              <h4>Quick Sign Up</h4>
-              <form className="sign-up-form">
-                <input type="text" placeholder="Full Name" className="form-input" />
-                <input
-                  type="email"
-                  placeholder="Email Address"
-                  className="form-input"
-                />
-                <div className="form-group form-group--no-margin">
-                  <select className="">
-                    <option>Area of Interest</option>
-                    <option>Video Production</option>
-                    <option>Social Media</option>
-                    <option>Graphic Design</option>
-                    <option>Audio/Sound</option>
-                  </select>
-                </div>
-                <button type="submit" className="btn btn-light btn-full">
-                  Send Application
-                </button>
-              </form>
-            </div>
+            <PublicitySignupForm />
           </div>
         </div>
       </div>
@@ -271,7 +172,7 @@ export default function Page() {
                 <div className="ministry-member-avatar" aria-hidden="true">UE</div>
                 <div className="ministry-member-info">
                   <h3>Bro. Udo'bong Eka</h3>
-                  <p>Publicity Co-ordinator</p>
+                  <p>Co-ordinator</p>
                 </div>
               </div>
 
@@ -279,7 +180,7 @@ export default function Page() {
                 <div className="ministry-member-avatar" aria-hidden="true">IU</div>
                 <div className="ministry-member-info">
                   <h3>Bro. Ifiok Udofia</h3>
-                  <p>Member</p>
+                  <p>Assistant Co-ordinator</p>
                 </div>
               </div>
 
@@ -287,7 +188,7 @@ export default function Page() {
                 <div className="ministry-member-avatar" aria-hidden="true">JC</div>
                 <div className="ministry-member-info">
                   <h3>Bro. Josiah Chikwendu</h3>
-                  <p>Member</p>
+                  <p>Assistant Co-ordinator</p>
                 </div>
               </div>
 

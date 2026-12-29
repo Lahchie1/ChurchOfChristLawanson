@@ -4,34 +4,39 @@ import React, { useState } from "react";
 import Link from "next/link";
 
 const MEMBERS = [
-  { initials: "OO", name: "Bro. Ogbu Otola", role: "Evangelism Director" },
-  { initials: "M1", name: "Bro. Member 1", role: "Outreach Co-ordinator" },
-  { initials: "M2", name: "Bro. Member 2", role: "Missions Co-ordinator" },
-  { initials: "M3", name: "Bro. Member 3", role: "Discipleship Co-ordinator" },
-  { initials: "M4", name: "Bro. Member 4", role: "Community Outreach" },
-  { initials: "M5", name: "Bro. Member 5", role: "Team Member" },
-  { initials: "M6", name: "Bro. Member 6", role: "Team Member" },
+  { initials: "OO", name: "Bro. Ogbu Otola", role: "Co-ordinator" },
+  { initials: "BN", name: "Bro. Benjamin Nwafor", role: "Member" },
+  { initials: "NS", name: "Bro. Nelson Simeon", role: "Member" },
+  { initials: "GA", name: "Bro. Grant Amanze", role: "Member" },
+  { initials: "HI", name: "Sis. Helen Igbeyi", role: "Member" },
 ];
 
 export default function EvangelismClient() {
   const [formMessage, setFormMessage] = useState("");
+  const [formError, setFormError] = useState(false);
 
   const handleEvangelismJoin = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
-    const lines: string[] = [];
-    for (const [key, value] of data.entries()) {
-      if (value && value.toString().trim() !== "") {
-        lines.push(`${key}: ${value}`);
-      }
+    const name = (data.get("name") || "").toString().trim();
+    const email = (data.get("email") || "").toString().trim();
+
+    if (!name || !email) {
+      setFormError(true);
+      setFormMessage("Please enter your full name and email address before submitting.");
+      return;
     }
+
+    setFormError(false);
     const subject = encodeURIComponent(
-      "Evangelism Ministry Application - Church of Christ, Lawanson"
+      `Request to Join Evangelism Ministry - ${name}`
     );
-    const body = encodeURIComponent(lines.join("\n"));
+    const body = encodeURIComponent(
+      `Hello,\n\nI am requesting to join the Evangelism Ministry at Church of Christ, Lawanson.\n\nApplicant Details:\nName: ${name}\nEmail: ${email}\n\nPlease let me know the next steps to get involved.\n\nThank you and God bless.`
+    );
     window.location.href = `mailto:josiahchikwendu@gmail.com?subject=${subject}&body=${body}`;
     setFormMessage(
-      "Opening your email app to send to josiahchikwendu@gmail.com..."
+      "Opening your email app with your prefilled Evangelism Ministry application to josiahchikwendu@gmail.com..."
     );
   };
 
@@ -125,10 +130,6 @@ export default function EvangelismClient() {
             <div className="evangelism-stat-item">
               <div className="evangelism-stat-number">500+</div>
               <div className="evangelism-stat-label">Lives Impacted Monthly</div>
-            </div>
-            <div className="evangelism-stat-item">
-              <div className="evangelism-stat-number">24/7</div>
-              <div className="evangelism-stat-label">Prayer Support</div>
             </div>
             <div className="evangelism-stat-item">
               <div className="evangelism-stat-number">15+</div>
@@ -228,6 +229,7 @@ export default function EvangelismClient() {
                     className="btn btn-accent evangelism-join-button"
                   >
                     Submit Application
+                    <img src="/assets/svgs/icons/chevron-right.svg" alt="" width={16} height={16} className="cta-icon" />
                   </button>
                 </form>
                 <p className="evangelism-join-note">
@@ -235,7 +237,7 @@ export default function EvangelismClient() {
                 </p>
                 {formMessage && (
                   <div
-                    className="form-message success"
+                    className={`form-message ${formError ? "error" : "success"}`}
                     style={{ display: "block", marginTop: "0.75rem" }}
                   >
                     {formMessage}
@@ -247,12 +249,12 @@ export default function EvangelismClient() {
         </div>
       </section>
 
-      {/* Meet Our Members */}
+      {/* Meet Our Co-ordinators */}
       <section className="section">
         <div className="container">
           <div className="ministry-members">
             <div className="ministry-members-header">
-              <h2 className="section-title">Meet Our Members</h2>
+              <h2 className="section-title">Meet Our Co-ordinators</h2>
               <p className="section-subtitle">
                 Passionate soul-winners carrying the light of Christ to every
                 corner of our community.
@@ -290,8 +292,9 @@ export default function EvangelismClient() {
               </p>
             </div>
             <div className="connect-btn">
-              <Link href="/give#ways-to-support" className="btn btn-primary">
+              <Link href="/give#ways-to-support" className="btn btn-light">
                 Support Us
+                <img src="/assets/svgs/icons/chevron-right.svg" alt="" width={16} height={16} className="cta-icon" />
               </Link>
             </div>
           </div>

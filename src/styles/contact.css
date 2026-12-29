@@ -800,20 +800,22 @@ img {
   border-bottom-color: var(--primary);
 }
 .checkbox-group {
-
   display: flex;
   align-items: center;
   gap: 0.75rem;
   margin-bottom: 1.5rem;
 }
 .checkbox-group input[type="checkbox"] {
-
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex-shrink: 0;
   accent-color: var(--primary);
 }
 .checkbox-group label {
-
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
   color: var(--text);
   font-size: 0.9rem;
   cursor: pointer;

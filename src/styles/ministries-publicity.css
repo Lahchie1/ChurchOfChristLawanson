@@ -711,6 +711,18 @@ img {
   filter: var(--filterwhite);
   transition: transform 0.3s;
 }
+.btn-light:hover .connect-icons-white,
+.btn-light:focus-visible .connect-icons-white {
+  filter: var(--filterwhite);
+}
+.summary-card--primary {
+  background: var(--primary);
+  color: var(--white);
+}
+.summary-card--primary h3,
+.summary-card--primary p {
+  color: var(--white);
+}
 .connect-icons-primary {
 
   height: 20px;

@@ -238,8 +238,14 @@ export default function Page() {
                         <p>We have many more ways to get involved in church activities. Reach out to our secretary to find your perfect fit.</p>
                     </div>
                     <div className="connect-btn">
-                        <a href="/about-minister" className="btn btn-light">Get Directions</a>
-                        <a href="https://wa.me/2348069553181?text=Hello%20Bro.%20Ogbu%20Otola%2C%20my%20name%20is%20%5BYour%20Name%5D.%20I%20am%20reaching%20out%20to%20learn%20how%20I%20can%20get%20involved%20in%20a%20ministry." target="_blank" rel="noopener noreferrer" className="btn btn-primary">Contact Preacher</a>
+                        <a href="/about-minister" className="btn btn-light">
+                          Get Directions
+                          <img src="/assets/svgs/icons/chevron-right.svg" alt="" width={16} height={16} className="cta-icon" />
+                        </a>
+                        <a href="https://wa.me/2348069553181?text=Hello%20Bro.%20Ogbu%20Otola%2C%20my%20name%20is%20%5BYour%20Name%5D.%20I%20am%20reaching%20out%20to%20learn%20how%20I%20can%20get%20involved%20in%20a%20ministry." target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                          <img src="/assets/svgs/icons/phone.svg" alt="" width={16} height={16} className="contact-icon cta-icon" />
+                          <span>Contact Preacher</span>
+                        </a>
                     </div>
                 </div>
             </div>

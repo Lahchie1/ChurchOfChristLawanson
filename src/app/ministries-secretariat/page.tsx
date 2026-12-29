@@ -116,11 +116,6 @@ export default function Page() {
                 historical archives, membership registries, and sacrificial
                 records with total confidentiality.
               </p>
-
-              <div className="records-button">
-                <a href="#" className="btn-left">Archives</a>
-                <a href="" className="btn-right">Registries</a>
-              </div>
             </div>
           </div>
         </div>
@@ -265,7 +260,15 @@ export default function Page() {
             management? Join the team that keeps the Sanctuary flowing.
           </p>
         </div>
-        <a href="#contact" className="btn btn-outline apply-btn">Apply for Volunteer Role</a>
+        <a
+          href="https://wa.me/2348064544306?text=Hello%20Secretariat%20Team%2C%20I%20saw%20the%20call%20for%20skills%20in%20administration%2C%20law%2C%20or%20facilities%20management%20and%20would%20love%20to%20join%20the%20team%20that%20keeps%20the%20Sanctuary%20flowing."
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn btn-outline apply-btn"
+        >
+          Join Secretariat
+          <img src="/assets/svgs/icons/whatsapp.svg" alt="" className="cta-icon" style={{ width: "18px", height: "18px" }} />
+        </a>
       </div>
     </div>
   </section>
@@ -277,13 +280,25 @@ export default function Page() {
         <div className="connect-info">
           <h2>Excellence in Administration</h2>
           <p>
-            The Secretariat exists to serve the church family with efficiency,
-            transparency, and grace. Every document filed, every room
-            scheduled, every inquiry answered—we do it all as unto the Lord.
+            The Secretariat of the Church of Christ, Lawanson exists to serve
+            with efficiency, transparency, and grace. Every document filed,
+            every activities scheduled, every inquiry answered. We do it all
+            as unto the Lord.
           </p>
           <div className="connect-btn">
-            <a href="#contact" className="btn btn-light">Contact Secretariat</a>
-            <a href="/resources" className="btn btn-primary">Access Resources</a>
+            <a
+              href="https://wa.me/2348064544306"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-light"
+            >
+              Contact Secretariat
+              <img src="/assets/svgs/icons/whatsapp.svg" alt="" className="cta-icon" style={{ width: "18px", height: "18px", filter: "brightness(0) invert(1)" }} />
+            </a>
+            <a href="/resources" className="btn btn-primary">
+              Access Resources
+              <img src="/assets/svgs/icons/chevron-right.svg" alt="" className="cta-icon" style={{ width: "16px", height: "16px" }} />
+            </a>
           </div>
         </div>
       </div>

@@ -20,6 +20,8 @@ export const metadata: Metadata = {
 
 export default function Page() {
   const youthWeek = bulletinData.weeklyClasses?.youthClass;
+  const youthEvents = bulletinData.youthEvents || [];
+  const currentYear = new Date().getFullYear();
   return (
     <>
 {/* Page Hero */}
@@ -47,7 +49,7 @@ export default function Page() {
         <h4 className="identity-time">7:00 PM</h4>
       </div>
       <div className="identity-item-1">
-        <p className="identity-label">2026</p>
+        <p className="identity-label">{currentYear}</p>
         <h2 className="identity-number">Youth Week</h2>
         <h4>Coming Soon</h4>
       </div>
@@ -101,7 +103,7 @@ export default function Page() {
               </div>
 
               {/* Youth Meeting */}
-              <div className="summary-card summary-card-class-constant">
+              <div className="summary-card summary-card-class-constant summary-card--primary">
                 <div className="summary-card-content">
                   <h3>Monthly Youth Meeting</h3>
                   <span className="summary-age-label class-constant">Last Sunday of the Month</span>
@@ -130,9 +132,9 @@ export default function Page() {
     {/* Feature Grid */}
     <section className="section">
       <div className="container">
-        <div className="feature-grid">
-          {/* Ongoing Campaign */}
-          <div className="summary-card">
+        <div className="feature-grid feature-grid--bento">
+          {/* Ongoing Campaign (hidden until new mentorship info is available) */}
+          <div className="summary-card mentored-card" hidden style={{ display: "none" }}>
             <div className="summary-card-content card-content-large">
               <div className="card-header-flex">
                 <div className="content-header">
@@ -171,24 +173,34 @@ export default function Page() {
             
           </div>
 
-          {/* Side Cards */}
-          <div className="side-cards">
-            {/* Mid-Week Huddle */}
-            <div className="summary-card mid-week-card">
-              <div className="summary-card-content card-content-full">
-                <div>
-                  <h3>Upcoming event</h3>
-                  <h4>Youth Lectures, COC Aguda</h4>
-                  <p className="card-schedule">3rd June, 2026 | 9AM</p>
-                  <p>
-                    Be a part of the youth lectures happening in Church of Christ, Aguda. Don't miss out.
-                  </p>
+          {/* Side Cards / Bento Grid */}
+          <div className="side-cards side-cards--bento">
+            {/* Upcoming Events (auto-updated from bulletin, duplicated if >1) */}
+            {(youthEvents.length > 0
+              ? youthEvents
+              : [
+                  {
+                    title: "Youth Lectures, COC Aguda",
+                    schedule: "Upcoming Bulletin Notice",
+                    description:
+                      "Be a part of the youth lectures happening in Church of Christ, Aguda. Don't miss out.",
+                  },
+                ]
+            ).map((ev, idx) => (
+              <div className="summary-card mid-week-card" key={`${ev.title}-${idx}`}>
+                <div className="summary-card-content card-content-full">
+                  <div>
+                    <h3>Upcoming event</h3>
+                    <h4>{ev.title}</h4>
+                    <p className="card-schedule">{ev.schedule}</p>
+                    <p>{ev.description}</p>
+                  </div>
+                  <a href="/announcements" className="summary-link learn-more-link">
+                    LEARN MORE →
+                  </a>
                 </div>
-                <a href="#" className="summary-link learn-more-link"
-                  >LEARN MORE →</a
-                >
               </div>
-            </div>
+            ))}
 
             {/* WhatsApp */}
             <div className="summary-card whatsapp-card">
@@ -364,14 +376,18 @@ export default function Page() {
             </p>
           </div>
           <div className="connect-btn">
-            <a href="/contact" className="btn btn-light"
-              >Contact Youth Leader</a>
+            <a href="/contact" className="btn btn-light">
+              Contact Youth Leader
+              <img src="/assets/svgs/icons/chevron-right.svg" alt="" width={16} height={16} className="cta-icon" />
+            </a>
             <a
               href="#"
               target="_blank"
-              className="btn btn-outline"
-              >Join Group</a
+              className="btn btn-primary"
             >
+              Join Group
+              <img src="/assets/svgs/icons/whatsapp.svg" alt="" width={16} height={16} className="cta-icon" />
+            </a>
           </div>
         </div>
       </div>

@@ -190,78 +190,13 @@ export default function Page() {
       </div>
     </section>
 
-    {/* Financial Reports */}
-    <section className="section" id="reports">
-      <div className="container">
-        <div className="financial-reports">
-          <div className="ministry-overview">
-            <div className="section-title-span">
-              <h2>Financial Reports & Transparency</h2>
-            </div>
-            <div className="description-schedule">
-              <p className="section-subtitle-span">
-                Access our detailed annual and quarterly financial statements.
-                Openness is our commitment to you.
-              </p>
-            </div>
-          </div>
-
-          <div className="summaries-grid">
-            {/* Report 1 */}
-            <div className="summary-card summary-card-center summary-card-class1">
-              <div className="summary-card-content">
-                <h3>2025 Annual Report</h3>
-                <p>PDF (4.2 MB) • Final Audit</p>
-                <button className="btn btn-primary btn-small btn-full">
-                  <span>↓</span> Download
-                </button>
-              </div>
-            </div>
-
-            {/* Report 2 */}
-            <div className="summary-card summary-card-center summary-card-class2">
-              <div className="summary-card-content">
-                <h3>Q1 2026 Summary</h3>
-                <p>PDF (1.8 MB) • Unaudited</p>
-                <button className="btn btn-primary btn-small btn-full">
-                  <span>↓</span> Download
-                </button>
-              </div>
-            </div>
-
-            {/* Report 3 */}
-            <div className="summary-card summary-card-center summary-card-class3">
-              <div className="summary-card-content">
-                <h3>Impact Report 2025</h3>
-                <p>PDF (8.5 MB) • Visual Guide</p>
-                <button className="btn btn-primary btn-small btn-full">
-                  <span>↓</span> Download
-                </button>
-              </div>
-            </div>
-
-            {/* Report 4 */}
-            <div className="summary-card summary-card-center summary-card-class4">
-              <div className="summary-card-content">
-                <h3>Budget 2026</h3>
-                <p>PDF (2.1 MB) • Forecast</p>
-                <button className="btn btn-primary btn-small btn-full">
-                  <span>↓</span> Download
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section className="section">
       <div className="container">
         <div className="ministry-members">
           <div className="ministry-members-header">
             <h2 className="section-title">Meet Our Members</h2>
             <p className="section-subtitle">
-              Dedicated stewards managing God's resources with integrity and transparency.
+              Dedicated stewards managing God&apos;s resources with integrity and transparency.
             </p>
           </div>
 
@@ -270,55 +205,47 @@ export default function Page() {
                 <div className="ministry-member-avatar" aria-hidden="true">GA</div>
                 <div className="ministry-member-info">
                   <h3>Bro. Grant Amanze</h3>
-                  <p>Finance Director</p>
+                  <p>Finance Co-ordinator</p>
                 </div>
               </div>
 
               <div className="ministry-member-item">
-                <div className="ministry-member-avatar" aria-hidden="true">M1</div>
+                <div className="ministry-member-avatar" aria-hidden="true">OO</div>
                 <div className="ministry-member-info">
-                  <h3>Bro. Member 1</h3>
-                  <p>Assistant Director</p>
+                  <h3>Bro. Onuwagbagbe Omodiagbe</h3>
+                  <p>Financial Secretary</p>
                 </div>
               </div>
 
               <div className="ministry-member-item">
-                <div className="ministry-member-avatar" aria-hidden="true">M2</div>
+                <div className="ministry-member-avatar" aria-hidden="true">AB</div>
                 <div className="ministry-member-info">
-                  <h3>Bro. Member 2</h3>
+                  <h3>Bro. Ambrose Barriledum</h3>
                   <p>Accountant</p>
                 </div>
               </div>
 
               <div className="ministry-member-item">
-                <div className="ministry-member-avatar" aria-hidden="true">M3</div>
+                <div className="ministry-member-avatar" aria-hidden="true">RE</div>
                 <div className="ministry-member-info">
-                  <h3>Bro. Member 3</h3>
+                  <h3>Sis. Rebecca Elu</h3>
                   <p>Treasurer</p>
                 </div>
               </div>
 
               <div className="ministry-member-item">
-                <div className="ministry-member-avatar" aria-hidden="true">M4</div>
+                <div className="ministry-member-avatar" aria-hidden="true">CO</div>
                 <div className="ministry-member-info">
-                  <h3>Bro. Member 4</h3>
-                  <p>Audit Committee</p>
+                  <h3>Sis. Chisom Otuya</h3>
+                  <p>Assistant Treasurer</p>
                 </div>
               </div>
 
               <div className="ministry-member-item">
-                <div className="ministry-member-avatar" aria-hidden="true">M5</div>
+                <div className="ministry-member-avatar" aria-hidden="true">IB</div>
                 <div className="ministry-member-info">
-                  <h3>Bro. Member 5</h3>
-                  <p>Finance Committee</p>
-                </div>
-              </div>
-
-              <div className="ministry-member-item">
-                <div className="ministry-member-avatar" aria-hidden="true">M6</div>
-                <div className="ministry-member-info">
-                  <h3>Bro. Member 6</h3>
-                  <p>Finance Committee</p>
+                  <h3>Bro. Innocent Bassey</h3>
+                  <p>Cashier</p>
                 </div>
               </div>
           </div>
@@ -338,7 +265,10 @@ export default function Page() {
               matters.
             </p>
             <div className="connect-btn">
-              <a href="/give" className="btn btn-accent">Give Now</a>
+              <a href="/give" className="btn btn-light">
+                Give Now
+                <img src="/assets/svgs/icons/chevron-right.svg" alt="" className="cta-icon" style={{ width: "16px", height: "16px", filter: "brightness(0) invert(1)" }} />
+              </a>
             </div>
           </div>
         </div>

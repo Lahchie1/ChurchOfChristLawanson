@@ -423,16 +423,7 @@ export default function AnnouncementsClient() {
                 <ul className="event-list">
                   {bulletinData.upcomingEvents.map((ev, idx) => (
                     <li key={`${ev.title}-${idx}`}>
-                      <img
-                        src={ev.image}
-                        alt={ev.alt}
-                        className="event-image"
-                      />
                       <div className="event-contents">
-                        <div className="event-date">
-                          <span className="month">{ev.month}</span>
-                          <span className="day">{ev.day}</span>
-                        </div>
                         <div className="event-details">
                           <p className="event-title">{ev.title}</p>
                           <p className="event-location">{ev.location}</p>

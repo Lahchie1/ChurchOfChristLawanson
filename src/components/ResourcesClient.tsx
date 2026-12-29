@@ -402,7 +402,8 @@ export default function ResourcesClient() {
                 rel="noopener noreferrer"
                 className="btn btn-light"
               >
-                Contact Preacher
+                <img src="/assets/svgs/icons/phone.svg" alt="" width={16} height={16} className="contact-icon cta-icon" />
+                <span>Contact Preacher</span>
               </a>
             </div>
           </div>

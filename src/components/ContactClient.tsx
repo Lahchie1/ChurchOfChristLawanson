@@ -205,7 +205,7 @@ export default function ContactClient() {
                         name="confidential"
                         value="Yes"
                       />{" "}
-                      Keep this request confidential (elders/minister only)
+                      <span>Keep this request confidential</span>
                     </label>
                   </div>
                   <button type="submit" className="submit-btn">

@@ -358,6 +358,72 @@ function parseImportantNotes(text, fallbackNotes) {
   });
 }
 
+function abbreviatePeriod(rawPeriod) {
+  const abbr = {
+    january: "Jan",
+    february: "Feb",
+    march: "Mar",
+    april: "Apr",
+    may: "May",
+    june: "Jun",
+    july: "Jul",
+    august: "Aug",
+    september: "Sep",
+    october: "Oct",
+    november: "Nov",
+    december: "Dec",
+  };
+  return normalizeSpace(rawPeriod).replace(
+    /\b(January|February|March|April|May|June|July|August|September|October|November|December)\b/gi,
+    (m) => abbr[m.toLowerCase()] || m
+  );
+}
+
+function parseChildrenClassTeachers(text, existingTeachers) {
+  const m = text.match(
+    /CHILDREN'S\s+CLASS\s+TEACHERS\s+FOR\s+([^\n]+)([\s\S]*?)(?=SUNDAY\s+MORNING|TODAY\s*[–-])/i
+  );
+  if (!m) return existingTeachers;
+  const period = abbreviatePeriod(m[1]);
+  const block = m[2].replace(/\r?\n/g, " ");
+
+  const classRegex =
+    /(Class\s*\d+|Newly\s+Baptized)\s*(?:\(([^)]+)\))?\s+([\s\S]*?)(?=(?:Class\s*\d+\s*\(|Newly\s+Baptized|$))/gi;
+
+  const classes = [];
+  let match;
+  while ((match = classRegex.exec(block)) !== null) {
+    const label = normalizeSpace(match[1]);
+    const ages = match[2] ? normalizeSpace(match[2]) : "Newly Baptized";
+    const teachersText = normalizeSpace(match[3]);
+    if (teachersText) {
+      classes.push({ label, ages, teachers: teachersText });
+    }
+  }
+
+  if (classes.length === 0) return existingTeachers;
+  return { period, classes };
+}
+
+function parseHealthSchedule(text) {
+  const m = text.match(
+    /HEALTH\s+(?:MINISTRY\s+)?SCHEDULE[^\n]*\n([\s\S]*?)(?=\n\s*[A-Z]{4,}|$)/i
+  );
+  if (!m) return [];
+  return [];
+}
+
+function parseYouthEvents(numberedItems) {
+  const youthMatches = (numberedItems || []).filter((entry) =>
+    /youth/i.test(entry.text)
+  );
+  return youthMatches.map((entry) => ({
+    title: makeEventTitle(entry.text),
+    schedule: "Weekly / Upcoming Bulletin Notice",
+    description: entry.text,
+  }));
+}
+
 function extractField(block, label, stopLabels) {
   const stopPattern = stopLabels.join("|");
   const re = new RegExp(`${label}\\s*:\\s*([\\s\\S]*?)(?=${stopPattern}|$)`, "i");
@@ -513,6 +579,12 @@ async function main() {
     numberedEvents,
     existing.sweepingGroups
   );
+  const childrenClassTeachers = parseChildrenClassTeachers(
+    text,
+    existing.childrenClassTeachers
+  );
+  const healthSchedule = parseHealthSchedule(text);
+  const youthEvents = parseYouthEvents(numberedEvents);
 
   const updated = {
     lastUpdatedBulletin: bulletinName,
@@ -524,6 +596,9 @@ async function main() {
     importantNotes,
     weeklyClasses,
     sweepingGroups,
+    childrenClassTeachers,
+    healthSchedule,
+    youthEvents,
   };
 
   fs.writeFileSync(DATA_PATH, `${JSON.stringify(updated, null, 2)}\n`, "utf-8");

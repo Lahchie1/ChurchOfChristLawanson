@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "@/styles/ministries-children.css";
+import bulletinData from "@/data/bulletin-data.json";
 
 export const metadata: Metadata = {
   title: "Children's Ministry",
@@ -18,6 +19,17 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
+  const currentYear = new Date().getFullYear();
+  const teachersData = bulletinData.childrenClassTeachers;
+  const classList = teachersData?.classes || [];
+  const classDescriptions = [
+    "Focusing on basic biblical concepts through songs, sensory activities, and simple stories of God's creation.",
+    "Building core knowledge of scripture through dramatized stories, memory verses, and community-focused crafts.",
+    "Deepening faith with critical thinking, group discussions on biblical application, and leadership development skills.",
+    "Deepening faith with critical thinking, group discussions on biblical application, and leadership development skills.",
+    "Deepening faith with critical thinking, group discussions on biblical application, and leadership development skills.",
+    "Grounding new converts in foundational New Testament doctrine, Christian living, and spiritual growth.",
+  ];
   return (
     <>
 {/* Page Hero */}
@@ -44,7 +56,7 @@ export default function Page() {
       <h4 className="identity-time">6:00 PM</h4>
     </div>
     <div className="identity-item-3">
-      <p className="identity-label">2026</p>
+      <p className="identity-label">{currentYear}</p>
       <h2 className="identity-number">Children Bible Quiz</h2>
       <h4>Coming Soon</h4>
     </div>
@@ -64,145 +76,34 @@ export default function Page() {
           </div>
 
           <div className="year-schedule">
-            <h3>March - April 2026</h3>
+            <h3>{teachersData?.period || `Jan – Mar ${currentYear}`}</h3>
             <div className="schedule">9:00 PM - 9:50 AM</div>
           </div>
         </div>
 
         <div className="summaries-grid">
-          {/* Class 1 */}
-          <div className="summary-card summary-card-class1">
-            <div className="summary-card-content">
-              <h3>Class 1</h3>
-              <span className="summary-age-label class-1">Ages 1 - 5</span>
-              <p className="summary-description">
-                Focusing on basic biblical concepts through music, sensory
-                activities, and simple stories of God's creation.
-              </p>
-
-              <div className="summary-detail-list">
-                <div className="activity-track">
-                  <p><strong>Teachers:</strong></p>
-                  <ul>
-                    <li>Sis. Ime Williams</li>
-                    <li>Sis. Ngozi Amanze</li>
-                    <li>Sis. Hope Essien</li>
-                  </ul>
+          {classList.map((cls, idx) => {
+            const clsNum = (idx % 6) + 1;
+            return (
+              <div className={`summary-card summary-card-class${clsNum}`} key={`${cls.label}-${idx}`}>
+                <div className="summary-card-content">
+                  <h3>{cls.label}</h3>
+                  <span className={`summary-age-label class-${clsNum}`}>{cls.ages}</span>
+                  <p className="summary-description">
+                    {classDescriptions[idx] || classDescriptions[2]}
+                  </p>
+                  <div className="summary-detail-list">
+                    <div className="activity-track">
+                      <p><strong>Teachers:</strong></p>
+                      <ul>
+                        <li>{cls.teachers}</li>
+                      </ul>
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
-          </div>
-
-          {/* Class 2 */}
-          <div className="summary-card summary-card-class2">
-            <div className="summary-card-content">
-              <h3>Class 2</h3>
-              <span className="summary-age-label class-2">Ages 6 – 9</span>
-              <p className="summary-description">
-                Building core knowledge of scripture through dramatized
-                stories, memory verses, and community-focused crafts.
-              </p>
-
-              <div className="summary-detail-list">
-                <div className="activity-track">
-                  <p><strong>Teachers:</strong></p>
-                  <ul>
-                    <li>Sis. Chinonso Udofia</li>
-                    <li>Sis. Abasiama Archibong</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Class 3 */}
-          <div className="summary-card summary-card-class3">
-            <div className="summary-card-content">
-              <h3>Class 3</h3>
-              <span className="summary-age-label class-3">Ages 10 - 12</span>
-              <p className="summary-description">
-                Deepening faith with critical thinking, group discussions on
-                biblical application, and leadership development skills.
-              </p>
-
-              <div className="summary-detail-list">
-                <div className="activity-track">
-                  <p><strong>Teachers:</strong></p>
-                  <ul>
-                    <li>Bro. Ambrose Bariledum</li>
-                    <li>Bro. Godswill Ekanem</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Class 4 */}
-          <div className="summary-card summary-card-class4">
-            <div className="summary-card-content">
-              <h3>Class 4</h3>
-              <span className="summary-age-label class-4">Ages 13 - 15</span>
-              <p className="summary-description">
-                Deepening faith with critical thinking, group discussions on
-                biblical application, and leadership development skills.
-              </p>
-
-              <div className="summary-detail-list">
-                <div className="activity-track">
-                  <p><strong>Teachers:</strong></p>
-                  <ul>
-                    <li>Bro. Jeremiah Esio</li>
-                    <li>Bro. Ben Nwafor</li>
-                    <li>Bro. Nelson Simeon</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Class 5 */}
-          <div className="summary-card summary-card-class5">
-            <div className="summary-card-content">
-              <h3>Class 5</h3>
-              <span className="summary-age-label class-5">Ages 16+</span>
-              <p className="summary-description">
-                Deepening faith with critical thinking, group discussions on
-                biblical application, and leadership development skills.
-              </p>
-
-              <div className="summary-detail-list">
-                <div className="activity-track">
-                  <p><strong>Teachers:</strong></p>
-                  <ul>
-                    <li>Bro. Ugo Nwankwere</li>
-                    <li>Bro. Omodiagbe Onuwagbagbe</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Class 6 */}
-          <div className="summary-card summary-card-class6">
-            <div className="summary-card-content">
-              <h3>Class 6</h3>
-              <span className="summary-age-label class-6">newly Baptized</span>
-              <p className="summary-description">
-                Deepening faith with critical thinking, group discussions on
-                biblical application, and leadership development skills.
-              </p>
-
-              <div className="summary-detail-list">
-                <div className="activity-track">
-                  <p><strong>Teachers:</strong></p>
-                  <ul>
-                    <li>Bro. Idongesit Essien</li>
-                    <li>Bro. Chiemela Eze</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
+            );
+          })}
         </div>
       </div>
     </div>
@@ -249,7 +150,7 @@ export default function Page() {
             <div className="ministry-member-avatar" aria-hidden="true">BN</div>
             <div className="ministry-member-info">
               <h3>Bro. Benjamin Nwafor</h3>
-              <p>Children Co-ordinator</p>
+              <p>Co-ordinator</p>
             </div>
           </div>
 
@@ -257,23 +158,23 @@ export default function Page() {
             <div className="ministry-member-avatar" aria-hidden="true">NS</div>
             <div className="ministry-member-info">
               <h3>Bro. Nelson Simeon</h3>
-              <p>Co-ordinator</p>
+              <p>Assistant Co-ordinator</p>
             </div>
           </div>
 
           <div className="ministry-member-item">
-            <div className="ministry-member-avatar" aria-hidden="true">C3</div>
+            <div className="ministry-member-avatar" aria-hidden="true">JE</div>
             <div className="ministry-member-info">
-              <h3>Bro. Co-ordinator 3</h3>
-              <p>Co-ordinator</p>
+              <h3>Bro. Jeremiah Esio</h3>
+              <p>Assistant Co-ordinator</p>
             </div>
           </div>
 
           <div className="ministry-member-item">
-            <div className="ministry-member-avatar" aria-hidden="true">C4</div>
+            <div className="ministry-member-avatar" aria-hidden="true">GE</div>
             <div className="ministry-member-info">
-              <h3>Bro. Co-ordinator 4</h3>
-              <p>Co-ordinator</p>
+              <h3>Bro. Godswill Ekanem</h3>
+              <p>Assistant Co-ordinator</p>
             </div>
           </div>
         </div>
@@ -293,8 +194,10 @@ export default function Page() {
             children to experience the love of God tailored just for them.
           </p>
           <div className="connect-btn">
-            <a href="#enroll" className="btn btn-light">Register Your Child</a>
-            <a href="/contact" className="btn btn-light">Contact Children's Ministry</a>
+            <a href="/contact" className="btn btn-light">
+              Contact Children's Ministry
+              <img src="/assets/svgs/icons/chevron-right.svg" alt="" width={16} height={16} className="cta-icon" />
+            </a>
           </div>
         </div>
       </div>
