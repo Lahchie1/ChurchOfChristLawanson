@@ -108,13 +108,15 @@ export default function MinisterClient() {
 
                 <a
                   href="https://wa.me/2348069553181?text=Hello%20Bro.%20Ogbu%20Otola%2C%20my%20name%20is%20%5BYour%20Name%5D.%20I%20am%20reaching%20out%20to%20"
-                  className="btn btn-accent share"
+                  className="btn btn-primary share"
                   onClick={(e) => e.stopPropagation()}
                 >
                   <img
                     src="/assets/svgs/icons/share-nodes.svg"
                     alt=""
-                    className="icon"
+                    width={16}
+                    height={16}
+                    className="icon cta-icon"
                   />{" "}
                   Share
                 </a>

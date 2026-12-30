@@ -289,6 +289,13 @@ export default function WorshipClient() {
                   onClick={(e) => e.stopPropagation()}
                 >
                   Get Directions
+                  <img
+                    src="/assets/svgs/icons/chevron-right.svg"
+                    alt=""
+                    width={16}
+                    height={16}
+                    className="cta-icon"
+                  />
                 </a>
 
                 <div

@@ -156,9 +156,16 @@ export default function LeadersClient() {
                 href="https://wa.me/2348069553181?text=Hello%20Bro.%20Ogbu%20Otola%2C%20my%20name%20is%20(generate%20name%20of%20sender).%20I%20am%20reaching%20out%20for%20spiritual%20guidance."
                 target="_blank"
                 rel="noopener"
-                className="btn btn-primary"
+                className="btn btn-light"
               >
                 Reach Out Today
+                <img
+                  src="/assets/svgs/icons/chevron-right.svg"
+                  alt=""
+                  width={16}
+                  height={16}
+                  className="cta-icon"
+                />
               </a>
             </div>
           </div>
