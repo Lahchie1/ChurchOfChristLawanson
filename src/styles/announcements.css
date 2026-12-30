@@ -751,7 +751,7 @@ img {
   align-items: flex-start;
   gap: 1rem;
   border-bottom: 1px solid var(--border);
-  padding: 1rem 0.5rem;
+  padding: 1rem 0;
 }
 .event-image {
   width: 110px;

@@ -127,13 +127,6 @@ export default function AnnouncementsClient() {
     setModalOpen(true);
     startProgressAnimation();
 
-    const newTab = shouldDownload ? null : window.open("about:blank", "_blank");
-    if (newTab) {
-      newTab.document.write(
-        '<p style="font-family: sans-serif; padding: 24px; color: #1a237e;">Loading bulletin...</p>'
-      );
-    }
-
     try {
       const response = await fetch(
         `${WEB_APP_URL}?name=${encodeURIComponent(fileName)}`
@@ -162,14 +155,19 @@ export default function AnnouncementsClient() {
           document.body.removeChild(link);
 
           closeTimerRef.current = setTimeout(closeBulletinModal, 900);
-        } else if (newTab) {
+        } else {
           setModalSubtitle("Opening bulletin in a new tab...");
-          newTab.location.replace(result);
+          const link = document.createElement("a");
+          link.href = result;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
           closeTimerRef.current = setTimeout(closeBulletinModal, 450);
         }
       } else {
         stopProgressAnimation();
-        if (newTab) newTab.close();
         setModalTitle("Bulletin Not Found");
         setModalSubtitle(
           "This week's bulletin may still be uploading. You can open the full archive folder to browse all bulletins."
@@ -178,7 +176,6 @@ export default function AnnouncementsClient() {
       }
     } catch {
       stopProgressAnimation();
-      if (newTab) newTab.close();
       setModalTitle("Unable to Load Bulletin");
       setModalSubtitle(
         "Could not connect to the bulletin server. Please try again or open the archive folder directly."
@@ -264,6 +261,7 @@ export default function AnnouncementsClient() {
                     onClick={() => openBulletin(currentFileName, false)}
                   >
                     View Bulletin
+                    <img src="/assets/svgs/icons/chevron-right.svg" alt="" width={16} height={16} className="cta-icon" />
                   </button>
                   <button
                     type="button"
@@ -272,6 +270,7 @@ export default function AnnouncementsClient() {
                     onClick={() => openBulletin(currentFileName, true)}
                   >
                     Download PDF
+                    <img src="/assets/svgs/icons/chevron-right.svg" alt="" width={16} height={16} className="cta-icon" />
                   </button>
                 </div>
               </div>

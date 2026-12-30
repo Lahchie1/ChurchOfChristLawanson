@@ -19,7 +19,7 @@ export default function Footer() {
               </p>
               <div className="footer-socials" aria-label="Social Media Links">
                 <a
-                  href="https://www.facebook.com"
+                  href="https://www.facebook.com/lawansoncoc"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Facebook"
@@ -30,7 +30,7 @@ export default function Footer() {
                   </svg>
                 </a>
                 <a
-                  href="https://www.instagram.com"
+                  href="https://www.instagram.com/coclawanson/"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram"
@@ -41,7 +41,7 @@ export default function Footer() {
                   </svg>
                 </a>
                 <a
-                  href="https://www.tiktok.com"
+                  href="https://www.tiktok.com/@coclawanson"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="TikTok"
@@ -89,6 +89,7 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 className="btn btn-accent"
               >
+                <img src="/assets/svgs/icons/youtube.svg" alt="" width={18} height={18} className="cta-icon" />
                 YouTube Channel
               </a>
             </div>

@@ -126,13 +126,6 @@ export default function ResourcesClient() {
     setModalOpen(true);
     startProgressAnimation();
 
-    const newTab = window.open("about:blank", "_blank");
-    if (newTab) {
-      newTab.document.write(
-        '<p style="font-family: sans-serif; padding: 24px; color: #1a237e;">Loading bulletin...</p>'
-      );
-    }
-
     try {
       const response = await fetch(
         `${WEB_APP_URL}?name=${encodeURIComponent(fileName)}`
@@ -143,19 +136,21 @@ export default function ResourcesClient() {
         stopProgressAnimation();
         setProgress(100);
         setProgressDone(true);
-        if (newTab) {
-          newTab.location.replace(result);
-        }
+        const link = document.createElement("a");
+        link.href = result;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
         closeTimerRef.current = setTimeout(closeBulletinModal, 450);
       } else {
         stopProgressAnimation();
-        if (newTab) newTab.close();
         setModalTitle("Bulletin Not Found");
         setShowFallback(true);
       }
     } catch {
       stopProgressAnimation();
-      if (newTab) newTab.close();
       setModalTitle("Unable to Load Bulletin");
       setShowFallback(true);
     }
@@ -204,9 +199,11 @@ export default function ResourcesClient() {
                     className="btn btn-light"
                   >
                     Explore Sermons
+                    <img src="/assets/svgs/icons/chevron-right.svg" alt="" width={16} height={16} className="cta-icon" />
                   </a>
                   <a href="#study-guides" className="btn btn-primary">
                     Study Guides
+                    <img src="/assets/svgs/icons/chevron-right.svg" alt="" width={16} height={16} className="cta-icon" />
                   </a>
                 </div>
               </div>
@@ -241,6 +238,7 @@ export default function ResourcesClient() {
                   className="btn btn-outline"
                 >
                   Get the Study Guide
+                  <img src="/assets/svgs/icons/chevron-right.svg" alt="" width={16} height={16} className="cta-icon" />
                 </a>
               </div>
             </div>
@@ -352,6 +350,7 @@ export default function ResourcesClient() {
                 className="btn btn-light archive-view-all"
               >
                 View All
+                <img src="/assets/svgs/icons/chevron-right.svg" alt="" width={16} height={16} className="cta-icon" />
               </a>
             </div>
             <div className="archive-grid">

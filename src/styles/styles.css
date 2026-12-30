@@ -2722,9 +2722,9 @@ select {
   transform: translateY(-2px);
 }
 
-/* Global Vertical & Centered Section Headings */
+/* Global Section Headings & Ministry Schedule Alignment */
 .section-header,
-.ministry-overview,
+.ministry-overview:not(:has(.year-schedule)),
 .section-title-span {
   display: flex;
   flex-direction: column;
@@ -2737,24 +2737,117 @@ select {
   text-align: center;
 }
 
+.ministry-overview:has(.year-schedule) {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 2rem;
+  text-align: left;
+}
+
+.ministry-overview:has(.year-schedule) .section-title-span {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.ministry-overview:has(.year-schedule) .section-title-span h2,
+.ministry-overview:has(.year-schedule) .section-subtitle-span {
+  text-align: left;
+}
+
+.ministry-overview:has(.year-schedule) .year-schedule {
+  flex-shrink: 0;
+  text-align: right;
+}
+
+@media (max-width: 768px) {
+  .ministry-overview:has(.year-schedule) {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .ministry-overview:has(.year-schedule) .section-title-span,
+  .ministry-overview:has(.year-schedule) .section-title-span h2,
+  .ministry-overview:has(.year-schedule) .section-subtitle-span,
+  .ministry-overview:has(.year-schedule) .year-schedule {
+    align-items: center;
+    text-align: center;
+  }
+}
+
 .description-schedule {
   display: flex;
   justify-content: center;
   text-align: center;
 }
 
-/* CTA Icons & Subtle Hover Animation */
+/* CTA Icons: Contrast Colors & Diagonal Fly Hover Animation */
+@keyframes ctaIconFly {
+  0% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+  45% {
+    transform: translate(8px, -8px);
+    opacity: 0;
+  }
+  46% {
+    transform: translate(-8px, 8px);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+}
+
+.btn {
+  overflow: hidden;
+}
+
 .btn svg,
 .btn img,
 .cta-icon {
-  transition: transform 0.25s ease;
+  transition: transform 0.25s ease, filter 0.25s ease;
   flex-shrink: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* White icons on primary-background buttons */
+.btn-light:not(.btn--white) svg,
+.btn-light:not(.btn--white) img,
+.btn-light:not(.btn--white) .cta-icon,
+.btn-light:not(.btn--white) .contact-icon {
+  filter: var(--filterwhite);
+}
+
+/* Primary-colored icons on white/light/accent-background buttons */
+.btn-primary svg,
+.btn-primary img,
+.btn-primary .cta-icon,
+.btn-primary .contact-icon,
+.btn-outline svg,
+.btn-outline img,
+.btn-outline .cta-icon,
+.btn-accent svg,
+.btn-accent img,
+.btn-accent .cta-icon,
+.btn--white svg,
+.btn--white img,
+.btn--white .cta-icon,
+.whatsapp-btn svg,
+.whatsapp-btn img,
+.whatsapp-btn .cta-icon {
+  filter: var(--filterprimary);
 }
 
 .btn:hover svg,
 .btn:hover img,
 .btn:hover .cta-icon {
-  transform: translateX(3px) scale(1.06);
+  animation: ctaIconFly 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .contact-fab .btn img,

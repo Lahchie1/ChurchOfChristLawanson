@@ -287,7 +287,10 @@ export default function Page() {
               you.
             </p>
             <div className="connect-btn">
-              <a href="/contact" className="btn btn-light">Connect With Us</a>
+              <a href="/contact" className="btn btn-light">
+                Connect With Us
+                <img src="/assets/svgs/icons/chevron-right.svg" alt="" width={16} height={16} className="cta-icon" />
+              </a>
             </div>
           </div>
         </div>

@@ -210,7 +210,10 @@ export default function Page() {
                   The conversation never stops. Connect with the youth community
                   24/7.
                 </p>
-                <a href="#" className="btn btn-primary whatsapp-btn">Open WhatsApp</a>
+                <a href="#" className="btn btn-primary whatsapp-btn">
+                  Open WhatsApp
+                  <img src="/assets/svgs/icons/whatsapp.svg" alt="" width={16} height={16} className="cta-icon" />
+                </a>
               </div>
             </div>
           </div>

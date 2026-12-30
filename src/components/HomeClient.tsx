@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import bulletinData from "@/data/bulletin-data.json";
 
-const TOTAL_SLIDES = 4;
+const TOTAL_SLIDES = 3;
 
 export default function HomeClient() {
   const router = useRouter();
@@ -62,7 +62,7 @@ export default function HomeClient() {
       {/* Hero Slider */}
       <section className="hero-slider">
         <div className="slider-container">
-          {/* Slide 1: Welcome */}
+          {/* Slide 1 */}
           <div
             className={`slide${currentSlide === 1 ? " active" : ""}`}
             data-slide="1"
@@ -78,7 +78,7 @@ export default function HomeClient() {
             />
           </div>
 
-          {/* Slide 2: Preacher Support */}
+          {/* Slide 2 */}
           <div
             className={`slide${currentSlide === 2 ? " active" : ""}`}
             data-slide="2"
@@ -87,39 +87,23 @@ export default function HomeClient() {
             <div
               className="slide-bg"
               style={{
-                backgroundImage: 'url("/assets/Images/slide2.png")',
+                backgroundImage: 'url("/assets/Images/slide3.png")',
                 backgroundSize: "cover",
                 backgroundPosition: "center",
               }}
             />
           </div>
 
-          {/* Slide 3: Give */}
+          {/* Slide 3 */}
           <div
             className={`slide${currentSlide === 3 ? " active" : ""}`}
             data-slide="3"
-            onClick={() => router.push("/give")}
-          >
-            <div
-              className="slide-bg"
-              style={{
-                backgroundImage: 'url("/assets/Images/slide5.png")',
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-              }}
-            />
-          </div>
-
-          {/* Slide 4: Hero Slide Test */}
-          <div
-            className={`slide${currentSlide === 4 ? " active" : ""}`}
-            data-slide="4"
             onClick={() => router.push("/worship")}
           >
             <div
               className="slide-bg"
               style={{
-                backgroundImage: 'url("/assets/Images/hero-slide-test.png")',
+                backgroundImage: 'url("/assets/Images/slide4.png")',
                 backgroundSize: "cover",
                 backgroundPosition: "center",
               }}
@@ -162,12 +146,6 @@ export default function HomeClient() {
             className={`dot${currentSlide === 3 ? " active" : ""}`}
             onClick={() => goToSlide(3)}
             aria-label="Slide 3"
-          />
-          <button
-            type="button"
-            className={`dot${currentSlide === 4 ? " active" : ""}`}
-            onClick={() => goToSlide(4)}
-            aria-label="Slide 4"
           />
         </div>
       </section>

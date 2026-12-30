@@ -34,15 +34,14 @@ export default function HealthClient() {
 
     const name = (data.get("name") || "").toString().trim();
     const phone = (data.get("phone") || "").toString().trim();
-    const email = (data.get("email") || "").toString().trim();
     const area = (data.get("area") || "").toString().trim();
     const details = (data.get("details") || "").toString().trim();
     const emergencyAck = data.get("emergency") === "on";
 
-    if (!name || !phone || !email || !area || !emergencyAck) {
+    if (!name || !phone || !area || !emergencyAck) {
       setFormError(true);
       setFormMessage(
-        "Please complete all required fields (Name, Phone, Email, Area of Focus, and the acknowledgement checkbox) before submitting."
+        "Please complete all required fields (Full Name, Phone Number, Area of Concern, and the acknowledgement checkbox) before submitting."
       );
       return;
     }
@@ -56,12 +55,11 @@ export default function HealthClient() {
       "",
       `Full Name: ${name}`,
       `Phone Number: ${phone}`,
-      `Email Address: ${email}`,
-      `Area of Focus: ${area}`,
-      `Medical Emergency Disclaimer Acknowledged: Yes`,
+      `Area of Concern: ${area}`,
+      `Emergency Care Disclaimer Acknowledged: Yes`,
     ];
     if (details) {
-      bodyLines.push(`Details / Specific Concerns: ${details}`);
+      bodyLines.push(`Message (Optional): ${details}`);
     }
     const body = encodeURIComponent(bodyLines.join("\n"));
 
@@ -243,98 +241,48 @@ export default function HealthClient() {
                 />
                 <div className="summary-card-content">
                   <div>
-                    <h3>Divine Nutrition</h3>
-                    <p>
-                      Learn to honor God with how you fuel your body. Workshops on
-                      whole foods, biblical fasting, and practical healthy meal
-                      preparation.
+                    <h3 className="summary-card-title--white">Divine Nutrition</h3>
+                    <p className="summary-card-description--white">
+                      Treating your body as a temple. Learn about biblical diet
+                      principles and modern nutrition for sustained energy.
                     </p>
-
-                    <ul className="feature-list">
-                      <li className="feature-item">
-                        <img
-                          src="/assets/svgs/icons/check.svg"
-                          alt=""
-                          className="ministry-icons-white"
-                        />
-                        <span className="feature-text-white">
-                          Healthy Cooking Classes
-                        </span>
-                      </li>
-                      <li className="feature-item">
-                        <img
-                          src="/assets/svgs/icons/check.svg"
-                          alt=""
-                          className="ministry-icons-white"
-                        />
-                        <span className="feature-text-white">
-                          Nutritional Guidance
-                        </span>
-                      </li>
-                      <li className="feature-item">
-                        <img
-                          src="/assets/svgs/icons/check.svg"
-                          alt=""
-                          className="ministry-icons-white"
-                        />
-                        <span className="feature-text-white">
-                          Daniel Fast Resources
-                        </span>
-                      </li>
-                    </ul>
                   </div>
                 </div>
               </div>
 
-              {/* Physical Vitality */}
-              <div className="summary-card physical-vitality">
-                <img
-                  src="/assets/Images/physical-vitality.png"
-                  alt="Physical Vitality"
-                  className="summary-card-image"
-                />
+              {/* Sacred Rest */}
+              <div className="summary-card">
                 <div className="summary-card-content">
-                  <div>
-                    <h3>Physical Vitality</h3>
-                    <p>
-                      Strengthen your temple through joyful movement. Group
-                      walks, stretching sessions, and community health walks
-                      designed for all ages.
-                    </p>
+                  <h3>Sacred Rest</h3>
+                  <p>
+                    Understanding the power of the Sabbath. Techniques for deep
+                    sleep and spiritual recharging through silence.
+                  </p>
+                </div>
+              </div>
 
-                    <ul className="feature-list">
-                      <li className="feature-item">
-                        <img
-                          src="/assets/svgs/icons/check.svg"
-                          alt=""
-                          className="ministry-icons-primary"
-                        />
-                        <span className="feature-text-textlight">
-                          Active Living Groups
-                        </span>
-                      </li>
-                      <li className="feature-item">
-                        <img
-                          src="/assets/svgs/icons/check.svg"
-                          alt=""
-                          className="ministry-icons-primary"
-                        />
-                        <span className="feature-text-textlight">
-                          Monthly Health Walks
-                        </span>
-                      </li>
-                      <li className="feature-item">
-                        <img
-                          src="/assets/svgs/icons/check.svg"
-                          alt=""
-                          className="ministry-icons-primary"
-                        />
-                        <span className="feature-text-textlight">
-                          Preventative Health Screenings
-                        </span>
-                      </li>
-                    </ul>
+              {/* Professional Guidance CTA */}
+              <div className="summary-card summary-card--accent summary-card--wide">
+                <div className="summary-card-content summary-card-content--flex-between">
+                  <div>
+                    <h3 className="summary-card-subtitle">
+                      Need Professional Guidance?
+                    </h3>
+                    <p className="summary-card-description--dark">
+                      Our licensed professionals are available for private
+                      consultations on health and wellness.
+                    </p>
                   </div>
+                  <a href="#consultation" className="btn btn-primary btn--white">
+                    Request Appointment
+                    <img
+                      src="/assets/svgs/icons/chevron-right.svg"
+                      alt=""
+                      width={16}
+                      height={16}
+                      className="cta-icon"
+                    />
+                  </a>
                 </div>
               </div>
             </div>
@@ -374,105 +322,98 @@ export default function HealthClient() {
       {/* Consultation Form */}
       <section className="section" id="consultation">
         <div className="container">
-          <div className="consultation-form">
-            <div className="section-header">
-              <h2>Request a Wellness Consultation</h2>
-              <p className="section-subtitle">
-                Schedule a confidential conversation with a Health Ministry
-                team member.
-              </p>
-            </div>
+          <div className="consultation">
+            <div className="consultation-form-container">
+              <div className="form-header">
+                <h2 className="section-title">
+                  Request a Confidential Consultation
+                </h2>
+                <p className="section-subtitle section-subtitle--no-margin">
+                  Members are encouraged to discuss all medical issues with the
+                  church health ministry who are available to provide guidance
+                  and support. Fill out the form below and a member of our
+                  health team will contact you within 48 hours. Your privacy is
+                  our priority.
+                </p>
+              </div>
 
-            <form className="consultation-form-grid" onSubmit={handleSubmit}>
-              <div className="form-group">
-                <label className="form-label" htmlFor="health-name">
-                  Full Name *
-                </label>
-                <input
-                  id="health-name"
-                  name="name"
-                  type="text"
-                  className="form-input"
-                  placeholder="Your full name"
-                  required
-                />
-              </div>
-              <div className="form-group">
-                <label className="form-label" htmlFor="health-phone">
-                  Phone Number *
-                </label>
-                <input
-                  id="health-phone"
-                  name="phone"
-                  type="tel"
-                  className="form-input"
-                  placeholder="+234..."
-                  required
-                />
-              </div>
-              <div className="form-group">
-                <label className="form-label" htmlFor="health-email">
-                  Email Address *
-                </label>
-                <input
-                  id="health-email"
-                  name="email"
-                  type="email"
-                  className="form-input"
-                  placeholder="you@example.com"
-                  required
-                />
-              </div>
-              <div className="form-group">
-                <label className="form-label" htmlFor="health-area">
-                  Area of Focus *
-                </label>
-                <select
-                  id="health-area"
-                  name="area"
-                  className="form-select"
-                  defaultValue=""
-                  required
-                >
-                  <option value="" disabled>
-                    Select an area...
-                  </option>
-                  <option value="Nutrition & Diet Planning">
-                    Nutrition &amp; Diet Planning
-                  </option>
-                  <option value="General Physical Health">
-                    General Physical Health
-                  </option>
-                </select>
-              </div>
-              <div className="form-group form-group-full">
-                <label className="form-label" htmlFor="health-details">
-                  Details / Specific Concerns (Optional)
-                </label>
-                <textarea
-                  id="health-details"
-                  name="details"
-                  className="form-textarea"
-                  placeholder="Share how we can best support you..."
-                ></textarea>
-              </div>
-              <div className="form-group form-group-full">
-                <div className="checkbox-container">
+              <form className="consultation-form" onSubmit={handleSubmit}>
+                <div className="form-row">
+                  <div className="form-group form-group--no-margin">
+                    <label htmlFor="health-name">Full Name</label>
+                    <input
+                      id="health-name"
+                      name="name"
+                      type="text"
+                      placeholder="Enter your full name"
+                      className="form-input"
+                      required
+                    />
+                  </div>
+                  <div className="form-group form-group--no-margin">
+                    <label htmlFor="health-phone">Phone Number</label>
+                    <input
+                      id="health-phone"
+                      name="phone"
+                      type="tel"
+                      placeholder="0800 000 0000"
+                      className="form-input"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div className="form-group form-group--no-margin">
+                  <label htmlFor="health-area">Area of Concern</label>
+                  <select
+                    id="health-area"
+                    name="area"
+                    className="form-select"
+                    defaultValue=""
+                    required
+                  >
+                    <option value="" disabled>
+                      Select an option
+                    </option>
+                    <option value="Nutrition & Diet Planning">
+                      Nutrition &amp; Diet Planning
+                    </option>
+                    <option value="General Physical Health">
+                      General Physical Health
+                    </option>
+                  </select>
+                </div>
+
+                <div className="form-group form-group--no-margin">
+                  <label htmlFor="health-details">Message (Optional)</label>
+                  <textarea
+                    id="health-details"
+                    name="details"
+                    rows={4}
+                    placeholder="Briefly describe how we can assist you..."
+                    className="form-textarea"
+                  ></textarea>
+                </div>
+
+                <div className="checkbox-row">
                   <input
                     type="checkbox"
                     id="emergency"
                     name="emergency"
-                    className="checkbox"
+                    className="primary-checkbox"
                     required
                   />
-                  <label htmlFor="emergency">
-                    I understand this is not for medical emergencies. (If
-                    experiencing a crisis, please call emergency services.) *
+                  <label htmlFor="emergency" className="checkbox-label">
+                    I understand that this consultation is not a replacement for
+                    emergency medical care. In case of emergency, please visit
+                    the nearest hospital.
                   </label>
                 </div>
-              </div>
-              <div className="form-group form-group-full">
-                <button type="submit" className="btn btn-primary btn-full">
+
+                <button
+                  type="submit"
+                  className="submit-btn btn btn-accent btn-full"
+                >
                   Submit Request
                   <img
                     src="/assets/svgs/icons/chevron-right.svg"
@@ -482,16 +423,16 @@ export default function HealthClient() {
                     className="cta-icon"
                   />
                 </button>
-              </div>
-            </form>
-            {formMessage && (
-              <div
-                className={`form-message ${formError ? "error" : "success"}`}
-                style={{ display: "block", marginTop: "1rem" }}
-              >
-                {formMessage}
-              </div>
-            )}
+              </form>
+              {formMessage && (
+                <div
+                  className={`form-message ${formError ? "error" : "success"}`}
+                  style={{ display: "block", marginTop: "1rem" }}
+                >
+                  {formMessage}
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </section>
