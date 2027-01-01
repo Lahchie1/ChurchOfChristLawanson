@@ -63,6 +63,7 @@ export async function POST(req: NextRequest) {
           "Content-Type": "application/json",
           Accept: "application/json",
           Referer: origin,
+          "User-Agent": "Mozilla/5.0 (compatible; COCLawansonWebsite/1.0)",
         },
         body: JSON.stringify({
           _subject: subject,
@@ -76,10 +77,19 @@ export async function POST(req: NextRequest) {
       }
     );
 
-    if (!formSubmitRes.ok) {
-      const errText = await formSubmitRes.text();
+    const formSubmitData = await formSubmitRes.json().catch(() => null);
+    if (
+      !formSubmitRes.ok ||
+      !formSubmitData ||
+      (formSubmitData.success !== true && formSubmitData.success !== "true")
+    ) {
       return NextResponse.json(
-        { ok: false, error: `Unable to deliver email: ${errText}` },
+        {
+          ok: false,
+          error:
+            (formSubmitData && formSubmitData.message) ||
+            "Unable to deliver email from server.",
+        },
         { status: 502 }
       );
     }

@@ -2876,6 +2876,195 @@ select {
     grid-template-columns: 1fr !important;
     gap: 1rem !important;
   }
+
+  /* Match homepage quick-info-1 mobile margins across all identity boxes */
+  .identity-box,
+  .identity-section {
+    padding: 0 1rem 2rem !important;
+    margin-top: -36px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    margin-bottom: 1rem !important;
+    gap: 1rem !important;
+    grid-template-columns: 1fr !important;
+  }
+
+  .identity-section .identity-box {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}
+
+/* Sisters In-Group Duties Stability Across Client Navigation */
+.sisters-activity-schedule .summaries-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 1.5rem !important;
+}
+
+.summary-card-class-grouping {
+  grid-column: 1 / -1 !important;
+  border-radius: 18px;
+  background-color: var(--white);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  border-top: 4px solid var(--primary);
+  box-shadow: var(--shadow-sm);
+  margin-top: 0;
+  height: auto;
+}
+
+.summary-card-class-grouping .summary-card-content {
+  padding: 1.5rem;
+  height: auto;
+  min-height: 0;
+}
+
+.summary-card-class-grouping h3 {
+  color: var(--primary);
+  margin: 0;
+}
+
+.summary-card-class-grouping .class-constant {
+  color: var(--text-light);
+  display: block;
+  margin-top: 0.45rem;
+}
+
+.summary-card-class-grouping p {
+  color: var(--text-light);
+}
+
+.sweeping-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.sweeping-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: var(--accent);
+  color: var(--primary-dark);
+}
+
+.sweeping-status-pill--all {
+  background: var(--primary);
+  color: var(--white);
+}
+
+.group-class {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  padding: 1.25rem 0 0 !important;
+  gap: 0.9rem !important;
+}
+
+.grouping {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.45rem;
+  width: 100% !important;
+  min-width: 0;
+  padding: 0.95rem 1rem !important;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  overflow: hidden;
+}
+
+.grouping-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.grouping-top h4 {
+  margin: 0;
+  font-size: 0.98rem;
+  white-space: nowrap;
+}
+
+.grouping p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.grouping-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.grouping--active {
+  background: var(--primary);
+  border-color: var(--primary);
+  border-left: 4px solid var(--accent);
+  box-shadow: var(--shadow-sm);
+}
+
+.grouping--active .grouping-top h4 {
+  color: var(--white);
+}
+
+.grouping--active p {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.grouping-badge--active {
+  background: var(--accent);
+  color: var(--primary-dark);
+}
+
+.grouping--inactive {
+  background: var(--light-blue);
+  border-color: rgba(26, 35, 126, 0.1);
+  opacity: 0.72;
+}
+
+.grouping--inactive .grouping-top h4 {
+  color: var(--text-light);
+}
+
+.grouping--inactive p {
+  color: var(--text-light);
+}
+
+.grouping-badge--inactive {
+  background: rgba(26, 35, 126, 0.08);
+  color: var(--text-light);
+}
+
+@media (max-width: 900px) {
+  .sisters-activity-schedule .summaries-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .group-class {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 540px) {
+  .group-class {
+    grid-template-columns: 1fr !important;
+    gap: 0.75rem !important;
+  }
+
+  .summary-card-class-grouping .summary-card-content {
+    padding: 1.15rem !important;
+  }
 }
 
 /* Mobile Full-Width Buttons */
