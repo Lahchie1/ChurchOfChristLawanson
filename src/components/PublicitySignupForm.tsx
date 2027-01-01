@@ -1,14 +1,23 @@
 "use client";
 
 import React, { useState } from "react";
+import { sendDirectEmail } from "@/lib/sendEmail";
 
 export default function PublicitySignupForm() {
   const [formMessage, setFormMessage] = useState("");
   const [formError, setFormError] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+  const [pendingDetails, setPendingDetails] = useState<{
+    name: string;
+    email: string;
+    area: string;
+    formEl: HTMLFormElement;
+  } | null>(null);
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
+    const formEl = e.currentTarget;
+    const data = new FormData(formEl);
     const name = (data.get("name") || "").toString().trim();
     const email = (data.get("email") || "").toString().trim();
     const area = (data.get("area") || "").toString().trim();
@@ -21,24 +30,39 @@ export default function PublicitySignupForm() {
       return;
     }
 
-    const confirmed = window.confirm(
-      `Please confirm your details before sending:\n\nFull Name: ${name}\nEmail: ${email}\nArea of Interest: ${area}`
-    );
-    if (!confirmed) {
-      return;
-    }
-
     setFormError(false);
-    const subject = encodeURIComponent(
-      `Publicity Ministry Application - ${name}`
-    );
-    const body = encodeURIComponent(
-      `Hello,\n\nI would like to join the Publicity Ministry at Church of Christ, Lawanson.\n\nFull Name: ${name}\nEmail Address: ${email}\nArea of Interest: ${area}\n\nThank you and God bless.`
-    );
-    window.location.href = `mailto:josiahchikwendu@gmail.com?subject=${subject}&body=${body}`;
-    setFormMessage(
-      "Opening your email app to send your application to josiahchikwendu@gmail.com..."
-    );
+    setFormMessage("");
+    setPendingDetails({ name, email, area, formEl });
+  };
+
+  const confirmAndSend = async () => {
+    if (!pendingDetails) return;
+    const { name, email, area, formEl } = pendingDetails;
+    setPendingDetails(null);
+    setIsSending(true);
+    setFormError(false);
+    setFormMessage("Sending your application...");
+
+    const result = await sendDirectEmail({
+      subject: `Publicity Ministry Application - ${name}`,
+      fields: {
+        "Full Name": name,
+        "Email Address": email,
+        "Area of Interest": area,
+        Ministry: "Publicity Ministry",
+      },
+    });
+    setIsSending(false);
+    if (result.ok) {
+      setFormError(false);
+      setFormMessage("Your Publicity Ministry application has been sent successfully.");
+      formEl.reset();
+    } else {
+      setFormError(true);
+      setFormMessage(
+        result.error || "Unable to send application. Please try again."
+      );
+    }
   };
 
   return (
@@ -68,10 +92,13 @@ export default function PublicitySignupForm() {
             <option value="Social Media">Social Media</option>
             <option value="Graphic Design">Graphic Design</option>
             <option value="Audio/Sound">Audio/Sound</option>
+            <option value="PowerPoint Design">PowerPoint Design</option>
+            <option value="PowerPoint Presentation">PowerPoint Presentation</option>
+            <option value="Other">Other</option>
           </select>
         </div>
-        <button type="submit" className="btn btn-light btn-full">
-          Send Application
+        <button type="submit" className="btn btn-light btn-full" disabled={isSending}>
+          {isSending ? "Sending..." : "Send Application"}
           <img
             src="/assets/svgs/icons/chevron-right.svg"
             alt=""
@@ -81,12 +108,95 @@ export default function PublicitySignupForm() {
           />
         </button>
       </form>
+
       {formMessage && (
         <div
           className={`form-message ${formError ? "error" : "success"}`}
           style={{ display: "block", marginTop: "0.75rem" }}
         >
           {formMessage}
+        </div>
+      )}
+
+      {pendingDetails && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="publicityConfirmTitle"
+          style={{
+            position: "fixed",
+            inset: 0,
+            background: "rgba(13, 22, 66, 0.55)",
+            backdropFilter: "blur(4px)",
+            zIndex: 3000,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: "1rem",
+          }}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setPendingDetails(null);
+          }}
+        >
+          <div
+            style={{
+              background: "var(--white)",
+              color: "var(--text)",
+              borderRadius: "12px",
+              padding: "1.5rem",
+              maxWidth: "420px",
+              width: "100%",
+              boxShadow: "0 20px 45px rgba(0, 0, 0, 0.25)",
+            }}
+          >
+            <h3
+              id="publicityConfirmTitle"
+              style={{ color: "var(--primary)", marginBottom: "0.75rem", fontSize: "1.2rem" }}
+            >
+              Confirm Application Details
+            </h3>
+            <p style={{ color: "var(--text-light)", marginBottom: "1rem", fontSize: "0.92rem" }}>
+              Please verify your details before we submit your application:
+            </p>
+            <div
+              style={{
+                background: "var(--light-blue)",
+                borderRadius: "8px",
+                padding: "0.9rem 1rem",
+                marginBottom: "1.25rem",
+                fontSize: "0.92rem",
+                lineHeight: 1.6,
+              }}
+            >
+              <div>
+                <strong>Full Name:</strong> {pendingDetails.name}
+              </div>
+              <div>
+                <strong>Email Address:</strong> {pendingDetails.email}
+              </div>
+              <div>
+                <strong>Area of Interest:</strong> {pendingDetails.area}
+              </div>
+            </div>
+            <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
+              <button
+                type="button"
+                className="btn btn-primary"
+                style={{ flex: 1 }}
+                onClick={() => setPendingDetails(null)}
+              >
+                Edit Details
+              </button>
+              <button
+                type="button"
+                className="btn btn-light"
+                style={{ flex: 1 }}
+                onClick={confirmAndSend}
+              >
+                Confirm &amp; Send
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </div>

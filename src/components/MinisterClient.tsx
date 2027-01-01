@@ -149,6 +149,49 @@ export default function MinisterClient() {
           </div>
         </div>
       </section>
+
+      {/* Connect CTA */}
+      <section className="section">
+        <div className="container">
+          <div className="connect">
+            <div className="connect-info">
+              <h2>Growing in the Word</h2>
+              <p>
+                Explore Bible studies, sermon outlines, and Sunday teachings
+                from our minister and brethren, or join our live broadcasts on
+                YouTube.
+              </p>
+            </div>
+            <div className="connect-btn">
+              <a href="/resources" className="btn btn-light">
+                Explore Sermons
+                <img
+                  src="/assets/svgs/icons/chevron-right.svg"
+                  alt=""
+                  width={16}
+                  height={16}
+                  className="cta-icon"
+                />
+              </a>
+              <a
+                href="https://www.youtube.com/@coclawanson"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary"
+              >
+                <img
+                  src="/assets/svgs/icons/youtube.svg"
+                  alt=""
+                  width={16}
+                  height={16}
+                  className="cta-icon"
+                />
+                Watch on YouTube
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

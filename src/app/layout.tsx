@@ -3,6 +3,7 @@ import "@/styles/styles.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ScrollReveal from "@/components/ScrollReveal";
+import Link from "next/link";
 
 export const viewport: Viewport = {
   themeColor: "#1a237e",

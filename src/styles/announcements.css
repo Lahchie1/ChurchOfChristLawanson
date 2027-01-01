@@ -1595,6 +1595,14 @@ body {
   }
 }
 
+@media (max-width: 768px) {
+  .progress-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+}
+
 /* Bulletin Loading / Download Modal */
 .bulletin-modal-backdrop {
   position: fixed;

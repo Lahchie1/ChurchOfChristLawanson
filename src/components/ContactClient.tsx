@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { sendDirectEmail } from "@/lib/sendEmail";
 
 type TabType = "prayer" | "general" | "membership";
 
@@ -21,13 +22,14 @@ export default function ContactClient() {
     }
   }, [searchParams]);
 
-  const handleForm = (e: React.FormEvent<HTMLFormElement>, type: TabType) => {
+  const handleForm = async (e: React.FormEvent<HTMLFormElement>, type: TabType) => {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const lines: string[] = [];
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    const fields: Record<string, string> = {};
     for (const [key, value] of data.entries()) {
       if (value && value.toString().trim() !== "") {
-        lines.push(`${key}: ${value}`);
+        fields[key] = value.toString().trim();
       }
     }
     const labels: Record<TabType, string> = {
@@ -35,15 +37,26 @@ export default function ContactClient() {
       general: "General Enquiry",
       membership: "Membership Information Request",
     };
-    const subject = encodeURIComponent(
-      `${labels[type] || "Contact Form"} - Church of Christ, Lawanson`
-    );
-    const body = encodeURIComponent(lines.join("\n"));
-    window.location.href = `mailto:josiahchikwendu@gmail.com?subject=${subject}&body=${body}`;
     setFormMessages((prev) => ({
       ...prev,
-      [type]: "Opening your email app to send to josiahchikwendu@gmail.com...",
+      [type]: "Sending your message...",
     }));
+    const result = await sendDirectEmail({
+      subject: `${labels[type] || "Contact Form"} - Church of Christ, Lawanson`,
+      fields,
+    });
+    if (result.ok) {
+      setFormMessages((prev) => ({
+        ...prev,
+        [type]: `Your ${labels[type].toLowerCase()} has been sent successfully.`,
+      }));
+      form.reset();
+    } else {
+      setFormMessages((prev) => ({
+        ...prev,
+        [type]: result.error || "Unable to send message. Please try again.",
+      }));
+    }
   };
 
   return (
@@ -51,8 +64,8 @@ export default function ContactClient() {
       {/* Page Hero */}
       <section className="page-hero">
         <img
-          src="/assets/Images/hero-contact.png"
-          alt="Warm golden light through an open wooden sanctuary door"
+          src="/assets/Images/hero-contact.jpg"
+          alt="Church guestbook and prayer cards on a wooden welcome table"
           className="page-hero-image"
         />
         <div className="page-hero-content">

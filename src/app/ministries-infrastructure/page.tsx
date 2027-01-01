@@ -187,9 +187,14 @@ export default function Page() {
               Share your ideas with the Infrastructure Team.
             </p>
             <div className="connect-btn">
-              <a href="/contact" className="btn btn-light">
+              <a
+                href="https://wa.me/2348067620355"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-light"
+              >
                 Contact Infrastructure Team
-                <img src="/assets/svgs/icons/chevron-right.svg" alt="" width={16} height={16} className="cta-icon" />
+                <img src="/assets/svgs/icons/whatsapp.svg" alt="" width={16} height={16} className="cta-icon" />
               </a>
             </div>
           </div>

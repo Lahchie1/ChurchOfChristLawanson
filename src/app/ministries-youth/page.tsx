@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "@/styles/ministries-youth.css";
 import bulletinData from "@/data/bulletin-data.json";
+import { getWatYear } from "@/lib/watTime";
 
 export const metadata: Metadata = {
   title: "Youth Ministry",
@@ -21,7 +22,12 @@ export const metadata: Metadata = {
 export default function Page() {
   const youthWeek = bulletinData.weeklyClasses?.youthClass;
   const youthEvents = bulletinData.youthEvents || [];
-  const currentYear = new Date().getFullYear();
+  const currentYear = getWatYear();
+  const youthGroupJoinUrl =
+    "https://wa.me/2348024145384?text=" +
+    encodeURIComponent(
+      "Hello! I would like to join the Youth Ministry WhatsApp group at Church of Christ, Lawanson."
+    );
   return (
     <>
 {/* Page Hero */}
@@ -204,14 +210,21 @@ export default function Page() {
 
             {/* WhatsApp */}
             <div className="summary-card whatsapp-card">
-              <div className="summary-card-content whatsapp-content">
-                <h3 className="whatsapp-title">Join Group</h3>
-                <p className="whatsapp-description">
-                  The conversation never stops. Connect with the youth community
-                  24/7.
-                </p>
-                <a href="#" className="btn btn-primary whatsapp-btn">
-                  Open WhatsApp
+              <div className="summary-card-content card-content-full whatsapp-content">
+                <div>
+                  <h3 className="whatsapp-title">Join Group</h3>
+                  <p className="whatsapp-description">
+                    The conversation never stops. Connect with the youth
+                    community 24/7.
+                  </p>
+                </div>
+                <a
+                  href={youthGroupJoinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-primary whatsapp-btn"
+                >
+                  Join Now!
                   <img src="/assets/svgs/icons/whatsapp.svg" alt="" width={16} height={16} className="cta-icon" />
                 </a>
               </div>
@@ -379,13 +392,19 @@ export default function Page() {
             </p>
           </div>
           <div className="connect-btn">
-            <a href="/contact" className="btn btn-light">
+            <a
+              href="https://wa.me/2348024145384"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-light"
+            >
               Contact Youth Leader
-              <img src="/assets/svgs/icons/chevron-right.svg" alt="" width={16} height={16} className="cta-icon" />
+              <img src="/assets/svgs/icons/whatsapp.svg" alt="" width={16} height={16} className="cta-icon" />
             </a>
             <a
-              href="#"
+              href={youthGroupJoinUrl}
               target="_blank"
+              rel="noopener noreferrer"
               className="btn btn-primary"
             >
               Join Group

@@ -2737,43 +2737,50 @@ select {
   text-align: center;
 }
 
-.ministry-overview:has(.year-schedule) {
-  display: flex !important;
-  flex-direction: row !important;
-  justify-content: space-between !important;
-  align-items: center !important;
-  gap: 2rem;
-  text-align: left;
-}
+@media (min-width: 769px) {
+  .ministry-overview:has(.year-schedule) {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 2rem;
+    text-align: left;
+  }
 
-.ministry-overview:has(.year-schedule) .section-title-span {
-  align-items: flex-start;
-  text-align: left;
-}
+  .ministry-overview:has(.year-schedule) .section-title-span {
+    align-items: flex-start;
+    text-align: left;
+  }
 
-.ministry-overview:has(.year-schedule) .section-title-span h2,
-.ministry-overview:has(.year-schedule) .section-subtitle-span {
-  text-align: left;
-}
+  .ministry-overview:has(.year-schedule) .section-title-span h2,
+  .ministry-overview:has(.year-schedule) .section-subtitle-span {
+    text-align: left;
+  }
 
-.ministry-overview:has(.year-schedule) .year-schedule {
-  flex-shrink: 0;
-  text-align: right;
+  .ministry-overview:has(.year-schedule) .year-schedule {
+    flex-shrink: 0;
+    text-align: right;
+  }
 }
 
 @media (max-width: 768px) {
   .ministry-overview:has(.year-schedule) {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: 1rem !important;
   }
 
   .ministry-overview:has(.year-schedule) .section-title-span,
   .ministry-overview:has(.year-schedule) .section-title-span h2,
   .ministry-overview:has(.year-schedule) .section-subtitle-span,
   .ministry-overview:has(.year-schedule) .year-schedule {
-    align-items: center;
-    text-align: center;
+    align-items: center !important;
+    text-align: center !important;
+    justify-content: center !important;
+    flex-direction: column !important;
+    width: 100% !important;
   }
 }
 
@@ -2834,6 +2841,41 @@ select {
 .footer-stream .btn-accent img {
   width: 18px !important;
   height: 18px !important;
+}
+
+/* Global 8px Button Radius (except Navbar Give Now pill) */
+.btn,
+.btn-primary,
+.btn-light,
+.btn-accent,
+.btn-outline,
+.btn-outline-light {
+  border-radius: 8px !important;
+}
+
+.navbar .nav-btn .btn,
+.navbar .nav-cta {
+  border-radius: 9999px !important;
+}
+
+/* Mobile Full-Width Buttons */
+@media (max-width: 768px) {
+  .btn:not(.slider-arrow):not(.dot):not(.copy-btn),
+  .connect-btn,
+  .connect-btn .btn,
+  .bulletin-actions,
+  .bulletin-actions .btn,
+  .visit-actions,
+  .visit-actions .btn,
+  .hero-actions,
+  .hero-actions .btn,
+  .cta-actions,
+  .cta-actions .btn,
+  .minister-summary-button,
+  .minister-summary-button .btn,
+  .contact-fab {
+    width: 100% !important;
+  }
 }
 
 /* White icons on primary-background buttons */

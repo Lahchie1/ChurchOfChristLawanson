@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { getWatYear } from "@/lib/watTime";
 
 const WEB_APP_URL =
   "https://script.google.com/macros/s/AKfycby59-kv14rD3lhbZ7M1WT-DYws8HS8Puzot35-E0-FklLgS87HcojE664ph9D_sPfO0/exec";
@@ -212,7 +213,7 @@ export default function ResourcesClient() {
         </div>
       </section>
 
-      {/* 2026 Theme Banner */}
+      {/* Theme Banner */}
       <section className="section">
         <div className="container">
           <div className="sermon-schedule">
@@ -224,7 +225,7 @@ export default function ResourcesClient() {
               />
               <div className="theme-content">
                 <div className="theme-text">
-                  <h2>2026 Theme: Divine Alignment</h2>
+                  <h2>{getWatYear()} Theme: Divine Alignment</h2>
                   <p>
                     Join us this year as we explore what it means to live in
                     perfect alignment with God&apos;s will and purpose for our
@@ -347,7 +348,7 @@ export default function ResourcesClient() {
                 href="https://drive.google.com/drive/folders/1i6CN_u6UD0qMKGv_k7OxYpBubVxwYP9H?usp=sharing"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-light archive-view-all"
+                className="btn btn-primary archive-view-all"
               >
                 View All
                 <img src="/assets/svgs/icons/chevron-right.svg" alt="" width={16} height={16} className="cta-icon" />

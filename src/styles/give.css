@@ -1615,14 +1615,23 @@ body {
   .giving-card {
     padding: 1.5rem;
   }
+  .bank-logo {
+    max-width: 100%;
+    width: auto;
+    height: 54px;
+    object-fit: contain;
+    display: block;
+  }
   .giving-enquiry-section {
     flex-direction: column;
     gap: 1.5rem;
-    padding: 1.5rem;
+    padding: 1.25rem 0.75rem;
     margin-bottom: 1rem;
   }
   .enquiry-form-wrapper {
     box-shadow: none;
+    width: 100%;
+    padding: 1.25rem 0.85rem;
   }
   .giving-enquiry-info {
     width: 100%;

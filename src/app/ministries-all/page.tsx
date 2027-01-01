@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "@/styles/ministries-all.css";
+import { getWatYear } from "@/lib/watTime";
 
 export const metadata: Metadata = {
   title: "Our Ministries",
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
+  const watYear = getWatYear();
   return (
     <>
 {/* Page Hero */}
@@ -105,7 +107,7 @@ export default function Page() {
                                         <h5>UPCOMING EVENT</h5>
                                         <div className="event-info">
                                             <h4>Annual Bible Lectures</h4>
-                                            <p>25th AUG - 30th AUG, 2026</p>
+                                            <p>25th AUG - 30th AUG, {watYear}</p>
                                         </div>
                                     </div>
 
@@ -127,7 +129,7 @@ export default function Page() {
                                         <h5>UPCOMING EVENT</h5>
                                         <div className="event-info">
                                             <h4>Immunization 0 - 5years</h4>
-                                            <p>3rd JUN - 6th JUN, 2026</p>
+                                            <p>3rd JUN - 6th JUN, {watYear}</p>
                                         </div>
                                     </div>
 
@@ -162,7 +164,7 @@ export default function Page() {
                                         <h5>UPCOMING EVENT</h5>
                                         <div className="event-info">
                                             <h4>Sister's Lectures</h4>
-                                            <p>2nd MAY, 2026</p>
+                                            <p>2nd MAY, {watYear}</p>
                                         </div>
                                     </div>
 
@@ -209,7 +211,7 @@ export default function Page() {
                                 </div>
                             </div>
 
-                            <div className="summary-card summary-card-class5">
+                            <div className="summary-card summary-card-class5" hidden style={{ display: "none" }}>
                                 <div className="ministry-photo-section"><img src="/assets/Images/singles.png" className="ministry-photo" /></div>
                                 <div className="summary-card-content ministry-info">
                                     <div className="brief-ministry-info">

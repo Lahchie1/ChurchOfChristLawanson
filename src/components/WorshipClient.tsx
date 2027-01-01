@@ -41,7 +41,6 @@ export default function WorshipClient() {
           <div className="container">
             <div className="worship-rhythm-grid">
               <article className="rhythm-card rhythm-card--featured">
-                <span className="rhythm-badge">Weekly rhythm</span>
                 <h3>Worship that centers Christ</h3>
                 <p>
                   Every gathering is designed to help believers pray sincerely,
@@ -51,7 +50,6 @@ export default function WorshipClient() {
               </article>
 
               <article className="rhythm-card">
-                <span className="rhythm-badge">Sunday</span>
                 <h3>Sunday School &amp; Worship</h3>
                 <p>
                   Begin with Bible-centered teaching and continue with a rich,
@@ -60,7 +58,6 @@ export default function WorshipClient() {
               </article>
 
               <article className="rhythm-card">
-                <span className="rhythm-badge">Midweek</span>
                 <h3>Prayer &amp; Bible Study</h3>
                 <p>
                   Strengthen your faith midweek through focused teaching, music,

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "@/styles/about-who-we-are.css";
+import { getWatYear } from "@/lib/watTime";
 
 export const metadata: Metadata = {
   title: "Who We Are",
@@ -41,7 +42,7 @@ export default function Page() {
           <h4 className="verses">1 Timothy 3:15</h4>
         </div>
         <div className="identity-item-2">
-          <p>{new Date().getFullYear()} Theme</p>
+          <p>{getWatYear()} Theme</p>
           <h2><strong>DIVINE ALIGNMENT</strong></h2>
           <h4>Proverbs 3:5-6 | Psalms 37:23 | Romans 8:14</h4>
         </div>

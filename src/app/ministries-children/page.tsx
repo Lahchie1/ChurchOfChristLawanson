@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "@/styles/ministries-children.css";
 import bulletinData from "@/data/bulletin-data.json";
+import { getWatYear } from "@/lib/watTime";
 
 export const metadata: Metadata = {
   title: "Children's Ministry",
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  const currentYear = new Date().getFullYear();
+  const currentYear = getWatYear();
   const teachersData = bulletinData.childrenClassTeachers;
   const classList = teachersData?.classes || [];
   const classDescriptions = [
@@ -194,9 +195,14 @@ export default function Page() {
             children to experience the love of God tailored just for them.
           </p>
           <div className="connect-btn">
-            <a href="/contact" className="btn btn-light">
+            <a
+              href="https://wa.me/2348039125289"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-light"
+            >
               Contact Children's Ministry
-              <img src="/assets/svgs/icons/chevron-right.svg" alt="" width={16} height={16} className="cta-icon" />
+              <img src="/assets/svgs/icons/whatsapp.svg" alt="" width={16} height={16} className="cta-icon" />
             </a>
           </div>
         </div>

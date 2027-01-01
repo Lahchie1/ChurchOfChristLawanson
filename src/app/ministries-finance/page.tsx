@@ -173,9 +173,6 @@ export default function Page() {
                       every Naira donated. We adhere to international non-profit
                       financial standards.
                     </p>
-                    <div className="card-inline-badges">
-                      <span className="card-inline-badge">Non-Profit Status</span>
-                    </div>
                   </div>
                   <img
                     src="/assets/Images/internal-control.png"

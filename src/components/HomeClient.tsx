@@ -4,13 +4,18 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import bulletinData from "@/data/bulletin-data.json";
+import { getWatYear } from "@/lib/watTime";
+import { sendDirectEmail } from "@/lib/sendEmail";
 
 const TOTAL_SLIDES = 3;
 
 export default function HomeClient() {
   const router = useRouter();
+  const watYear = getWatYear();
   const [currentSlide, setCurrentSlide] = useState(1);
   const [formMessage, setFormMessage] = useState("");
+  const [formError, setFormError] = useState(false);
+  const [isSending, setIsSending] = useState(false);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const startInterval = () => {
@@ -42,19 +47,32 @@ export default function HomeClient() {
     startInterval();
   };
 
-  const handleEnquiry = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleEnquiry = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const lines: string[] = [];
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    const fields: Record<string, string> = {};
     for (const [key, value] of data.entries()) {
       if (value && value.toString().trim() !== "") {
-        lines.push(`${key}: ${value}`);
+        fields[key] = value.toString().trim();
       }
     }
-    const subject = encodeURIComponent("Website Enquiry - Church of Christ, Lawanson");
-    const body = encodeURIComponent(lines.join("\n"));
-    window.location.href = `mailto:josiahchikwendu@gmail.com?subject=${subject}&body=${body}`;
-    setFormMessage("Opening your email app to send to josiahchikwendu@gmail.com...");
+    setIsSending(true);
+    setFormError(false);
+    setFormMessage("Sending your message...");
+    const result = await sendDirectEmail({
+      subject: "Website Enquiry - Church of Christ, Lawanson",
+      fields,
+    });
+    setIsSending(false);
+    if (result.ok) {
+      setFormError(false);
+      setFormMessage("Your message has been sent successfully.");
+      form.reset();
+    } else {
+      setFormError(true);
+      setFormMessage(result.error || "Unable to send message. Please try again.");
+    }
   };
 
   return (
@@ -112,41 +130,49 @@ export default function HomeClient() {
         </div>
 
         {/* Slider Controls */}
-        <button
-          type="button"
-          className="slider-arrow slider-prev"
-          onClick={() => changeSlide(-1)}
-          aria-label="Previous slide"
-        >
-          ❮
-        </button>
-        <button
-          type="button"
-          className="slider-arrow slider-next"
-          onClick={() => changeSlide(1)}
-          aria-label="Next slide"
-        >
-          ❯
-        </button>
-        <div className="slider-dots">
+        <div className="slider-controls">
           <button
             type="button"
-            className={`dot${currentSlide === 1 ? " active" : ""}`}
-            onClick={() => goToSlide(1)}
-            aria-label="Slide 1"
-          />
+            className="slider-arrow slider-prev"
+            onClick={() => changeSlide(-1)}
+            aria-label="Previous slide"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M19 12H5" />
+              <path d="m12 19-7-7 7-7" />
+            </svg>
+          </button>
+          <div className="slider-dots">
+            <button
+              type="button"
+              className={`dot${currentSlide === 1 ? " active" : ""}`}
+              onClick={() => goToSlide(1)}
+              aria-label="Slide 1"
+            />
+            <button
+              type="button"
+              className={`dot${currentSlide === 2 ? " active" : ""}`}
+              onClick={() => goToSlide(2)}
+              aria-label="Slide 2"
+            />
+            <button
+              type="button"
+              className={`dot${currentSlide === 3 ? " active" : ""}`}
+              onClick={() => goToSlide(3)}
+              aria-label="Slide 3"
+            />
+          </div>
           <button
             type="button"
-            className={`dot${currentSlide === 2 ? " active" : ""}`}
-            onClick={() => goToSlide(2)}
-            aria-label="Slide 2"
-          />
-          <button
-            type="button"
-            className={`dot${currentSlide === 3 ? " active" : ""}`}
-            onClick={() => goToSlide(3)}
-            aria-label="Slide 3"
-          />
+            className="slider-arrow slider-next"
+            onClick={() => changeSlide(1)}
+            aria-label="Next slide"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </button>
         </div>
       </section>
 
@@ -184,7 +210,10 @@ export default function HomeClient() {
             <blockquote>
               &ldquo;{bulletinData.thoughtForTheWeek.quote}&rdquo;
             </blockquote>
-            <cite>&mdash; {bulletinData.thoughtForTheWeek.cite}</cite>
+            {bulletinData.thoughtForTheWeek.cite &&
+              bulletinData.thoughtForTheWeek.cite.trim() !== "" && (
+                <cite>&mdash; {bulletinData.thoughtForTheWeek.cite}</cite>
+              )}
           </div>
         </div>
       </section>
@@ -349,7 +378,7 @@ export default function HomeClient() {
                   <h3>Resources</h3>
                   <p>
                     Listen to inspiring messages from our minister. All sermons
-                    align with our 2026 theme: Divine Alignment. Watch live or
+                    align with our {watYear} theme: Divine Alignment. Watch live or
                     catch up on past teachings.
                   </p>
                   <Link href="/resources" className="summary-link">

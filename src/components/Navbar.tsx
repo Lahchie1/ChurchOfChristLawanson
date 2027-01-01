@@ -9,8 +9,25 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [dismissedDropdown, setDismissedDropdown] = useState<string | null>(null);
+  const navRef = useRef<HTMLElement>(null);
   const aboutDropdownRef = useRef<HTMLLIElement>(null);
   const ministriesDropdownRef = useRef<HTMLLIElement>(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const handleOutsideClick = (e: MouseEvent | TouchEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+        setMenuOpen(false);
+        setOpenDropdown(null);
+      }
+    };
+    document.addEventListener("mousedown", handleOutsideClick);
+    document.addEventListener("touchstart", handleOutsideClick, { passive: true });
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideClick);
+      document.removeEventListener("touchstart", handleOutsideClick);
+    };
+  }, [menuOpen]);
 
   useEffect(() => {
     if (!dismissedDropdown) return;
@@ -48,7 +65,7 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="navbar">
+    <nav className="navbar" ref={navRef}>
       <div className="nav-container">
         <Link href="/" className="logo-link" onClick={() => closeMenu()}>
           <img
@@ -319,7 +336,7 @@ export default function Navbar() {
           <div className="nav-btn">
             <Link
               href="/give"
-              className="btn btn-light"
+              className="btn btn-light nav-cta"
               onClick={(e) => {
                 e.stopPropagation();
                 closeMenu("ministries");

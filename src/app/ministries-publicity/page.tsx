@@ -312,18 +312,32 @@ export default function Page() {
               Ministry.
             </p>
             <div className="connect-btn">
-              <a href="#" className="btn btn-light"
-                ><img
+              <a
+                href="https://www.youtube.com/@coclawanson"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-light"
+              >
+                <img
                   src="/assets/svgs/icons/youtube.svg"
+                  alt=""
                   className="connect-icons-white"
-                />YouTube Channel</a
+                />
+                YouTube Channel
+              </a>
+              <a
+                href="https://www.facebook.com/lawansoncoc"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary"
               >
-              <a href="#" className="btn btn-primary"
-                ><img
+                <img
                   src="/assets/svgs/icons/facebook.svg"
+                  alt=""
                   className="connect-icons-primary"
-                />Facebook Page</a
-              >
+                />
+                Facebook Page
+              </a>
             </div>
           </div>
         </div>

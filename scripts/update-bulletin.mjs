@@ -119,7 +119,7 @@ function parseThoughtForTheWeek(lines) {
 
   if (candidateLines.length === 0) return null;
 
-  let cite = "Keep trusting in God";
+  let cite = "";
   const keepIdx = candidateLines.findIndex((l) => /^Keep\s+trusting\s+in\s+God/i.test(l));
   let bodyLines = candidateLines;
 

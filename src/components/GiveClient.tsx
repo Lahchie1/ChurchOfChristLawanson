@@ -1,10 +1,13 @@
 "use client";
 
 import React, { useState } from "react";
+import { sendDirectEmail } from "@/lib/sendEmail";
 
 export default function GiveClient() {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [formMessage, setFormMessage] = useState("");
+  const [formError, setFormError] = useState(false);
+  const [isSending, setIsSending] = useState(false);
 
   const copyToClipboard = (text: string, key: string) => {
     if (navigator.clipboard) {
@@ -15,23 +18,32 @@ export default function GiveClient() {
     }
   };
 
-  const handleEnquiry = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleEnquiry = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const lines: string[] = [];
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    const fields: Record<string, string> = {};
     for (const [key, value] of data.entries()) {
       if (value && value.toString().trim() !== "") {
-        lines.push(`${key}: ${value}`);
+        fields[key] = value.toString().trim();
       }
     }
-    const subject = encodeURIComponent(
-      "Giving Enquiry - Church of Christ, Lawanson"
-    );
-    const body = encodeURIComponent(lines.join("\n"));
-    window.location.href = `mailto:josiahchikwendu@gmail.com?subject=${subject}&body=${body}`;
-    setFormMessage(
-      "Opening your email app to send to josiahchikwendu@gmail.com..."
-    );
+    setIsSending(true);
+    setFormError(false);
+    setFormMessage("Sending your message...");
+    const result = await sendDirectEmail({
+      subject: "Giving Enquiry - Church of Christ, Lawanson",
+      fields,
+    });
+    setIsSending(false);
+    if (result.ok) {
+      setFormError(false);
+      setFormMessage("Your giving enquiry has been sent successfully.");
+      form.reset();
+    } else {
+      setFormError(true);
+      setFormMessage(result.error || "Unable to send message. Please try again.");
+    }
   };
 
   return (
@@ -157,7 +169,7 @@ export default function GiveClient() {
               </div>
 
               {/* Gospel & Needy */}
-              <div className="giving-card">
+              <div className="giving-card" id="gospel-needy">
                 <h3>Gospel &amp; Needy</h3>
                 <p>
                   Evangelism support <strong>1st Sundays</strong> and

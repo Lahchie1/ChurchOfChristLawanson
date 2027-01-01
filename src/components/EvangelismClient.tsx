@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { sendDirectEmail } from "@/lib/sendEmail";
 
 const MEMBERS = [
   { initials: "OO", name: "Bro. Ogbu Otola", role: "Co-ordinator" },
@@ -14,10 +15,12 @@ const MEMBERS = [
 export default function EvangelismClient() {
   const [formMessage, setFormMessage] = useState("");
   const [formError, setFormError] = useState(false);
+  const [isSending, setIsSending] = useState(false);
 
-  const handleEvangelismJoin = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleEvangelismJoin = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const data = new FormData(form);
     const name = (data.get("name") || "").toString().trim();
     const email = (data.get("email") || "").toString().trim();
 
@@ -27,17 +30,26 @@ export default function EvangelismClient() {
       return;
     }
 
+    setIsSending(true);
     setFormError(false);
-    const subject = encodeURIComponent(
-      `Request to Join Evangelism Ministry - ${name}`
-    );
-    const body = encodeURIComponent(
-      `Hello,\n\nI am requesting to join the Evangelism Ministry at Church of Christ, Lawanson.\n\nApplicant Details:\nName: ${name}\nEmail: ${email}\n\nPlease let me know the next steps to get involved.\n\nThank you and God bless.`
-    );
-    window.location.href = `mailto:josiahchikwendu@gmail.com?subject=${subject}&body=${body}`;
-    setFormMessage(
-      "Opening your email app with your prefilled Evangelism Ministry application to josiahchikwendu@gmail.com..."
-    );
+    setFormMessage("Submitting your application...");
+    const result = await sendDirectEmail({
+      subject: `Request to Join Evangelism Ministry - ${name}`,
+      fields: {
+        Name: name,
+        Email: email,
+        Ministry: "Evangelism Ministry",
+      },
+    });
+    setIsSending(false);
+    if (result.ok) {
+      setFormError(false);
+      setFormMessage("Your Evangelism Ministry application has been sent successfully.");
+      form.reset();
+    } else {
+      setFormError(true);
+      setFormMessage(result.error || "Unable to send application. Please try again.");
+    }
   };
 
   return (
@@ -292,7 +304,7 @@ export default function EvangelismClient() {
               </p>
             </div>
             <div className="connect-btn">
-              <Link href="/give#ways-to-support" className="btn btn-light">
+              <Link href="/give#gospel-needy" className="btn btn-light">
                 Support Us
                 <img src="/assets/svgs/icons/chevron-right.svg" alt="" width={16} height={16} className="cta-icon" />
               </Link>

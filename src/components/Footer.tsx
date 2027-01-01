@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { getWatYear } from "@/lib/watTime";
 
 export default function Footer() {
+  const watYear = getWatYear();
   return (
     <footer className="footer">
       <img src="/assets/Images/footer.png" className="footer-image" alt="" />
@@ -95,7 +97,7 @@ export default function Footer() {
             </div>
           </div>
           <div className="footer-bottom">
-            <p>&copy; 2026 Church of Christ, Lawanson. All rights reserved.</p>
+            <p>&copy; {watYear} Church of Christ, Lawanson. All rights reserved.</p>
           </div>
         </div>
       </div>

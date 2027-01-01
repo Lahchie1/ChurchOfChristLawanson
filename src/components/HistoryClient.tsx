@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { sendDirectEmail } from "@/lib/sendEmail";
 
 interface TimelineEntry {
   year: string;
@@ -194,8 +195,8 @@ export default function HistoryClient() {
   const [requesterName, setRequesterName] = useState("");
   const [requesterEmail, setRequesterEmail] = useState("");
   const [requesterPhone, setRequesterPhone] = useState("");
-  const [mailtoHref, setMailtoHref] = useState("");
   const [requestStatus, setRequestStatus] = useState("");
+  const [isSending, setIsSending] = useState(false);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -208,31 +209,37 @@ export default function HistoryClient() {
     return () => document.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  const handleFullHistorySubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleFullHistorySubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const isMember = memberStatus === "yes";
-    const subject = encodeURIComponent(
-      "Full Church History Request - Church of Christ, Lawanson"
-    );
-    const bodyLines = [
-      "Hello Church of Christ, Lawanson,",
-      "",
-      "I would like to request the full church history.",
-      "",
-      `Name: ${requesterName.trim()}`,
-      `Email: ${requesterEmail.trim()}`,
-      `Phone: ${requesterPhone.trim()}`,
-      `Member of a Church of Christ congregation: ${isMember ? "Yes" : "No"}`,
-    ];
+    const fields: Record<string, string> = {
+      Name: requesterName.trim(),
+      Email: requesterEmail.trim(),
+      Phone: requesterPhone.trim(),
+      "Church of Christ Member": isMember ? "Yes" : "No",
+    };
     if (isMember) {
-      bodyLines.push(`Congregation: ${congregationName.trim()}`);
+      fields.Congregation = congregationName.trim();
     }
-    const href = `mailto:josiahchikwendu@gmail.com?subject=${subject}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
-    setMailtoHref(href);
-    setRequestStatus(
-      "Your email draft is ready. If your email app did not open automatically, select Open Email Draft."
-    );
-    window.location.href = href;
+    setIsSending(true);
+    setRequestStatus("Submitting your request...");
+    const result = await sendDirectEmail({
+      subject: "Full Church History Request - Church of Christ, Lawanson",
+      fields,
+    });
+    setIsSending(false);
+    if (result.ok) {
+      setRequestStatus("Your request has been sent successfully.");
+      setRequesterName("");
+      setRequesterEmail("");
+      setRequesterPhone("");
+      setMemberStatus("");
+      setCongregationName("");
+    } else {
+      setRequestStatus(
+        result.error || "Unable to send request. Please try again."
+      );
+    }
   };
 
   return (
@@ -369,7 +376,6 @@ export default function HistoryClient() {
                 id="fullHistoryOpen"
                 onClick={() => {
                   setRequestStatus("");
-                  setMailtoHref("");
                   setFullHistoryOpen(true);
                 }}
               >
@@ -562,25 +568,20 @@ export default function HistoryClient() {
                   </label>
                 )}
               </div>
-              <p className="full-history-email-note">
-                Submitting prepares an email for josiahchikwendu@gmail.com. Review
-                it in your email app and select Send to complete your request.
-              </p>
               <button
                 type="submit"
                 className="btn btn-primary full-history-submit"
+                disabled={isSending}
               >
-                Prepare Email Request
+                {isSending ? "Submitting..." : "Submit Request"}
+                <img
+                  src="/assets/svgs/icons/chevron-right.svg"
+                  alt=""
+                  width={16}
+                  height={16}
+                  className="cta-icon"
+                />
               </button>
-              {mailtoHref && (
-                <a
-                  className="btn btn-accent full-history-email-link"
-                  id="fullHistoryEmailLink"
-                  href={mailtoHref}
-                >
-                  Open Email Draft
-                </a>
-              )}
               {requestStatus && (
                 <p
                   className="full-history-request-status"

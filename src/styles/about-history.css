@@ -823,10 +823,28 @@ img {
   gap: 10px;
 }
 
+@media (max-width: 768px) {
+  .overlay.is-open,
+  .full-history-overlay.is-open {
+    z-index: 2500;
+    align-items: flex-start;
+    padding-top: 5.5rem;
+    padding-bottom: 2rem;
+    overflow-y: auto;
+  }
+  .form-contacts {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .full-history-field {
+    width: 100%;
+  }
+}
+
 @media (max-width: 600px) {
   .full-history-modal {
     padding: 1.25rem;
-    max-height: 90vh;
+    max-height: calc(100dvh - 7rem);
   }
   .full-history-heading h2 {
     font-size: 1.1rem;

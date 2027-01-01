@@ -1460,6 +1460,18 @@ body {
     padding: 0 1rem;
     margin-top: -40px;
   }
+  .identity-section .identity-box,
+  .identity-box {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-template-columns: 1fr !important;
+    width: 100% !important;
+  }
+  .identity-item-1,
+  .identity-item-2 {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
 }
 @media (max-width: 480px) {
   .identity-section {

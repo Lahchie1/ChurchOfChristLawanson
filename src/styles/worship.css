@@ -602,14 +602,17 @@
 
 .contact-fab-options {
   position: absolute;
-  top: 50%;
+  bottom: calc(100% + 12px);
   left: 50%;
-  transform: translate(-50%, -50%);
+  transform: translateX(-50%) translateY(8px);
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  z-index: 3;
+  justify-content: center;
+  gap: 0.75rem;
+  z-index: 20;
+  opacity: 0;
   pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
 .contact-fab-option {
@@ -622,9 +625,9 @@
   background: var(--white);
   border: 2px solid var(--primary);
   box-shadow: var(--shadow-md);
-  opacity: 0;
-  transform: scale(0.7);
-  transition: opacity 0.25s ease, transform 0.25s ease, background 0.2s ease;
+  opacity: 1;
+  transform: scale(0.92);
+  transition: transform 0.2s ease, background 0.2s ease;
   pointer-events: none;
 }
 
@@ -642,18 +645,20 @@
   filter: none;
 }
 
-.preacher-contact-fab.is-open .contact-fab-option {
+.preacher-contact-fab.is-open .contact-fab-options {
   opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+}
+
+.preacher-contact-fab.is-open .contact-fab-option {
   pointer-events: auto;
   transform: scale(1);
 }
 
-.preacher-contact-fab.is-open .call-option {
-  transform: translateY(-56px) translateX(-18px) scale(1);
-}
-
+.preacher-contact-fab.is-open .call-option,
 .preacher-contact-fab.is-open .whatsapp-option {
-  transform: translateY(-56px) translateX(18px) scale(1);
+  transform: scale(1);
 }
 
 /* Tablet & Laptop Navigation Breakpoints */
@@ -831,8 +836,13 @@
 
   .schedule-block-heading {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+    text-align: center;
     gap: 0.45rem;
+  }
+
+  .schedule-block-heading h3 {
+    text-align: center;
   }
 
   .midweek-card {
@@ -854,6 +864,13 @@
     flex-direction: column;
     align-items: stretch;
     gap: 1.5rem;
+    text-align: center;
+  }
+
+  .visit-copy,
+  .visit-copy h2,
+  .visit-copy p {
+    text-align: center;
   }
 
   .visit-actions {

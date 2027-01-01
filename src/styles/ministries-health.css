@@ -1602,8 +1602,13 @@ body {
     gap: 1rem;
   }
 /* ── Section-specific: Health ── */
+  .consultation {
+    padding: 0;
+  }
   .consultation-form-container {
-    padding: 1.5rem;
+    padding: 1.25rem 0.75rem;
+    max-width: 100%;
+    width: 100%;
   }
 .health-content,
   .evangelism-content {

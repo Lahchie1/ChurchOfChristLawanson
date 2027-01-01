@@ -287,9 +287,14 @@ export default function Page() {
               you.
             </p>
             <div className="connect-btn">
-              <a href="/contact" className="btn btn-light">
+              <a
+                href="https://wa.me/2348106872034"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-light"
+              >
                 Connect With Us
-                <img src="/assets/svgs/icons/chevron-right.svg" alt="" width={16} height={16} className="cta-icon" />
+                <img src="/assets/svgs/icons/whatsapp.svg" alt="" width={16} height={16} className="cta-icon" />
               </a>
             </div>
           </div>

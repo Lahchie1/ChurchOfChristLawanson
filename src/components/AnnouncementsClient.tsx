@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import bulletinData from "@/data/bulletin-data.json";
+import { getWatYear } from "@/lib/watTime";
 
 const WEB_APP_URL =
   "https://script.google.com/macros/s/AKfycby59-kv14rD3lhbZ7M1WT-DYws8HS8Puzot35-E0-FklLgS87HcojE664ph9D_sPfO0/exec";
@@ -43,7 +44,7 @@ function formatEditionDate(date: Date) {
 }
 
 export default function AnnouncementsClient() {
-  const [editionText, setEditionText] = useState("March 2026 Edition");
+  const [editionText, setEditionText] = useState(`March ${getWatYear()} Edition`);
   const [currentFileName, setCurrentFileName] = useState(
     "Church Bulletin - Latest.pdf"
   );

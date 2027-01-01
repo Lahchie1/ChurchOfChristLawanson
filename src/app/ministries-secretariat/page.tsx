@@ -261,7 +261,7 @@ export default function Page() {
           </p>
         </div>
         <a
-          href="https://wa.me/2348064544306?text=Hello%20Secretariat%20Team%2C%20I%20saw%20the%20call%20for%20skills%20in%20administration%2C%20law%2C%20or%20facilities%20management%20and%20would%20love%20to%20join%20the%20team%20that%20keeps%20the%20Sanctuary%20flowing."
+          href="https://wa.me/2348064544306?text=Hello%20Sir%2C%20I%20saw%20the%20call%20for%20skills%20in%20administration%2C%20law%2C%20or%20facilities%20management%20and%20would%20love%20to%20join%20the%20Secretariat%20Ministry%20to%20contribute%20to%20the%20church."
           target="_blank"
           rel="noopener noreferrer"
           className="btn btn-outline apply-btn"

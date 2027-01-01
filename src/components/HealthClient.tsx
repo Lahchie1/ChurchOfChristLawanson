@@ -2,6 +2,8 @@
 
 import React, { useState } from "react";
 import bulletinData from "@/data/bulletin-data.json";
+import { getWatYear } from "@/lib/watTime";
+import { sendDirectEmail } from "@/lib/sendEmail";
 
 interface HealthScheduleItem {
   label?: string;
@@ -23,11 +25,12 @@ const HEALTH_MEMBERS = [
 export default function HealthClient() {
   const [formMessage, setFormMessage] = useState("");
   const [formError, setFormError] = useState(false);
+  const [isSending, setIsSending] = useState(false);
 
   const healthSchedule = ((bulletinData as { healthSchedule?: HealthScheduleItem[] }).healthSchedule || []);
-  const currentYear = new Date().getFullYear();
+  const currentYear = getWatYear();
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
     const data = new FormData(form);
@@ -46,27 +49,34 @@ export default function HealthClient() {
       return;
     }
 
+    setIsSending(true);
     setFormError(false);
-    const subject = encodeURIComponent(
-      `Health Ministry Consultation Request - ${name}`
-    );
-    const bodyLines = [
-      "Health Ministry Consultation Request",
-      "",
-      `Full Name: ${name}`,
-      `Phone Number: ${phone}`,
-      `Area of Concern: ${area}`,
-      `Emergency Care Disclaimer Acknowledged: Yes`,
-    ];
+    setFormMessage("Sending your consultation request...");
+    const fields: Record<string, string> = {
+      "Full Name": name,
+      "Phone Number": phone,
+      "Area of Concern": area,
+      "Emergency Care Disclaimer Acknowledged": "Yes",
+    };
     if (details) {
-      bodyLines.push(`Message (Optional): ${details}`);
+      fields["Message (Optional)"] = details;
     }
-    const body = encodeURIComponent(bodyLines.join("\n"));
 
-    window.location.href = `mailto:josiahchikwendu@gmail.com?subject=${subject}&body=${body}`;
-    setFormMessage(
-      "Opening your email app to send your consultation request to josiahchikwendu@gmail.com..."
-    );
+    const result = await sendDirectEmail({
+      subject: `Health Ministry Consultation Request - ${name}`,
+      fields,
+    });
+    setIsSending(false);
+    if (result.ok) {
+      setFormError(false);
+      setFormMessage("Your consultation request has been sent successfully.");
+      form.reset();
+    } else {
+      setFormError(true);
+      setFormMessage(
+        result.error || "Unable to send consultation request. Please try again."
+      );
+    }
   };
 
   return (
@@ -189,11 +199,12 @@ export default function HealthClient() {
                 />
                 <div className="summary-card-content">
                   <div>
-                    <h3>Mental Wholeness</h3>
+                    <h3>Mental Wellness &amp; Stress Relief</h3>
                     <p>
-                      Find peace that surpasses understanding. We provide
-                      spiritual counseling, support groups, and resources for
-                      mental clarity and emotional resilience.
+                      Find lasting calm and balance. We provide counseling,
+                      support groups, and practical health resources to help you
+                      manage stress, build emotional resilience, and restore
+                      mental clarity.
                     </p>
 
                     <ul className="feature-list">
@@ -204,7 +215,7 @@ export default function HealthClient() {
                           className="ministry-icons-primary"
                         />
                         <span className="feature-text-textlight">
-                          Christian Counseling
+                          Individual Counseling
                         </span>
                       </li>
                       <li className="feature-item">
@@ -224,7 +235,7 @@ export default function HealthClient() {
                           className="ministry-icons-primary"
                         />
                         <span className="feature-text-textlight">
-                          Support Communities
+                          Mental Health Support Communities
                         </span>
                       </li>
                     </ul>
@@ -250,20 +261,21 @@ export default function HealthClient() {
                 </div>
               </div>
 
-              {/* Sacred Rest */}
-              <div className="summary-card">
-                <div className="summary-card-content">
-                  <h3>Sacred Rest</h3>
-                  <p>
-                    Understanding the power of the Sabbath. Techniques for deep
-                    sleep and spiritual recharging through silence.
-                  </p>
-                </div>
-              </div>
-
               {/* Professional Guidance CTA */}
-              <div className="summary-card summary-card--accent summary-card--wide">
-                <div className="summary-card-content summary-card-content--flex-between">
+              <div
+                className="summary-card summary-card--accent summary-card--wide"
+                style={{ gridColumn: "1 / -1" }}
+              >
+                <div
+                  className="summary-card-content summary-card-content--flex-between"
+                  style={{
+                    flexDirection: "column",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    textAlign: "center",
+                    gap: "1.25rem",
+                  }}
+                >
                   <div>
                     <h3 className="summary-card-subtitle">
                       Need Professional Guidance?

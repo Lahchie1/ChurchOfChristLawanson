@@ -456,6 +456,13 @@ img {
   border: 1.5px solid var(--border);
   border-top: 4px solid var(--primary);
   box-shadow: var(--shadow-sm);
+  margin-top: 0;
+  height: auto;
+}
+.summary-card-class-grouping .summary-card-content {
+  padding: 1.5rem;
+  height: auto;
+  min-height: 0;
 }
 .summary-card-class-grouping h3 {
   color: var(--primary);

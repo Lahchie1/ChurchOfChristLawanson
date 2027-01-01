@@ -1441,5 +1441,12 @@ body {
   .evangelism-stats-grid{
     display: flex;
     flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .evangelism-stat-item {
+    width: 100%;
+    text-align: center;
   }
 }
