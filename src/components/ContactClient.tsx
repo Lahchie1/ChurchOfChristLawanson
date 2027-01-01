@@ -64,7 +64,7 @@ export default function ContactClient() {
       {/* Page Hero */}
       <section className="page-hero">
         <img
-          src="/assets/Images/hero-contact.jpg"
+          src="/assets/Images/hero-contact.png"
           alt="Church guestbook and prayer cards on a wooden welcome table"
           className="page-hero-image"
         />
