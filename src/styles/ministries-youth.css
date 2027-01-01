@@ -1113,8 +1113,9 @@ img {
 .summary-card--primary .summary-age-label {
   background: rgba(255, 255, 255, 0.16);
 }
-.feature-grid--bento {
-  display: block;
+.feature-grid.feature-grid--bento {
+  display: block !important;
+  grid-template-columns: 1fr !important;
 }
 .mentored-card {
   display: grid;
@@ -1122,14 +1123,19 @@ img {
   align-items: stretch;
   margin-bottom: 2rem;
 }
-.side-cards--bento {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.5rem;
+.side-cards.side-cards--bento {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) !important;
+  gap: 1.5rem !important;
+  width: 100%;
 }
 @media (max-width: 768px) {
   .mentored-card {
     grid-template-columns: 1fr;
+  }
+  .side-cards.side-cards--bento {
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
   }
 }
 

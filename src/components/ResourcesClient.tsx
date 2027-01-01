@@ -219,17 +219,17 @@ export default function ResourcesClient() {
           <div className="sermon-schedule">
             <div className="theme-banner-box">
               <img
-                src="/assets/Images/theme.png"
-                alt="Church Resources"
+                src="/assets/Images/slide2.png"
+                alt="1st Quarter 2027 Theme - The Transformed Life"
                 className="resources-image"
               />
               <div className="theme-content">
                 <div className="theme-text">
-                  <h2>{getWatYear()} Theme: Divine Alignment</h2>
+                  <h2>{getWatYear()} Theme: The Transformed Life</h2>
                   <p>
-                    Join us this year as we explore what it means to live in
-                    perfect alignment with God&apos;s will and purpose for our
-                    lives.
+                    Living Out God&apos;s Will, Reflecting Christ and Impacting
+                    Our World &mdash; Rom. 12:1-2; 2 Cor. 3:18; Col. 3:1-17;
+                    Eph. 4:22&ndash;24; Matth. 5:13-16; Philippians 2:5-11.
                   </p>
                 </div>
                 <a
