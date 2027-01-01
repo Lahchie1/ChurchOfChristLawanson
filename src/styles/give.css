@@ -1616,9 +1616,11 @@ body {
     padding: 1.5rem;
   }
   .bank-logo {
+    width: 100%;
     max-width: 100%;
-    width: auto;
-    height: 54px;
+    height: auto;
+    max-height: 110px;
+    margin: 0 auto 0.75rem;
     object-fit: contain;
     display: block;
   }
