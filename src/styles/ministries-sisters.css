@@ -919,20 +919,25 @@ img {
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
+  width: 100%;
+  min-width: 0;
   padding: 0.95rem 1rem;
   border-radius: 12px;
   border: 1.5px solid var(--border);
+  overflow: hidden;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 .grouping-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
+  flex-wrap: wrap;
+  gap: 0.4rem;
 }
 .grouping-top h4 {
   margin: 0;
   font-size: 0.98rem;
+  white-space: nowrap;
 }
 .grouping p {
   margin: 0;
@@ -981,6 +986,15 @@ img {
 @media (max-width: 900px) {
   .group-class {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 540px) {
+  .group-class {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  .summary-card-class-grouping .summary-card-content {
+    padding: 1.15rem;
   }
 }
 
@@ -1182,11 +1196,11 @@ img {
     gap: 1.5rem;
   }
   .group-class {
-    padding: 0rem;
+    padding: 1rem 0 0;
   }
   .grouping {
-    padding: 0.5rem;
-    width: 45%;
+    padding: 0.9rem 1rem;
+    width: 100%;
   }
   .grouping p {
     font-size: 14px;
@@ -1318,11 +1332,11 @@ body {
   }
 
   .group-class {
-    padding: 0;
+    padding: 1rem 0 0;
   }
 
   .grouping {
-    width: 46%;
+    width: 100%;
   }
 
   .grouping p {
