@@ -7,7 +7,7 @@ import bulletinData from "@/data/bulletin-data.json";
 import { getWatYear } from "@/lib/watTime";
 import { sendDirectEmail } from "@/lib/sendEmail";
 
-const TOTAL_SLIDES = 3;
+const TOTAL_SLIDES = 4;
 
 export default function HomeClient() {
   const router = useRouter();
@@ -100,6 +100,22 @@ export default function HomeClient() {
           <div
             className={`slide${currentSlide === 2 ? " active" : ""}`}
             data-slide="2"
+            onClick={() => router.push("/resources")}
+          >
+            <div
+              className="slide-bg"
+              style={{
+                backgroundImage: 'url("/assets/Images/slide2.png")',
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+              }}
+            />
+          </div>
+
+          {/* Slide 3 */}
+          <div
+            className={`slide${currentSlide === 3 ? " active" : ""}`}
+            data-slide="3"
             onClick={() => router.push("/give")}
           >
             <div
@@ -112,10 +128,10 @@ export default function HomeClient() {
             />
           </div>
 
-          {/* Slide 3 */}
+          {/* Slide 4 */}
           <div
-            className={`slide${currentSlide === 3 ? " active" : ""}`}
-            data-slide="3"
+            className={`slide${currentSlide === 4 ? " active" : ""}`}
+            data-slide="4"
             onClick={() => router.push("/worship")}
           >
             <div
@@ -160,6 +176,12 @@ export default function HomeClient() {
               className={`dot${currentSlide === 3 ? " active" : ""}`}
               onClick={() => goToSlide(3)}
               aria-label="Slide 3"
+            />
+            <button
+              type="button"
+              className={`dot${currentSlide === 4 ? " active" : ""}`}
+              onClick={() => goToSlide(4)}
+              aria-label="Slide 4"
             />
           </div>
           <button
