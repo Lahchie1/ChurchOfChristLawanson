@@ -400,7 +400,7 @@ export default function HomeClient() {
                   <h3>Resources</h3>
                   <p>
                     Listen to inspiring messages from our minister. All sermons
-                    align with our {watYear} theme: Divine Alignment. Watch live or
+                    align with our {watYear} theme: The Transformed Life. Watch live or
                     catch up on past teachings.
                   </p>
                   <Link href="/resources" className="summary-link">

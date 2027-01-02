@@ -43,8 +43,8 @@ export default function Page() {
         </div>
         <div className="identity-item-2">
           <p>{getWatYear()} Theme</p>
-          <h2><strong>DIVINE ALIGNMENT</strong></h2>
-          <h4>Proverbs 3:5-6 | Psalms 37:23 | Romans 8:14</h4>
+          <h2><strong>THE TRANSFORMED LIFE</strong></h2>
+          <h4>Rom. 12:1-2 | 2 Cor. 3:18 | Col. 3:1-17 | Phil. 2:5-11</h4>
         </div>
       </div>
     </div>
